@@ -3911,7 +3911,7 @@ function applyFrontpageSettings() {
   const welcomePrizeLabelEl = document.getElementById('welcome-prize-label');
   const welcomePrizeQuestionEl = document.getElementById('welcome-prize-question');
 
-  if (welcomeTitleEl) {
+  if (welcomeTitleEl && settings.heroBadgeText) {
     let dateStr = '6 САРЫН 3-НД';
     const dateMatch = settings.heroBadgeText.match(/ЭХЛЭХ ӨДӨР:\s*([^\n]+)/i);
     if (dateMatch) {

@@ -1232,38 +1232,88 @@ function initSettings() {
   if (shopAccInput) shopAccInput.value = settings.shopAccount || '';
   if (shopRecInput) shopRecInput.value = settings.shopRecipient || '';
 }
+function saveSettingsUnified(section) {
+  const settings = getSettings();
+  
+  // Read General Settings
+  const limitInput = document.getElementById('settings-limit');
+  const enabledInput = document.getElementById('settings-countdown-enabled');
+  const targetInput = document.getElementById('settings-countdown-target');
+  if (limitInput) settings.totalLimit = parseInt(limitInput.value) || 0;
+  if (enabledInput) settings.countdownEnabled = enabledInput.checked;
+  if (targetInput) settings.countdownTarget = targetInput.value;
+  
+  if (settings.countdownEnabled && !settings.countdownTarget) {
+    showToast('⚠️', 'Дуусах хугацааг оруулна уу', '');
+    return;
+  }
+  
+  // Read Bank Account Settings
+  const ticketAcc = document.getElementById('settings-ticket-account');
+  const ticketRec = document.getElementById('settings-ticket-recipient');
+  const shopAcc = document.getElementById('settings-shop-account');
+  const shopRec = document.getElementById('settings-shop-recipient');
+  if (ticketAcc) settings.ticketAccount = ticketAcc.value.trim() || '5070158439';
+  if (ticketRec) settings.ticketRecipient = ticketRec.value.trim() || 'Б. БОЛД (BOOGIIPVVZ)';
+  if (shopAcc) settings.shopAccount = shopAcc.value.trim() || '5007328905';
+  if (shopRec) settings.shopRecipient = shopRec.value.trim() || 'Т.Буянбат';
+  
+  // Read Homepage Banner Settings
+  const heroBadge = document.getElementById('settings-hero-badge');
+  const heroTitle1 = document.getElementById('settings-hero-title1');
+  const heroTitle2 = document.getElementById('settings-hero-title2');
+  const announcedTitle = document.getElementById('settings-announced-title');
+  if (heroBadge) settings.heroBadgeText = heroBadge.value.trim() || 'BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3';
+  if (heroTitle1) settings.heroTitleLine1 = heroTitle1.value.trim() || 'BIG 13';
+  if (heroTitle2) settings.heroTitleLine2 = heroTitle2.value.trim() || 'СУГАЛАА';
+  if (announcedTitle) settings.announcedTitle = announcedTitle.value.trim() || 'Land cruiser Prado 150';
+  
+  const saveToStorage = () => {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      
+      let msg = 'Тохиргоо хадгалагдлаа';
+      if (section === 'bank') msg = 'Банкны дансны мэдээлэл хадгалагдлаа';
+      if (section === 'banner') msg = 'Нүүр хуудасны агуулга хадгалагдлаа';
+      
+      showToast('✅', msg, '');
+      initSettings();
+      
+      const imageFileInput = document.getElementById('settings-announced-image');
+      if (imageFileInput) imageFileInput.value = '';
+      
+      refreshAll();
+      window.dispatchEvent(new Event('storage'));
+    } catch(e) {
+      showToast('⚠️', 'Хадгалахад алдаа гарлаа', 'Зургийн хэмжээ хэтэрхий том байна.');
+    }
+  };
+  
+  // Check image file for banner
+  const imageFileInput = document.getElementById('settings-announced-image');
+  const imageFile = imageFileInput ? imageFileInput.files[0] : null;
+  if (imageFile) {
+    compressImage(imageFile, 800, 600, (compressedBase64) => {
+      settings.announcedImage = compressedBase64;
+      saveToStorage();
+    });
+  } else {
+    saveToStorage();
+  }
+}
+
 function saveSettings() {
-  const limit = parseInt(document.getElementById('settings-limit').value) || 0;
-  const enabled = document.getElementById('settings-countdown-enabled').checked;
-  const target = document.getElementById('settings-countdown-target').value;
-  if (enabled && !target) { showToast('⚠️', 'Дуусах хугацааг оруулна уу', ''); return; }
-  
-  const settings = getSettings();
-  settings.totalLimit = limit;
-  settings.countdownEnabled = enabled;
-  settings.countdownTarget = target;
-  
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  showToast('✅', 'Тохиргоо хадгалагдлаа', '');
-  refreshAll();
+  saveSettingsUnified('general');
 }
+
 function saveBankAccountSettings() {
-  const settings = getSettings();
-  const ticketAcc = document.getElementById('settings-ticket-account').value.trim();
-  const ticketRec = document.getElementById('settings-ticket-recipient').value.trim();
-  const shopAcc = document.getElementById('settings-shop-account').value.trim();
-  const shopRec = document.getElementById('settings-shop-recipient').value.trim();
-
-  settings.ticketAccount = ticketAcc || '5070158439';
-  settings.ticketRecipient = ticketRec || 'Б. БОЛД (BOOGIIPVVZ)';
-  settings.shopAccount = shopAcc || '5007328905';
-  settings.shopRecipient = shopRec || 'Т.Буянбат';
-
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  showToast('✅', 'Банкны дансны мэдээлэл хадгалагдлаа', '');
-  initSettings();
-  window.dispatchEvent(new Event('storage'));
+  saveSettingsUnified('bank');
 }
+
+function saveFrontpageSettings() {
+  saveSettingsUnified('banner');
+}
+
 function compressImage(file, maxW, maxH, callback) {
   const reader = new FileReader();
   reader.onload = function(e) {
@@ -1294,49 +1344,6 @@ function compressImage(file, maxW, maxH, callback) {
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
-}
-
-function saveFrontpageSettings() {
-  const settings = getSettings();
-  const heroBadgeInput = document.getElementById('settings-hero-badge');
-  const heroTitle1Input = document.getElementById('settings-hero-title1');
-  const heroTitle2Input = document.getElementById('settings-hero-title2');
-  const announcedTitleInput = document.getElementById('settings-announced-title');
-  const imageFileInput = document.getElementById('settings-announced-image');
-  
-  const heroBadge = heroBadgeInput ? heroBadgeInput.value.trim() : '';
-  const heroTitle1 = heroTitle1Input ? heroTitle1Input.value.trim() : '';
-  const heroTitle2 = heroTitle2Input ? heroTitle2Input.value.trim() : '';
-  const announcedTitle = announcedTitleInput ? announcedTitleInput.value.trim() : '';
-  const imageFile = imageFileInput ? imageFileInput.files[0] : null;
-  
-  settings.heroBadgeText = heroBadge || 'BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3';
-  settings.heroTitleLine1 = heroTitle1 || 'BIG 13';
-  settings.heroTitleLine2 = heroTitle2 || 'СУГАЛАА';
-  settings.announcedTitle = announcedTitle || 'Land cruiser Prado 150';
-  
-  const save = () => {
-    try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      showToast('✅', 'Нүүр хуудасны агуулга хадгалагдлаа', '');
-      initSettings();
-      if (imageFileInput) imageFileInput.value = '';
-      
-      // Dispatch standard storage event manually for self-tab testing if needed
-      window.dispatchEvent(new Event('storage'));
-    } catch(e) {
-      showToast('⚠️', 'Хадгалахад алдаа гарлаа', 'Зургийн хэмжээ хэтэрхий том байна.');
-    }
-  };
-  
-  if (imageFile) {
-    compressImage(imageFile, 800, 600, (compressedBase64) => {
-      settings.announcedImage = compressedBase64;
-      save();
-    });
-  } else {
-    save();
-  }
 }
 
 function saveDashLimit() {
