@@ -2885,8 +2885,10 @@ function updateCountdown() {
   const hoursEl = document.getElementById('cd-hours');
   const minsEl  = document.getElementById('cd-mins');
   const secsEl  = document.getElementById('cd-secs');
+  const wrapperEl = document.querySelector('.countdown-wrapper');
 
   if (!settings.countdownEnabled || !settings.countdownTarget) {
+    if (wrapperEl) wrapperEl.style.display = 'none';
     daysEl.textContent  = '00';
     hoursEl.textContent = '00';
     minsEl.textContent  = '00';
@@ -2896,12 +2898,15 @@ function updateCountdown() {
 
   const targetTime = new Date(settings.countdownTarget).getTime();
   if (isNaN(targetTime)) {
+    if (wrapperEl) wrapperEl.style.display = 'none';
     daysEl.textContent  = '00';
     hoursEl.textContent = '00';
     minsEl.textContent  = '00';
     secsEl.textContent  = '00';
     return;
   }
+
+  if (wrapperEl) wrapperEl.style.display = 'block';
 
   function tick() {
     const now = Date.now();
