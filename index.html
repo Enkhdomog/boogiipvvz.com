@@ -3962,13 +3962,13 @@ function acceptWelcome() {
 }
 
 // Automatically show welcome modal on load if not seen in session
-// window.addEventListener('DOMContentLoaded', () => {
-//   if (!sessionStorage.getItem('boogiipvvz_welcome_seen')) {
-//     setTimeout(() => {
-//       openWelcomeModal();
-//     }, 1200);
-//   }
-// });
+window.addEventListener('DOMContentLoaded', () => {
+  if (!sessionStorage.getItem('boogiipvvz_welcome_seen')) {
+    setTimeout(() => {
+      openWelcomeModal();
+    }, 1200);
+  }
+});
 </script>
 <style>
 /* --- SHOPPING CART STYLE --- */
