@@ -1947,12 +1947,25 @@
   const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
 
+  function shouldSync(key) {
+    const allowed = [
+      'boogiipvvz_shop_products',
+      'boogiipvvz_settings',
+      'boogiipvvz_tickets',
+      'boogiipvvz_requests',
+      'boogiipvvz_shop_orders',
+      'boogiipvvz_live_chats',
+      'boogiipvvz_pw'
+    ];
+    return allowed.includes(key);
+  }
+
   // Push all current local data to server (first-time migration)
   function pushLocalToServer() {
     const payload = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('boogiipvvz_')) {
+      if (k && shouldSync(k)) {
         payload[k] = _origGetItem(k);
       }
     }
@@ -1968,7 +1981,7 @@
   // Intercept writes → also save to server
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
-    if (key.startsWith('boogiipvvz_')) {
+    if (shouldSync(key)) {
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1979,7 +1992,7 @@
 
   localStorage.removeItem = function(key) {
     _origRemoveItem(key);
-    if (key.startsWith('boogiipvvz_')) {
+    if (shouldSync(key)) {
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1992,7 +2005,7 @@
     let changed = false;
     if (data) {
       Object.keys(data).forEach(k => {
-        if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+        if (shouldSync(k) && _origGetItem(k) !== data[k]) {
           _origSetItem(k, data[k]);
           changed = true;
         }

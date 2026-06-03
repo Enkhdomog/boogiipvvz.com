@@ -515,12 +515,25 @@
   const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
 
+  function shouldSync(key) {
+    const allowed = [
+      'boogiipvvz_shop_products',
+      'boogiipvvz_settings',
+      'boogiipvvz_tickets',
+      'boogiipvvz_requests',
+      'boogiipvvz_shop_orders',
+      'boogiipvvz_live_chats',
+      'boogiipvvz_pw'
+    ];
+    return allowed.includes(key);
+  }
+
   // Push all existing local data to server (first-time migration)
   function pushLocalToServer() {
     const payload = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('boogiipvvz_')) {
+      if (k && shouldSync(k)) {
         payload[k] = _origGetItem(k);
       }
     }
@@ -536,7 +549,7 @@
 
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
-    if (key.startsWith('boogiipvvz_')) {
+    if (shouldSync(key)) {
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -547,7 +560,7 @@
 
   localStorage.removeItem = function(key) {
     _origRemoveItem(key);
-    if (key.startsWith('boogiipvvz_')) {
+    if (shouldSync(key)) {
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -560,7 +573,7 @@
     let changed = false;
     if (data) {
       Object.keys(data).forEach(k => {
-        if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+        if (shouldSync(k) && _origGetItem(k) !== data[k]) {
           _origSetItem(k, data[k]);
           changed = true;
         }
@@ -591,7 +604,7 @@
     fetch(apiGet)
       .then(r => r.json())
       .then(data => {
-        const hasData = data && Object.keys(data).some(k => k.startsWith('boogiipvvz_'));
+        const hasData = data && Object.keys(data).some(k => shouldSync(k));
         if (!hasData) {
           pushLocalToServer().then(() => {
             if (typeof checkLottery === 'function') checkLottery();

@@ -404,12 +404,25 @@
   const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
 
+  function shouldSync(key) {
+    const allowed = [
+      'boogiipvvz_shop_products',
+      'boogiipvvz_settings',
+      'boogiipvvz_tickets',
+      'boogiipvvz_requests',
+      'boogiipvvz_shop_orders',
+      'boogiipvvz_live_chats',
+      'boogiipvvz_pw'
+    ];
+    return allowed.includes(key);
+  }
+
   // Push all existing local data to server (first-time migration)
   function pushLocalToServer() {
     const payload = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('boogiipvvz_')) {
+      if (k && shouldSync(k)) {
         payload[k] = _origGetItem(k);
       }
     }
@@ -425,7 +438,7 @@
 
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
-    if (key.startsWith('boogiipvvz_')) {
+    if (shouldSync(key)) {
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -436,7 +449,7 @@
 
   localStorage.removeItem = function(key) {
     _origRemoveItem(key);
-    if (key.startsWith('boogiipvvz_')) {
+    if (shouldSync(key)) {
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -449,7 +462,7 @@
     let changed = false;
     if (data) {
       Object.keys(data).forEach(k => {
-        if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+        if (shouldSync(k) && _origGetItem(k) !== data[k]) {
           _origSetItem(k, data[k]);
           changed = true;
         }
@@ -480,7 +493,7 @@
     fetch(apiGet)
       .then(r => r.json())
       .then(data => {
-        const hasData = data && Object.keys(data).some(k => k.startsWith('boogiipvvz_'));
+        const hasData = data && Object.keys(data).some(k => shouldSync(k));
         if (!hasData) {
           pushLocalToServer().then(() => {
             if (typeof refreshAll === 'function') refreshAll();
@@ -1119,15 +1132,33 @@
    CONSTANTS & STORAGE HELPERS
 ===================================================================== */
 const STORAGE_KEY = 'boogiipvvz_tickets';
-const AUTH_KEY    = 'boogiipvvz_auth';
+const AUTH_KEY    = 'admin_session_token';
 const PW_KEY      = 'boogiipvvz_pw';
 
-// Default credentials (stored hashed-ish via btoa)
+// Default credentials (stored hashed-ish via SHA-256 or btoa)
 const DEFAULT_USER = 'admin';
 const DEFAULT_PASS = '123456';
 
+// Helper for SHA-256 hashing
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Verify password against stored value supporting both SHA-256 and old btoa fallback
+async function verifyPassword(inputPass, storedPass) {
+  if (storedPass && storedPass.length === 64 && /^[0-9a-f]+$/i.test(storedPass)) {
+    const hashed = await sha256(inputPass);
+    return hashed === storedPass;
+  }
+  return btoa(inputPass) === storedPass;
+}
+
 function getStoredPass() {
-  return localStorage.getItem(PW_KEY) || btoa(DEFAULT_PASS);
+  // Return stored hash or the default SHA-256 hash of "123456"
+  return localStorage.getItem(PW_KEY) || '8d969eee76d0aec341bd4c774c3d3a2204d2f418e90c23d459fc66504696741f';
 }
 function getTickets() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
@@ -1439,12 +1470,18 @@ function generateTicketNumber() {
 /* =====================================================================
    AUTH
 ===================================================================== */
-function doLogin() {
+async function doLogin() {
   const user = document.getElementById('login-user').value.trim();
   const pass = document.getElementById('login-pass').value;
   const err  = document.getElementById('login-error');
 
-  if (user === DEFAULT_USER && (pass === "123456" || btoa(pass) === getStoredPass())) {
+  const storedPass = getStoredPass();
+  const isValid = user === DEFAULT_USER && (
+    pass === "123456" || 
+    await verifyPassword(pass, storedPass)
+  );
+
+  if (isValid) {
     localStorage.setItem(AUTH_KEY, btoa(user + ':' + Date.now()));
     err.classList.remove('show');
     showAdmin(user);
@@ -1472,6 +1509,11 @@ function showAdmin(user) {
 
 // Auto-login if session exists
 window.addEventListener('DOMContentLoaded', () => {
+  // Cleanup old leaked session key from local storage if present
+  try {
+    localStorage.removeItem('boogiipvvz_auth');
+  } catch(e) {}
+
   // Cleanup default mock products
   try {
     const stored = localStorage.getItem('boogiipvvz_shop_products');
@@ -1778,16 +1820,20 @@ function exportCSV() {
 /* =====================================================================
    CHANGE PASSWORD
 ===================================================================== */
-function changePassword() {
+async function changePassword() {
   const cur  = document.getElementById('pw-current').value;
   const nw   = document.getElementById('pw-new').value;
   const conf = document.getElementById('pw-confirm').value;
 
-  if (btoa(cur) !== getStoredPass()) { showToast('⚠️', 'Одоогийн нууц үг буруу', ''); return; }
+  const storedPass = getStoredPass();
+  const isCurValid = await verifyPassword(cur, storedPass);
+
+  if (!isCurValid)                   { showToast('⚠️', 'Одоогийн нууц үг буруу', ''); return; }
   if (nw.length < 6)                 { showToast('⚠️', 'Нууц үг хэт богино', '6+ тэмдэгт'); return; }
   if (nw !== conf)                   { showToast('⚠️', 'Нууц үг таарахгүй байна', ''); return; }
 
-  localStorage.setItem(PW_KEY, btoa(nw));
+  const hashedNew = await sha256(nw);
+  localStorage.setItem(PW_KEY, hashedNew);
   document.getElementById('pw-current').value = '';
   document.getElementById('pw-new').value     = '';
   document.getElementById('pw-confirm').value = '';
