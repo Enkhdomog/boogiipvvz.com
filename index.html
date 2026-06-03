@@ -2685,7 +2685,10 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px;">
         <div style="display: flex; flex-direction: column;">
           <span style="color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">Дансны дугаар</span>
-          <strong id="buy-ticket-account-number" style="color: var(--gold); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px; margin-top: 2px;">5070158439</strong>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong id="buy-ticket-account-number" style="color: var(--gold); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px; margin-top: 2px;">5070158439</strong>
+            <button onclick="copyAccount('ticket', this)" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; cursor: pointer; transition: all 0.2s; font-weight:600; font-family: inherit;">📋 Хуулах</button>
+          </div>
         </div>
         <div style="display: flex; flex-direction: column;">
           <span style="color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">Хүлээн авагч</span>
@@ -2699,6 +2702,12 @@
           <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; margin-top: 4px;">
             Шилжүүлгийн гүйлгээний утга дээр өөрийн холбоо барих 8 оронтой утасны дугаараа бичнэ үү.
           </p>
+        </div>
+        <div style="grid-column: span 2; margin-top: 8px;">
+          <button onclick="openKhanBank()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: #007a48; border: none; color: white; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.85rem; font-family: inherit; box-shadow: 0 4px 12px rgba(0, 122, 72, 0.25);">
+            <img src="images/khanbank.png" style="width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); object-fit: cover;" />
+            Хаан Банк Апп / Интернэт банк нээх
+          </button>
         </div>
       </div>
     </div>
@@ -3969,6 +3978,44 @@ window.addEventListener('DOMContentLoaded', () => {
     }, 1200);
   }
 });
+
+function copyAccount(type, btnElement) {
+  const settings = JSON.parse(localStorage.getItem('boogiipvvz_settings') || '{}');
+  let text = '';
+  if (type === 'ticket') {
+    text = settings.ticketAccount || '5070158439';
+  } else {
+    text = settings.shopAccount || '5007328905';
+  }
+  
+  navigator.clipboard.writeText(text).then(() => {
+    const originalText = btnElement.innerHTML;
+    btnElement.innerHTML = '✅ Хуулагдлаа!';
+    btnElement.style.color = '#4ade80';
+    btnElement.style.borderColor = '#4ade80';
+    setTimeout(() => {
+      btnElement.innerHTML = originalText;
+      btnElement.style.color = '';
+      btnElement.style.borderColor = '';
+    }, 1500);
+  }).catch(() => {
+    alert('Дансны дугаар: ' + text);
+  });
+}
+
+function openKhanBank() {
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {
+    // Attempt deep link to Khan Bank app
+    window.location.href = 'khanbank://';
+    // Fallback to web login after 1.5s if deep link doesn't respond
+    setTimeout(() => {
+      window.open('https://e.khanbank.com', '_blank');
+    }, 1500);
+  } else {
+    window.open('https://e.khanbank.com', '_blank');
+  }
+}
 </script>
 <style>
 /* --- SHOPPING CART STYLE --- */
@@ -4464,8 +4511,15 @@ window.addEventListener('DOMContentLoaded', () => {
             <span style="background: rgba(34,197,94,0.15); color: #4ade80; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 100px;">ХААН БАНК</span>
           </div>
         </div>
-        <div>Хаан банк: <b id="checkout-shop-account-number">5007328905</b> (<span id="checkout-shop-recipient-name">Т.Буянбат</span>)</div>
-        <div>Гүйлгээний утга: <b>Таны утасны дугаар</b></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+          <span>Хаан банк: <b id="checkout-shop-account-number">5007328905</b> (<span id="checkout-shop-recipient-name">Т.Буянбат</span>)</span>
+          <button onclick="copyAccount('shop', this)" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; cursor: pointer; transition: all 0.2s; font-weight:600; font-family: inherit;">📋 Хуулах</button>
+        </div>
+        <div style="margin-bottom: 10px;">Гүйлгээний утга: <b>Таны утасны дугаар</b></div>
+        <button onclick="openKhanBank()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #007a48; border: none; color: white; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.78rem; font-family: inherit; box-shadow: 0 4px 10px rgba(0, 122, 72, 0.2);">
+          <img src="images/khanbank.png" style="width: 15px; height: 15px; border-radius: 3px; object-fit: cover;" />
+          Хаан Банк Апп / Интернэт банк нээх
+        </button>
       </div>
       
       <button class="btn-primary" style="padding:12px; font-size:0.9rem; justify-content:center; width:100%; border-radius:30px; font-weight:700; cursor:pointer;" onclick="submitCartOrder()">
