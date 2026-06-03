@@ -404,6 +404,8 @@
   const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
 
+  const lastWriteTime = {};
+
   function shouldSync(key) {
     const allowed = [
       'boogiipvvz_shop_products',
@@ -439,6 +441,7 @@
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
     if (shouldSync(key)) {
+      lastWriteTime[key] = Date.now();
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -450,6 +453,7 @@
   localStorage.removeItem = function(key) {
     _origRemoveItem(key);
     if (shouldSync(key)) {
+      lastWriteTime[key] = Date.now();
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -462,9 +466,15 @@
     let changed = false;
     if (data) {
       Object.keys(data).forEach(k => {
-        if (shouldSync(k) && _origGetItem(k) !== data[k]) {
-          _origSetItem(k, data[k]);
-          changed = true;
+        if (shouldSync(k)) {
+          // Guard against stale server data overwriting recent local updates
+          if (Date.now() - (lastWriteTime[k] || 0) < 5000) {
+            return;
+          }
+          if (_origGetItem(k) !== data[k]) {
+            _origSetItem(k, data[k]);
+            changed = true;
+          }
         }
       });
     }
