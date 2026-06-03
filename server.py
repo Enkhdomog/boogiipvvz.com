@@ -106,29 +106,35 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
             super().log_message(format, *args)
 
 if __name__ == '__main__':
+    # Ensure stdout handles UTF-8 correctly in case of Windows console restrictions
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except AttributeError:
+        pass
+
     local_ip = get_local_ip()
     print("=" * 60)
     print("  BOOGIIPVVZ SHARED DATABASE SERVER")
     print("=" * 60)
     print()
-    print(f"  PC дээр нээх:    http://localhost:{PORT}/index.html")
-    print(f"  Утсан дээр нээх: http://{local_ip}:{PORT}/index.html")
-    print(f"  Admin:           http://{local_ip}:{PORT}/admin.html")
+    print(f"  PC:      http://localhost:{PORT}/index.html")
+    print(f"  Mobile:  http://{local_ip}:{PORT}/index.html")
+    print(f"  Admin:   http://{local_ip}:{PORT}/admin.html")
     print()
-    print("  Утасны WiFi PC-тэй ижил сүлжээнд байх ёстой!")
+    print("  Ensure all devices are on the same WiFi network!")
     print()
-    print("  Ctrl+C дарж серверийг зогсооно.")
+    print("  Ctrl+C to stop the server.")
     print("=" * 60)
 
     # Initialize empty DB if not exists
     if not os.path.exists(DB_FILE):
         write_db({})
-        print(f"\n  Шинэ database.json үүсгэгдлээ.")
+        print("\n  Created database.json file.")
 
     with socketserver.ThreadingTCPServer(("", PORT), BoogiiHandler) as httpd:
         httpd.allow_reuse_address = True
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
-            print("\n\n  Сервер зогслоо.")
+            print("\n\n  Server stopped.")
             httpd.shutdown()

@@ -1941,17 +1941,37 @@
    - Утас болон PC хооронд бодит цагийн sync хийнэ
 ===================================================================== */
 (function() {
+  const IS_FILE = location.protocol === 'file:';
   const IS_SERVER = (location.protocol === 'http:' || location.protocol === 'https:') && location.hostname !== '';
+  if (!IS_SERVER && !IS_FILE) return;
 
-  if (!IS_SERVER) return; // file:// scheme-д хуучин localStorage хэвээр ашиглана
+  const API_BASE = IS_FILE ? 'http://localhost:8000' : '';
+  const API_GET  = API_BASE + '/api/data';
+  const API_SAVE = API_BASE + '/api/save';
 
-  const API_GET  = '/api/data';
-  const API_SAVE = '/api/save';
-
-  // Override localStorage.setItem to also push to server
-  const _origSetItem = localStorage.setItem.bind(localStorage);
+  const _origSetItem    = localStorage.setItem.bind(localStorage);
+  const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
 
+  // Push all current local data to server (first-time migration)
+  function pushLocalToServer() {
+    const payload = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('boogiipvvz_')) {
+        payload[k] = _origGetItem(k);
+      }
+    }
+    if (Object.keys(payload).length > 0) {
+      fetch(API_SAVE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+  }
+
+  // Intercept writes → also save to server
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
     if (key.startsWith('boogiipvvz_')) {
@@ -1974,57 +1994,49 @@
     }
   };
 
-  // Pull all boogiipvvz_ keys from server and write to localStorage
-  window.pullFromServer = function(callback) {
-    fetch(API_GET)
-      .then(r => r.json())
-      .then(data => {
-        let changed = false;
-        Object.keys(data).forEach(k => {
-          if (k.startsWith('boogiipvvz_')) {
-            const current = _origGetItem(k);
-            if (current !== data[k]) {
-              _origSetItem(k, data[k]);
-              changed = true;
-            }
-          }
-        });
-        if (callback) callback(changed);
-      })
-      .catch(() => { if (callback) callback(false); });
-  };
+  function applyServerData(data) {
+    let changed = false;
+    Object.keys(data).forEach(k => {
+      if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+        _origSetItem(k, data[k]);
+        changed = true;
+      }
+    });
+    return changed;
+  }
 
-  const _origGetItem = localStorage.getItem.bind(localStorage);
+  function rerender() {
+    if (typeof renderHomepageProducts === 'function') renderHomepageProducts();
+    if (typeof applyFrontpageSettings === 'function') applyFrontpageSettings();
+    if (typeof updateStatsAndTicker === 'function') updateStatsAndTicker();
+    if (typeof updateCountdown === 'function') updateCountdown();
+    const win = document.getElementById('chat-window');
+    if (win && win.classList.contains('open') && typeof renderChatWindow === 'function') renderChatWindow();
+    else if (typeof updateChatUnreadDot === 'function') updateChatUnreadDot();
+  }
 
-  // Initial pull before page renders
-  pullFromServer(() => {});
+  // Initial sync on page load
+  fetch(API_GET)
+    .then(r => r.json())
+    .then(data => {
+      const serverHasData = Object.keys(data).some(k => k.startsWith('boogiipvvz_'));
+      if (!serverHasData) {
+        // Server хоосон байна → PC-ийн мэдээллийг server рүү push хий
+        pushLocalToServer();
+      } else {
+        const changed = applyServerData(data);
+        if (changed) rerender();
+      }
+    })
+    .catch(() => {});
 
   // Periodic sync every 4 seconds
   setInterval(() => {
     fetch(API_GET)
       .then(r => r.json())
       .then(data => {
-        let changed = false;
-        Object.keys(data).forEach(k => {
-          if (k.startsWith('boogiipvvz_')) {
-            const current = _origGetItem(k);
-            if (current !== data[k]) {
-              _origSetItem(k, data[k]);
-              changed = true;
-            }
-          }
-        });
-        if (changed) {
-          if (typeof renderHomepageProducts === 'function') renderHomepageProducts();
-          if (typeof applyFrontpageSettings === 'function') applyFrontpageSettings();
-          if (typeof updateStatsAndTicker === 'function') updateStatsAndTicker();
-          if (typeof updateCountdown === 'function') updateCountdown();
-          if (typeof renderChatWindow === 'function') {
-            const win = document.getElementById('chat-window');
-            if (win && win.classList.contains('open')) renderChatWindow();
-            else if (typeof updateChatUnreadDot === 'function') updateChatUnreadDot();
-          }
-        }
+        const changed = applyServerData(data);
+        if (changed) rerender();
       })
       .catch(() => {});
   }, 4000);

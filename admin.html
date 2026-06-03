@@ -355,15 +355,36 @@
    BOOGIIPVVZ SHARED DATABASE SYNC (Admin)
 ===================================================================== */
 (function() {
+  const IS_FILE = location.protocol === 'file:';
   const IS_SERVER = (location.protocol === 'http:' || location.protocol === 'https:') && location.hostname !== '';
-  if (!IS_SERVER) return;
+  if (!IS_SERVER && !IS_FILE) return;
 
-  const API_GET  = '/api/data';
-  const API_SAVE = '/api/save';
+  const API_BASE = IS_FILE ? 'http://localhost:8000' : '';
+  const API_GET  = API_BASE + '/api/data';
+  const API_SAVE = API_BASE + '/api/save';
 
   const _origSetItem    = localStorage.setItem.bind(localStorage);
   const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
+
+  // Push all existing local data to server (first-time migration)
+  function pushLocalToServer() {
+    const payload = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('boogiipvvz_')) {
+        payload[k] = _origGetItem(k);
+      }
+    }
+    if (Object.keys(payload).length > 0) {
+      return fetch(API_SAVE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+    return Promise.resolve();
+  }
 
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
@@ -387,24 +408,24 @@
     }
   };
 
-  window.pullFromServer = function(callback) {
-    fetch(API_GET)
-      .then(r => r.json())
-      .then(data => {
+  // Initial sync: if server empty → push local data up; else pull server data down
+  fetch(API_GET)
+    .then(r => r.json())
+    .then(data => {
+      const serverHasData = Object.keys(data).some(k => k.startsWith('boogiipvvz_'));
+      if (!serverHasData) {
+        pushLocalToServer();
+      } else {
         Object.keys(data).forEach(k => {
           if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
             _origSetItem(k, data[k]);
           }
         });
-        if (callback) callback();
-      })
-      .catch(() => { if (callback) callback(); });
-  };
+      }
+    })
+    .catch(() => {});
 
-  // Initial pull then show page
-  pullFromServer(() => {});
-
-  // Periodic sync every 4 seconds
+  // Periodic sync every 3 seconds
   setInterval(() => {
     fetch(API_GET)
       .then(r => r.json())
@@ -419,7 +440,7 @@
         if (changed && typeof refreshAll === 'function') refreshAll();
       })
       .catch(() => {});
-  }, 4000);
+  }, 3000);
 })();
 </script>
 </head>
