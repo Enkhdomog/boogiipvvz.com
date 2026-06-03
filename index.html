@@ -2696,11 +2696,11 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px;">
         <div style="display: flex; flex-direction: column;">
           <span style="color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">Дансны дугаар</span>
-          <strong style="color: var(--gold); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px; margin-top: 2px;">5070158439</strong>
+          <strong id="buy-ticket-account-number" style="color: var(--gold); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px; margin-top: 2px;">5070158439</strong>
         </div>
         <div style="display: flex; flex-direction: column;">
           <span style="color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px;">Хүлээн авагч</span>
-          <span style="font-weight: 700; color: var(--text); font-size: 0.85rem; margin-top: 2px;">Б. БОЛД (BOOGIIPVVZ)</span>
+          <span id="buy-ticket-recipient-name" style="font-weight: 700; color: var(--text); font-size: 0.85rem; margin-top: 2px;">Б. БОЛД (BOOGIIPVVZ)</span>
         </div>
         <div style="display: flex; flex-direction: column; grid-column: span 2; background: rgba(230,57,70,0.08); border: 1px solid rgba(230,57,70,0.2); padding: 8px 12px; border-radius: 8px; margin-top: 4px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -3861,7 +3861,11 @@ function applyFrontpageSettings() {
     heroTitleLine1: 'BIG 13',
     heroTitleLine2: 'СУГАЛАА',
     announcedTitle: 'Land cruiser Prado 150',
-    announcedImage: 'images/hero_car_1779808185806.png'
+    announcedImage: 'images/hero_car_1779808185806.png',
+    ticketAccount: '5070158439',
+    ticketRecipient: 'Б. БОЛД (BOOGIIPVVZ)',
+    shopAccount: '5007328905',
+    shopRecipient: 'Т.Буянбат'
   };
   try {
     const saved = JSON.parse(localStorage.getItem('boogiipvvz_settings') || '{}');
@@ -3904,6 +3908,17 @@ function applyFrontpageSettings() {
   if (welcomePrizeQuestionEl) {
     welcomePrizeQuestionEl.innerHTML = `Таны сонголт аль нь вэ? <strong>${settings.announcedTitle} машиныг хөлөглөх үү?</strong> Эсвэл <strong>100% оригнал Пүүзээр гангарах уу?</strong>`;
   }
+
+  // Sync bank account details
+  const ticketAccEl = document.getElementById('buy-ticket-account-number');
+  const ticketRecEl = document.getElementById('buy-ticket-recipient-name');
+  const shopAccEl   = document.getElementById('checkout-shop-account-number');
+  const shopRecEl   = document.getElementById('checkout-shop-recipient-name');
+
+  if (ticketAccEl) ticketAccEl.textContent = settings.ticketAccount;
+  if (ticketRecEl) ticketRecEl.textContent = settings.ticketRecipient;
+  if (shopAccEl)   shopAccEl.textContent   = settings.shopAccount;
+  if (shopRecEl)   shopRecEl.textContent   = settings.shopRecipient;
 }
 
 // Apply settings on initial load
@@ -4460,7 +4475,7 @@ function acceptWelcome() {
             <span style="background: rgba(34,197,94,0.15); color: #4ade80; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 100px;">ХААН БАНК</span>
           </div>
         </div>
-        <div>Хаан банк: <b>5007328905</b> (Т.Буянбат)</div>
+        <div>Хаан банк: <b id="checkout-shop-account-number">5007328905</b> (<span id="checkout-shop-recipient-name">Т.Буянбат</span>)</div>
         <div>Гүйлгээний утга: <b>Таны утасны дугаар</b></div>
       </div>
       

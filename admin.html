@@ -936,6 +936,40 @@
         <div class="divider-line"></div>
 
         <div class="settings-group">
+          <h3>💳 Банкны дансны мэдээлэл</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 12px">Хэрэглэгчдэд харагдах төлбөр шилжүүлэх Хаан банкны дансны дугаар болон хүлээн авагчийн нэрийг тохируулах.</p>
+          <div style="display:grid;gap:16px;max-width:500px;margin-bottom:20px;">
+            <div style="border: 1px solid rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.1);">
+              <h4 style="font-size:0.85rem; color:var(--gold); margin-bottom:8px;">🎟 Сугалааны төлбөр хүлээн авах данс</h4>
+              <div style="margin-bottom:10px;">
+                <label class="form-label">Дансны дугаар</label>
+                <input class="form-input" type="text" id="settings-ticket-account" placeholder="Жишээ: 5070158439"/>
+              </div>
+              <div>
+                <label class="form-label">Хүлээн авагч</label>
+                <input class="form-input" type="text" id="settings-ticket-recipient" placeholder="Жишээ: Б. БОЛД (BOOGIIPVVZ)"/>
+              </div>
+            </div>
+
+            <div style="border: 1px solid rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.1);">
+              <h4 style="font-size:0.85rem; color:var(--gold); margin-bottom:8px;">👟 Пүүзний төлбөр хүлээн авах данс</h4>
+              <div style="margin-bottom:10px;">
+                <label class="form-label">Дансны дугаар</label>
+                <input class="form-input" type="text" id="settings-shop-account" placeholder="Жишээ: 5007328905"/>
+              </div>
+              <div>
+                <label class="form-label">Хүлээн авагч</label>
+                <input class="form-input" type="text" id="settings-shop-recipient" placeholder="Жишээ: Т.Буянбат"/>
+              </div>
+            </div>
+            
+            <button class="btn-gold" style="width:auto;padding:12px 24px" onclick="saveBankAccountSettings()">💾 Хадгалах</button>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="settings-group">
           <h3>🖥️ Нүүр хуудасны агуулга засварлах</h3>
           <p class="text-sm text-muted" style="margin-bottom: 12px">Нүүр хуудасны гарчиг, эхлэх хугацааны бадж болон зарлагдсан сугалааны нэр, зургийг тохируулах.</p>
           <div style="display:grid; gap:16px; max-width:600px; margin-bottom:20px">
@@ -1110,7 +1144,11 @@ function getSettings() {
     heroTitleLine1: 'BIG 13',
     heroTitleLine2: 'СУГАЛАА',
     announcedTitle: 'Land cruiser Prado 150',
-    announcedImage: 'images/hero_car_1779808185806.png'
+    announcedImage: 'images/hero_car_1779808185806.png',
+    ticketAccount: '5070158439',
+    ticketRecipient: 'Б. БОЛД (BOOGIIPVVZ)',
+    shopAccount: '5007328905',
+    shopRecipient: 'Т.Буянбат'
   };
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
@@ -1151,6 +1189,17 @@ function initSettings() {
       announcedImgPreview.style.display = 'none';
     }
   }
+
+  // Initialize Bank Account fields
+  const ticketAccInput = document.getElementById('settings-ticket-account');
+  const ticketRecInput = document.getElementById('settings-ticket-recipient');
+  const shopAccInput = document.getElementById('settings-shop-account');
+  const shopRecInput = document.getElementById('settings-shop-recipient');
+
+  if (ticketAccInput) ticketAccInput.value = settings.ticketAccount || '';
+  if (ticketRecInput) ticketRecInput.value = settings.ticketRecipient || '';
+  if (shopAccInput) shopAccInput.value = settings.shopAccount || '';
+  if (shopRecInput) shopRecInput.value = settings.shopRecipient || '';
 }
 function saveSettings() {
   const limit = parseInt(document.getElementById('settings-limit').value) || 0;
@@ -1166,6 +1215,23 @@ function saveSettings() {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   showToast('✅', 'Тохиргоо хадгалагдлаа', '');
   refreshAll();
+}
+function saveBankAccountSettings() {
+  const settings = getSettings();
+  const ticketAcc = document.getElementById('settings-ticket-account').value.trim();
+  const ticketRec = document.getElementById('settings-ticket-recipient').value.trim();
+  const shopAcc = document.getElementById('settings-shop-account').value.trim();
+  const shopRec = document.getElementById('settings-shop-recipient').value.trim();
+
+  settings.ticketAccount = ticketAcc || '5070158439';
+  settings.ticketRecipient = ticketRec || 'Б. БОЛД (BOOGIIPVVZ)';
+  settings.shopAccount = shopAcc || '5007328905';
+  settings.shopRecipient = shopRec || 'Т.Буянбат';
+
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  showToast('✅', 'Банкны дансны мэдээлэл хадгалагдлаа', '');
+  initSettings();
+  window.dispatchEvent(new Event('storage'));
 }
 function compressImage(file, maxW, maxH, callback) {
   const reader = new FileReader();
