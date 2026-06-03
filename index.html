@@ -2871,7 +2871,7 @@ updateScrollEffects();
 /* ---- COUNTDOWN TIMER ---- */
 let countdownInterval = null;
 function updateCountdown() {
-  let settings = { totalLimit: 0, countdownTarget: "", countdownEnabled: false };
+  let settings = { totalLimit: 0, countdownTarget: "2026-06-15T00:00", countdownEnabled: true };
   try {
     settings = JSON.parse(localStorage.getItem('boogiipvvz_settings') || JSON.stringify(settings));
   } catch(e) {}
