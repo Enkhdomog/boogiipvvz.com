@@ -2,6 +2,7 @@
 <html lang="mn">
 <head>
   <meta charset="UTF-8" />
+  <script src="db-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOOGIIPVVZ — Сугалааны Бүртгэл</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -592,22 +593,23 @@
     return changed;
   }
 
-  // Load config then start sync
-  fetch('/db-config.json')
-    .then(r => r.json())
-    .then(config => {
-      if (config.databaseURL) {
-        let url = config.databaseURL;
-        if (!url.endsWith('/')) url += '/';
-        apiGet = url + 'boogiipvvz.json';
-        apiSave = url + 'boogiipvvz.json';
-        useFirebase = true;
-      }
-      startSync();
-    })
-    .catch(() => {
-      startSync();
-    });
+  // Read config from global variable (loaded via db-config.js) or fallback
+  const config = window.BOOGIIPVVZ_DB_CONFIG || {};
+  const isLocalServer = window.location.protocol === 'http:' && (
+    window.location.hostname === 'localhost' || 
+    window.location.hostname === '127.0.0.1' || 
+    window.location.hostname.startsWith('192.168.') || 
+    window.location.hostname.startsWith('10.') || 
+    window.location.hostname.startsWith('172.')
+  );
+  if (config.databaseURL && !isLocalServer) {
+    let url = config.databaseURL;
+    if (!url.endsWith('/')) url += '/';
+    apiGet = url + 'boogiipvvz.json';
+    apiSave = url + 'boogiipvvz.json';
+    useFirebase = true;
+  }
+  startSync();
 
   function startSync() {
     // Initial sync

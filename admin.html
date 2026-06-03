@@ -2,6 +2,7 @@
 <html lang="mn">
 <head>
   <meta charset="UTF-8"/>
+  <script src="db-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>BOOGIIPVVZ — Админ Хэсэг</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
@@ -481,22 +482,23 @@
     return changed;
   }
 
-  // Load config then start sync
-  fetch('/db-config.json')
-    .then(r => r.json())
-    .then(config => {
-      if (config.databaseURL) {
-        let url = config.databaseURL;
-        if (!url.endsWith('/')) url += '/';
-        apiGet = url + 'boogiipvvz.json';
-        apiSave = url + 'boogiipvvz.json';
-        useFirebase = true;
-      }
-      startSync();
-    })
-    .catch(() => {
-      startSync();
-    });
+  // Read config from global variable (loaded via db-config.js) or fallback
+  const config = window.BOOGIIPVVZ_DB_CONFIG || {};
+  const isLocalServer = window.location.protocol === 'http:' && (
+    window.location.hostname === 'localhost' || 
+    window.location.hostname === '127.0.0.1' || 
+    window.location.hostname.startsWith('192.168.') || 
+    window.location.hostname.startsWith('10.') || 
+    window.location.hostname.startsWith('172.')
+  );
+  if (config.databaseURL && !isLocalServer) {
+    let url = config.databaseURL;
+    if (!url.endsWith('/')) url += '/';
+    apiGet = url + 'boogiipvvz.json';
+    apiSave = url + 'boogiipvvz.json';
+    useFirebase = true;
+  }
+  startSync();
 
   function startSync() {
     // Initial sync
@@ -1499,7 +1501,7 @@ async function doLogin() {
   );
 
   if (isValid) {
-    localStorage.setItem(AUTH_KEY, btoa(user + ':' + Date.now()));
+    sessionStorage.setItem(AUTH_KEY, btoa(user + ':' + Date.now()));
     err.classList.remove('show');
     showAdmin(user);
   } else {
@@ -1509,7 +1511,7 @@ async function doLogin() {
 }
 
 function doLogout() {
-  localStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem(AUTH_KEY);
   document.getElementById('admin-layout').classList.remove('show');
   document.getElementById('login-page').style.display = 'flex';
 }
@@ -1550,18 +1552,18 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const session = localStorage.getItem(AUTH_KEY);
+  const session = sessionStorage.getItem(AUTH_KEY);
   if (session) {
     try {
       const decoded = atob(session).split(':');
       const ts = parseInt(decoded[1]);
-      // Session valid for 8 hours
-      if (Date.now() - ts < 8 * 3600 * 1000) {
+      // Session valid for 2 hours (more secure, requires relogin if idle or closed)
+      if (Date.now() - ts < 2 * 3600 * 1000) {
         showAdmin(decoded[0]);
         return;
       }
     } catch(e) {}
-    localStorage.removeItem(AUTH_KEY);
+    sessionStorage.removeItem(AUTH_KEY);
   }
   document.getElementById('act-phone').focus && null;
 });
