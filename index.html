@@ -2989,7 +2989,7 @@ function getShopProducts() {
     const stored = localStorage.getItem('boogiipvvz_shop_products');
     if (!stored) return [];
     const products = JSON.parse(stored);
-    return products.filter(p => !p.id.startsWith('PROD-DEFAULT-'));
+    return products.filter(p => !p.id.startsWith('PROD-DEFAULT-') && p.visible !== false);
   } catch(e) {
     return [];
   }

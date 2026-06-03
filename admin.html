@@ -1913,22 +1913,45 @@ function renderProducts() {
     return;
   }
   
-  listWrapper.innerHTML = products.map(p => `
-    <div class="card" style="padding:12px; display:flex; flex-direction:column; gap:8px; border:1px solid var(--border); border-radius:8px;">
-      <div style="width:100%; height:140px; overflow:hidden; border-radius:6px; background:#18181f; display:flex; align-items:center; justify-content:center;">
-        <img src="${p.image || 'images/sneaker_collection.jpg'}" style="width:100%; height:100%; object-fit:cover;" alt="${p.name}"/>
+  listWrapper.innerHTML = products.map(p => {
+    const isVisible = p.visible !== false;
+    const statusBadge = isVisible
+      ? `<span style="background:rgba(74,222,128,0.1); border:1px solid rgba(74,222,128,0.3); color:#4ade80; padding:2px 8px; border-radius:100px; font-size:0.7rem; font-weight:700; display:inline-block;">🟢 Идэвхтэй</span>`
+      : `<span style="background:rgba(230,57,70,0.1); border:1px solid rgba(230,57,70,0.3); color:#e63946; padding:2px 8px; border-radius:100px; font-size:0.7rem; font-weight:700; display:inline-block;">🔴 Нуусан</span>`;
+
+    return `
+      <div class="card" style="padding:12px; display:flex; flex-direction:column; gap:8px; border:1px solid var(--border); border-radius:8px;">
+        <div style="width:100%; height:140px; overflow:hidden; border-radius:6px; background:#18181f; display:flex; align-items:center; justify-content:center; position:relative;">
+          <img src="${p.image || 'images/sneaker_collection.jpg'}" style="width:100%; height:100%; object-fit:cover;" alt="${p.name}"/>
+        </div>
+        <div style="font-weight:700; font-size:0.9rem; min-height:40px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">${p.name}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="color:var(--gold); font-weight:800; font-size:0.95rem;">${p.price.toLocaleString()}₮</div>
+          ${statusBadge}
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:4px;">
+          ${p.sizes.map(s => `<span style="background:var(--surface); border:1px solid var(--border); padding:2px 6px; border-radius:4px;">${s}</span>`).join('')}
+        </div>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button class="btn-gold" style="padding:6px; font-size:0.75rem; width:100%; box-shadow:none; height:auto; margin-top:0;" onclick="openEditProductModal('${p.id}')">✏️ Засах</button>
+          <button class="btn-gold" style="padding:6px; font-size:0.75rem; width:100%; box-shadow:none; height:auto; margin-top:0; background:${isVisible ? '#2a2a35' : 'var(--gold)'}; border-color:${isVisible ? 'var(--border)' : 'var(--gold)'}; color:${isVisible ? '#88a' : '#000'};" onclick="toggleProductVisibility('${p.id}')">${isVisible ? '👁️ Нуух' : '👁️ Гаргах'}</button>
+          <button class="del-btn" style="padding:6px; font-size:0.75rem; width:50px; margin-top:0; height:auto;" onclick="deleteProduct('${p.id}')">🗑</button>
+        </div>
       </div>
-      <div style="font-weight:700; font-size:0.9rem; min-height:40px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">${p.name}</div>
-      <div style="color:var(--gold); font-weight:800; font-size:0.95rem;">${p.price.toLocaleString()}₮</div>
-      <div style="font-size:0.75rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:4px;">
-        ${p.sizes.map(s => `<span style="background:var(--surface); border:1px solid var(--border); padding:2px 6px; border-radius:4px;">${s}</span>`).join('')}
-      </div>
-      <div style="display:flex; gap:8px; margin-top:8px;">
-        <button class="btn-gold" style="padding:8px; font-size:0.8rem; width:100%; box-shadow:none; height:auto; margin-top:0;" onclick="openEditProductModal('${p.id}')">✏️ Засах</button>
-        <button class="del-btn" style="padding:8px; font-size:0.8rem; width:100%; margin-top:0; height:auto;" onclick="deleteProduct('${p.id}')">🗑 Устгах</button>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
+}
+
+function toggleProductVisibility(id) {
+  let products = [];
+  try { products = JSON.parse(localStorage.getItem('boogiipvvz_shop_products') || '[]'); } catch(e) {}
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  
+  product.visible = (product.visible === false) ? true : false;
+  localStorage.setItem('boogiipvvz_shop_products', JSON.stringify(products));
+  showToast('👁️', product.visible ? 'Дэлгэцэнд гаргалаа' : 'Дэлгэцнээс нуулаа', product.name);
+  refreshAll();
 }
 
 function openEditProductModal(id) {
