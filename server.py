@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""
+BOOGIIPVVZ Shared Database Server
+- Serves static files (HTML, CSS, images, etc.)
+- Exposes /api/data (GET) and /api/save (POST) for shared JSON database
+- All devices on the same network share the same database.json
+"""
+
+import http.server
+import json
+import os
+import socketserver
+import socket
+import sys
+import threading
+from urllib.parse import urlparse
+
+DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'database.json')
+PORT = 8000
+
+def get_local_ip():
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except:
+        return "127.0.0.1"
+
+def read_db():
+    if not os.path.exists(DB_FILE):
+        return {}
+    try:
+        with open(DB_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except:
+        return {}
+
+def write_db(data):
+    with open(DB_FILE, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+_db_lock = threading.Lock()
+
+class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=os.path.dirname(os.path.abspath(__file__)), **kwargs)
+
+    def add_cors_headers(self):
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.add_cors_headers()
+        self.end_headers()
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        if parsed.path == '/api/data':
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.add_cors_headers()
+            self.end_headers()
+            with _db_lock:
+                data = read_db()
+            self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
+            return
+        super().do_GET()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        if parsed.path == '/api/save':
+            length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(length)
+            try:
+                incoming = json.loads(body.decode('utf-8'))
+                with _db_lock:
+                    db = read_db()
+                    # incoming is {key: value} — merge into db
+                    for k, v in incoming.items():
+                        if v is None:
+                            db.pop(k, None)
+                        else:
+                            db[k] = v
+                    write_db(db)
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.add_cors_headers()
+                self.end_headers()
+                self.wfile.write(b'{"ok":true}')
+            except Exception as e:
+                self.send_response(400)
+                self.add_cors_headers()
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}).encode())
+            return
+        self.send_response(404)
+        self.end_headers()
+
+    def log_message(self, format, *args):
+        # Suppress noisy per-request logs; only log errors
+        if args and len(args) >= 2 and str(args[1]) not in ('200', '304'):
+            super().log_message(format, *args)
+
+if __name__ == '__main__':
+    local_ip = get_local_ip()
+    print("=" * 60)
+    print("  BOOGIIPVVZ SHARED DATABASE SERVER")
+    print("=" * 60)
+    print()
+    print(f"  PC дээр нээх:    http://localhost:{PORT}/index.html")
+    print(f"  Утсан дээр нээх: http://{local_ip}:{PORT}/index.html")
+    print(f"  Admin:           http://{local_ip}:{PORT}/admin.html")
+    print()
+    print("  Утасны WiFi PC-тэй ижил сүлжээнд байх ёстой!")
+    print()
+    print("  Ctrl+C дарж серверийг зогсооно.")
+    print("=" * 60)
+
+    # Initialize empty DB if not exists
+    if not os.path.exists(DB_FILE):
+        write_db({})
+        print(f"\n  Шинэ database.json үүсгэгдлээ.")
+
+    with socketserver.ThreadingTCPServer(("", PORT), BoogiiHandler) as httpd:
+        httpd.allow_reuse_address = True
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\n\n  Сервер зогслоо.")
+            httpd.shutdown()

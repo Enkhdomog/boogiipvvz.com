@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BOOGIIPVVZ — Админ Хэсэг</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #F5C842; --gold-dark: #C8960C; --gold-light: #FFE082;
+      --red: #E63946; --red-dark: #C1121F; --red-light: #FF6B6B;
+      --green: #4ade80; --green-dark: #16a34a;
+      --bg: #07070A; --bg2: #0D0D14; --bg3: #12121E;
+      --surface: rgba(255,255,255,0.04); --surface2: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.08); --border-gold: rgba(245,200,66,0.3);
+      --text: #F0F0F5; --text-muted: #8888AA;
+      --radius: 14px; --radius-lg: 20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ===== LOGIN PAGE ===== */
+    .login-page {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(230,57,70,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 50% at 80% 100%, rgba(245,200,66,0.06) 0%, transparent 50%), var(--bg);
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%; max-width: 420px;
+      background: var(--bg2);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes rotateLogoText {
+      0%, 75% { transform: rotateY(0deg); }
+      87.5% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    .login-logo {
+      text-align: center; margin-bottom: 32px;
+    }
+    .login-logo .icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--gold), var(--red));
+      border-radius: 16px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin-bottom: 16px;
+      box-shadow: 0 0 40px rgba(245,200,66,0.25);
+    }
+    .login-logo h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      display: inline-block;
+      animation: rotateLogoText 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-style: preserve-3d;
+    }
+    .login-logo h1 span { color: var(--gold); }
+    .login-logo p { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px; }
+    .form-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 1rem; font-family: inherit;
+      transition: all 0.2s;
+    }
+    .form-input:focus { outline: none; border-color: var(--gold); background: var(--surface2); }
+    .form-input::placeholder { color: var(--text-muted); }
+    .btn-gold {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--bg); border-radius: var(--radius);
+      font-weight: 900; font-size: 1rem; font-family: inherit;
+      border: none; cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 24px rgba(245,200,66,0.3);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,200,66,0.4); }
+    .btn-red {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white; border-radius: var(--radius);
+      font-weight: 700; font-size: 0.875rem; font-family: inherit;
+      border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-red:hover { transform: translateY(-1px); }
+    .btn-outline {
+      padding: 10px 20px;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-weight: 600; font-size: 0.875rem; font-family: inherit;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .login-error {
+      background: rgba(230,57,70,0.12); border: 1px solid rgba(230,57,70,0.3);
+      border-radius: 10px; padding: 12px 16px;
+      color: var(--red-light); font-size: 0.85rem;
+      margin-top: 16px; display: none; text-align: center;
+    }
+    .login-error.show { display: block; }
+
+    /* ===== ADMIN LAYOUT ===== */
+    .admin-layout { display: none; min-height: 100vh; }
+    .admin-layout.show { display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px; flex-shrink: 0;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 24px 0;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 100;
+    }
+    .sidebar-logo {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .sidebar-logo .brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: inline-block;
+      animation: rotateLogoText 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-style: preserve-3d;
+    }
+    .sidebar-logo .brand span { color: var(--gold); }
+    .sidebar-logo .sub { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 24px;
+      color: var(--text-muted); font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .nav-item:hover { color: var(--text); background: var(--surface); }
+    .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(245,200,66,0.06); }
+    .nav-icon { font-size: 1.1rem; width: 20px; text-align: center; }
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 20px 24px 0;
+      border-top: 1px solid var(--border);
+    }
+    .logout-btn {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: none; border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .logout-btn:hover { border-color: var(--red-light); color: var(--red-light); }
+
+    /* Main content */
+    .main-content {
+      margin-left: 260px; flex: 1;
+      padding: 32px;
+      min-height: 100vh;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Page header */
+    .page-header { margin-bottom: 32px; }
+    .page-header h2 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900; }
+    .page-header p { color: var(--text-muted); margin-top: 4px; font-size: 0.9rem; }
+
+    /* Stats cards */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent, linear-gradient(90deg, var(--gold), var(--red)));
+    }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .stat-lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* Add ticket section */
+    .card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px;
+    }
+    .card-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .add-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: end; }
+    /* Mobile Header and Sidebar overlay */
+    .mobile-admin-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 95;
+    }
+    .mobile-menu-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 99;
+      backdrop-filter: blur(4px);
+    }
+    .sidebar-overlay.open {
+      display: block;
+    }
+
+    @media(max-width: 768px) {
+      .mobile-admin-header {
+        display: flex;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 100;
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+        padding-top: 80px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .add-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Table */
+    .table-wrapper { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: var(--bg3); padding: 14px 16px;
+      text-align: left; font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 16px; font-size: 0.875rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-green { background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.3); color: var(--green); }
+    .badge-gold  { background: rgba(245,200,66,0.12); border: 1px solid rgba(245,200,66,0.3); color: var(--gold); }
+    .badge-red   { background: rgba(230,57,70,0.12);  border: 1px solid rgba(230,57,70,0.3);  color: var(--red-light); }
+    .ticket-num { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--gold); font-size: 0.9rem; letter-spacing: 0.5px; }
+    .del-btn {
+      background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.2);
+      color: var(--red-light); border-radius: 8px; padding: 5px 10px;
+      font-size: 0.75rem; cursor: pointer; transition: all 0.2s; font-family: inherit; font-weight: 700;
+    }
+    .del-btn:hover { background: rgba(230,57,70,0.25); }
+
+    /* Search */
+    .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    .search-box { position: relative; }
+    .search-box input { padding-left: 36px; width: 260px; }
+    .search-box::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; pointer-events: none; }
+
+    /* Settings page */
+    .settings-group { margin-bottom: 28px; }
+    .settings-group h3 { font-weight: 700; font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+
+    /* Toast */
+    .toast-area { position: fixed; top: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .toast {
+      background: var(--bg2); border: 1px solid var(--border-gold); border-radius: var(--radius);
+      padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+      min-width: 260px; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      animation: toastIn 0.35s ease; font-size: 0.85rem; pointer-events: all;
+    }
+    @keyframes toastIn { from { opacity:0; transform:translateX(60px); } to { opacity:1; transform:translateX(0); } }
+    .toast-icon { font-size: 1.3rem; }
+    .toast strong { display: block; font-weight: 700; }
+    .toast span { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* Confirm dialog */
+    .confirm-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+      z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .confirm-overlay.open { opacity: 1; pointer-events: all; }
+    .confirm-box {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 36px; max-width: 380px; width: 100%; text-align: center;
+      transform: scale(0.9); transition: transform 0.25s;
+    }
+    .confirm-overlay.open .confirm-box { transform: scale(1); }
+    .confirm-box h3 { font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
+    .confirm-box p { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 28px; }
+    .confirm-btns { display: flex; gap: 12px; justify-content: center; }
+
+    .divider-line { height: 1px; background: var(--border); margin: 24px 0; }
+    .inline-flex { display: inline-flex; align-items: center; gap: 8px; }
+    .text-gold { color: var(--gold); }
+    .mt-1 { margin-top: 4px; }
+    .text-sm { font-size: 0.825rem; }
+    .text-muted { color: var(--text-muted); }
+  </style>
+
+<script>
+/* =====================================================================
+   BOOGIIPVVZ SHARED DATABASE SYNC (Admin)
+===================================================================== */
+(function() {
+  const IS_SERVER = (location.protocol === 'http:' || location.protocol === 'https:') && location.hostname !== '';
+  if (!IS_SERVER) return;
+
+  const API_GET  = '/api/data';
+  const API_SAVE = '/api/save';
+
+  const _origSetItem    = localStorage.setItem.bind(localStorage);
+  const _origGetItem    = localStorage.getItem.bind(localStorage);
+  const _origRemoveItem = localStorage.removeItem.bind(localStorage);
+
+  localStorage.setItem = function(key, value) {
+    _origSetItem(key, value);
+    if (key.startsWith('boogiipvvz_')) {
+      fetch(API_SAVE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [key]: value })
+      }).catch(() => {});
+    }
+  };
+
+  localStorage.removeItem = function(key) {
+    _origRemoveItem(key);
+    if (key.startsWith('boogiipvvz_')) {
+      fetch(API_SAVE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [key]: null })
+      }).catch(() => {});
+    }
+  };
+
+  window.pullFromServer = function(callback) {
+    fetch(API_GET)
+      .then(r => r.json())
+      .then(data => {
+        Object.keys(data).forEach(k => {
+          if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+            _origSetItem(k, data[k]);
+          }
+        });
+        if (callback) callback();
+      })
+      .catch(() => { if (callback) callback(); });
+  };
+
+  // Initial pull then show page
+  pullFromServer(() => {});
+
+  // Periodic sync every 4 seconds
+  setInterval(() => {
+    fetch(API_GET)
+      .then(r => r.json())
+      .then(data => {
+        let changed = false;
+        Object.keys(data).forEach(k => {
+          if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+            _origSetItem(k, data[k]);
+            changed = true;
+          }
+        });
+        if (changed && typeof refreshAll === 'function') refreshAll();
+      })
+      .catch(() => {});
+  }, 4000);
+})();
+</script>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div class="login-page" id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon" style="display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="#ffffff" style="display:block;">
+          <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
+        </svg>
+      </div>
+      <h1>BOOGII<span>PVVZ</span></h1>
+      <p>Удирдлагын Хэсэг — Admin Panel</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Нэвтрэх нэр</label>
+      <input class="form-input" type="text" id="login-user" placeholder="admin" autocomplete="username"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Нууц үг</label>
+      <input class="form-input" type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+    <button class="btn-gold" onclick="doLogin()">🔑 Нэвтрэх</button>
+    <div class="login-error" id="login-error">⚠️ Нэвтрэх нэр эсвэл нууц үг буруу байна!</div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LAYOUT ===== -->
+<div class="admin-layout" id="admin-layout">
+
+  <!-- Mobile Header -->
+  <header class="mobile-admin-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">☰</button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div style="width:24px;height:24px;background:linear-gradient(135deg, var(--gold), var(--red));border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-gold);flex-shrink:0;">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="#ffffff" style="display:block;">
+            <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
+          </svg>
+        </div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:0.9rem;line-height:1.2;">BOOGII<span style="color:var(--gold);">PVVZ</span></div>
+      </div>
+    </div>
+    <div id="mobile-admin-username-display" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">👤 Admin</div>
+  </header>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" style="display:flex;align-items:center;gap:10px;padding:0 24px 24px;border-bottom:1px solid var(--border);margin-bottom:12px;">
+      <div class="logo-icon" style="width:30px;height:30px;background:linear-gradient(135deg, var(--gold), var(--red));border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-gold);flex-shrink:0;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff" style="display:block;">
+          <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand" style="line-height:1.2;">BOOGII<span>PVVZ</span></div>
+        <div class="sub">Admin Panel</div>
+      </div>
+    </div>
+
+    <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+      <span class="nav-icon">📊</span> Хянах самбар
+    </div>
+    <div class="nav-item" onclick="showPage('requests')" id="nav-requests">
+      <span class="nav-icon">📥</span> Хүсэлтүүд <span class="badge badge-red" id="requests-badge" style="margin-left:auto;display:none;background:var(--red);border-color:var(--red-dark);color:white;">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('activate')" id="nav-activate">
+      <span class="nav-icon">✅</span> Сугалаа идэвхжүүлэх
+    </div>
+    <div class="nav-item" onclick="showPage('tickets')" id="nav-tickets">
+      <span class="nav-icon">🎟</span> Бүх сугалаанууд
+    </div>
+    <div class="nav-item" onclick="showPage('shoporders')" id="nav-shoporders">
+      <span class="nav-icon">🛍️</span> Дэлгүүрийн захиалга <span class="badge badge-red" id="shoporders-badge" style="margin-left:auto;display:none;background:var(--red);border-color:var(--red-dark);color:white;">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('manageproducts')" id="nav-manageproducts">
+      <span class="nav-icon">👟</span> Бараа удирдах
+    </div>
+    <div class="nav-item" onclick="showPage('chat')" id="nav-chat">
+      <span class="nav-icon">💬</span> Чатууд <span class="badge badge-red" id="chat-badge" style="margin-left:auto;display:none;background:var(--red);border-color:var(--red-dark);color:white;">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('settings')" id="nav-settings">
+      <span class="nav-icon">⚙️</span> Тохиргоо
+    </div>
+
+    <div class="sidebar-bottom">
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px" id="admin-username-display"></div>
+      <button class="logout-btn" onclick="doLogout()">
+        <span>🚪</span> Гарах
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h2>📊 Хянах самбар</h2>
+        <p>BOOGIIPVVZ сугалааны ерөнхий мэдээлэл</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="dash-total">0</div>
+          <div class="stat-lbl">Нийт идэвхтэй сугалаа</div>
+        </div>
+        <div class="stat-card" style="--accent: linear-gradient(90deg,#F5C842,#C8960C)">
+          <div class="stat-num" style="color:var(--gold)" id="dash-requests">0</div>
+          <div class="stat-lbl">Шинэ Хүсэлтүүд</div>
+        </div>
+        <div class="stat-card" style="--accent: linear-gradient(90deg,#4ade80,#16a34a)">
+          <div class="stat-num" style="color:var(--green)" id="dash-today">0</div>
+          <div class="stat-lbl">Өнөөдрийн</div>
+        </div>
+        <div class="stat-card" style="--accent: linear-gradient(90deg,#60a5fa,#818cf8)">
+          <div class="stat-num" style="color:#60a5fa" id="dash-phones">0</div>
+          <div class="stat-lbl">Давхардаагүй утас</div>
+        </div>
+        <div class="stat-card" style="--accent: linear-gradient(90deg,var(--red-light),var(--red-dark))">
+          <div class="stat-num" style="color:var(--red-light)" id="dash-limit">00</div>
+          <div class="stat-lbl">Нийт сугалаа лимит</div>
+        </div>
+      </div>
+
+      <!-- Limit Settings Quick Card -->
+      <div class="card" style="border-color: var(--border-gold); background: linear-gradient(135deg, var(--bg2), rgba(245,200,66,0.02)); margin-bottom: 24px;">
+        <div class="card-title">🏆 Сугалааны нийт лимит тохируулах</div>
+        <div style="display: flex; gap: 16px; align-items: center; max-width: 500px; flex-wrap: wrap;">
+          <input class="form-input" type="number" id="dash-limit-input" placeholder="Нийт сугалааны тоог оруулна уу" min="0" style="flex: 1; min-width: 200px;"/>
+          <button class="btn-gold" style="width: auto; padding: 14px 28px;" onclick="saveDashLimit()">💾 Хадгалах</button>
+        </div>
+        <p class="text-sm text-muted" style="margin-top: 10px;">Энд оруулсан тоо үндсэн вэбсайт (index.html) дээр шууд "Нийт сугалаа" хэсэгт харагдах болно.</p>
+      </div>
+
+      <!-- Recent -->
+      <div class="card">
+        <div class="card-title">🕐 Сүүлийн идэвхжүүлсэн сугалаанууд</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Сугалааны дугаар</th><th>Дүн</th><th>Огноо</th></tr>
+            </thead>
+            <tbody id="recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="page" id="page-requests">
+      <div class="page-header">
+        <h2>📥 Хүлээгдэж буй хүсэлтүүд</h2>
+        <p>Хэрэглэгчдийн илгээсэн сугалаа авах хүсэлтүүд. Төлбөр Хаан банкинд орсон эсэхийг шалгаад баталгаажуулна уу.</p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Нэр</th><th>Утасны дугаар</th><th>Сугалааны тоо</th><th>Төлөх дүн</th><th>Огноо</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="requests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVATE -->
+    <div class="page" id="page-activate">
+      <div class="page-header">
+        <h2>✅ Сугалаа идэвхжүүлэх</h2>
+        <p>Хаан банкаар төлбөр хийсэн үйлчлэгчийн утасны дугаарыг оруулж сугалааг идэвхжүүлнэ</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📱 Шинэ сугалаа идэвхжүүлэх</div>
+        <div class="add-form">
+          <div>
+            <label class="form-label">Хэрэглэгчийн нэр</label>
+            <input class="form-input" type="text" id="act-name" placeholder="Жишээ: Бат" maxlength="30"/>
+          </div>
+          <div>
+            <label class="form-label">Утасны дугаар</label>
+            <input class="form-input" type="tel" id="act-phone" placeholder="99001122" maxlength="8"/>
+          </div>
+          <div>
+            <label class="form-label">Сугалааны тоо</label>
+            <select class="form-input" id="act-qty">
+              <option value="1" selected>1 сугалаа — 50,000₮</option>
+              <option value="2">2 сугалаа — 100,000₮</option>
+              <option value="3">3 сугалаа — 150,000₮</option>
+              <option value="5">5 сугалаа — 250,000₮</option>
+              <option value="10">10 сугалаа — 500,000₮</option>
+              <option value="custom">Өөр тоо</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">&nbsp;</label>
+            <button class="btn-gold" style="width:auto;padding:14px 28px" onclick="activateTicket()">✅ Идэвхжүүлэх</button>
+          </div>
+        </div>
+
+        <div id="custom-qty-row" style="display:none;margin-top:16px">
+          <label class="form-label">Өөр тоо оруулах</label>
+          <input class="form-input" type="number" id="act-custom-qty" placeholder="Тоо оруулна уу" min="1" max="100" style="max-width:200px"/>
+        </div>
+
+        <div id="act-note" style="margin-top:16px;padding:14px 16px;background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2);border-radius:12px;font-size:0.85rem;color:var(--text-muted);display:none">
+          <strong class="text-gold">Анхаарна уу:</strong> Сугалааны дугаар автоматаар үүсгэгдэж, системд хадгалагдана.
+        </div>
+      </div>
+
+      <!-- Quick history -->
+      <div class="card">
+        <div class="card-title">📋 Сүүлд идэвхжүүлсэн (10)</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Дугаарууд</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th></th></tr>
+            </thead>
+            <tbody id="act-recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL TICKETS -->
+    <div class="page" id="page-tickets">
+      <div class="page-header">
+        <h2>🎟 Бүх сугалаанууд</h2>
+        <p>Системд хадгалагдсан бүх идэвхтэй сугалаанууд</p>
+      </div>
+
+      <div class="card">
+        <div class="table-controls">
+          <div class="search-box">
+            <input class="form-input" type="text" id="search-input" placeholder="Утас эсвэл дугаараар хайх..." oninput="renderAllTickets()"/>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn-outline" onclick="exportCSV()">📥 CSV татах</button>
+            <button class="btn-red" onclick="confirmClearAll()">🗑 Бүгдийг устгах</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Сугалааны дугаар</th><th>Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="all-tickets-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;font-size:0.8rem;color:var(--text-muted)" id="ticket-count-label"></div>
+      </div>
+    </div>
+
+    <!-- SHOP ORDERS -->
+    <div class="page" id="page-shoporders">
+      <div class="page-header">
+        <h2>🛍️ Дэлгүүрийн Урдчилсан Захиалга</h2>
+        <p>Хэрэглэгчдийн пүүз захиалсан хүсэлтүүд. Төлбөр орсон эсэхийг баталгаажуулж зөвшөөрнө үү.</p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Захиалагч</th><th>Утасны дугаар</th><th>Бараанууд</th><th>Хүргэлт / Хаяг</th><th>Нийт үнэ</th><th>Огноо</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="shoporders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGE PRODUCTS -->
+    <div class="page" id="page-manageproducts">
+      <div class="page-header">
+        <h2>👟 Бараа Удирдах</h2>
+        <p>Дэлгүүрт зарагдах пүүзнүүдийг нэмэх, хасах болон хэмжээ (Size) тохируулах.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-title">➕ Шинэ пүүз нэмэх</div>
+        <div class="add-form" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div style="grid-column: span 2;">
+            <label class="form-label">Пүүзний нэр</label>
+            <input class="form-input" type="text" id="prod-name" placeholder="Жишээ нь: Nike Air Jordan 1 Retro High OG"/>
+          </div>
+          <div>
+            <label class="form-label">Үнэ (₮)</label>
+            <input class="form-input" type="number" id="prod-price" placeholder="Жишээ нь: 350000"/>
+          </div>
+          <div>
+            <label class="form-label">Зураг оруулах</label>
+            <input class="form-input" type="file" id="prod-image" accept="image/*" style="padding: 10px;"/>
+          </div>
+          <div style="grid-column: span 2;">
+            <label class="form-label">Боломжит хэмжээнүүд (Sizes)</label>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;" id="prod-sizes-wrapper">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="36"/> 36</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="37"/> 37</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="38"/> 38</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="39"/> 39</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="40"/> 40</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="41"/> 41</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="42"/> 42</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="43"/> 43</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="44"/> 44</label>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.9rem; cursor:pointer;"><input type="checkbox" value="45"/> 45</label>
+            </div>
+          </div>
+          <div style="grid-column: span 2; margin-top: 8px;">
+            <button class="btn-gold" style="width:auto;" onclick="addProduct()">👟 Барааг Нэмэх</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👟 Одоо байгаа барааны жагсаалт</div>
+        <div id="products-list-wrapper" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:16px; margin-top:16px;">
+          <!-- Products will render here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT PAGE -->
+    <div class="page" id="page-chat">
+      <style>
+        .chat-session-item:hover {
+          background: rgba(255, 255, 255, 0.02) !important;
+        }
+        .chat-session-item.active {
+          background: rgba(255, 255, 255, 0.05) !important;
+        }
+      </style>
+      <div class="page-header">
+        <h2><span style="font-size: 1.3rem;">💬</span> Хэрэглэгчийн чатууд</h2>
+        <p>Вэбсайт дээр байгаа хэрэглэгчидтэй бодит цаг хугацаанд харилцах.</p>
+      </div>
+      
+      <div class="card" style="padding:0; display:flex; height:600px; overflow:hidden; border-radius:12px; background:var(--bg2); border:1px solid var(--border);">
+        <!-- Chat Sessions Sidebar -->
+        <div style="width:280px; border-right:1px solid var(--border); display:flex; flex-direction:column; background:var(--bg3);">
+          <div style="padding:16px; font-weight:800; font-size:0.9rem; border-bottom:1px solid var(--border); color:#fff;">Идэвхтэй чатууд</div>
+          <div id="admin-chat-sessions" style="flex:1; overflow-y:auto; display:flex; flex-direction:column;">
+            <!-- Chat session list items rendered here -->
+          </div>
+        </div>
+        
+        <!-- Chat conversation Area -->
+        <div style="flex:1; display:flex; flex-direction:column; background:var(--bg2);">
+          <div id="admin-chat-header" style="padding:16px; border-bottom:1px solid var(--border); font-weight:800; color:#fff; display:flex; align-items:center; justify-content:space-between;">
+            <span>Сонгосон чат байхгүй</span>
+            <span id="admin-chat-status" style="font-size:0.8rem; font-weight:400; color:var(--text-muted);">Хэрэглэгчийг сонгож чатлана уу</span>
+          </div>
+          
+          <!-- Messages List -->
+          <div id="admin-chat-messages" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px; background: rgba(0,0,0,0.15);">
+            <div style="text-align:center; margin-top:150px; color:var(--text-muted); font-size:0.9rem;">
+              <span style="font-size: 1.2rem;">💬</span> Чатлах хэрэглэгчийг зүүн цэснээс сонгоно уу
+            </div>
+          </div>
+          
+          <!-- Input Area -->
+          <div id="admin-chat-input-container" style="padding:16px; border-top:1px solid var(--border); display:none; gap:10px; background:var(--bg3);">
+            <input type="text" id="admin-chat-input" placeholder="Мессеж бичих..." style="flex:1; background:#1a1a24; border:1px solid #333; border-radius:30px; padding:12px 20px; color:#fff; font-size:0.9rem; outline:none;" onkeydown="handleAdminChatKey(event)">
+            <button class="btn-gold" style="width:auto; padding:0 24px; border-radius:30px; font-weight:800; font-size:0.9rem; height:44px;" onclick="sendAdminChatMessage()">Илгээх</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <h2>⚙️ Тохиргоо</h2>
+        <p>Систем болон хэрэглэгчийн тохиргоо</p>
+      </div>
+
+      <div class="card">
+        <div class="settings-group">
+          <h3>🔐 Нууц үг солих</h3>
+          <div style="display:grid;gap:16px;max-width:400px">
+            <div>
+              <label class="form-label">Одоогийн нууц үг</label>
+              <input class="form-input" type="password" id="pw-current" placeholder="Одоогийн нууц үг"/>
+            </div>
+            <div>
+              <label class="form-label">Шинэ нууц үг</label>
+              <input class="form-input" type="password" id="pw-new" placeholder="Шинэ нууц үг"/>
+            </div>
+            <div>
+              <label class="form-label">Нууц үг давтах</label>
+              <input class="form-input" type="password" id="pw-confirm" placeholder="Давтах"/>
+            </div>
+            <button class="btn-gold" style="width:auto;padding:12px 24px" onclick="changePassword()">Нууц үг солих</button>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="settings-group">
+          <h3>🏆 Сугалааны тохиргоо</h3>
+          <div style="display:grid;gap:16px;max-width:400px;margin-bottom:20px;">
+            <div>
+              <label class="form-label">Нийт сугалааны тоо (Лимит)</label>
+              <input class="form-input" type="number" id="settings-limit" placeholder="Жишээ: 10000" min="0"/>
+            </div>
+            <div>
+              <label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;">
+                <input type="checkbox" id="settings-countdown-enabled" style="width:18px;height:18px;cursor:pointer;accent-color:var(--gold);"/>
+                Тоолох хугацааг (Countdown) идэвхжүүлэх
+              </label>
+            </div>
+            <div id="settings-countdown-wrapper" style="display:none;">
+              <label class="form-label">Дуусах огноо, цаг</label>
+              <input class="form-input" type="datetime-local" id="settings-countdown-target"/>
+            </div>
+            <button class="btn-gold" style="width:auto;padding:12px 24px" onclick="saveSettings()">💾 Хадгалах</button>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="settings-group">
+          <h3>🖥️ Нүүр хуудасны агуулга засварлах</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 12px">Нүүр хуудасны гарчиг, эхлэх хугацааны бадж болон зарлагдсан сугалааны нэр, зургийг тохируулах.</p>
+          <div style="display:grid; gap:16px; max-width:600px; margin-bottom:20px">
+            <div>
+              <label class="form-label">Нүүр хуудасны Бадж (Сугалаа эхлэх өдөр гэх мэт)</label>
+              <input class="form-input" type="text" id="settings-hero-badge" placeholder="Жишээ: BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3"/>
+            </div>
+            <div>
+              <label class="form-label">Нүүр хуудасны Гарчиг - Мөр 1</label>
+              <input class="form-input" type="text" id="settings-hero-title1" placeholder="Жишээ: BIG 13"/>
+            </div>
+            <div>
+              <label class="form-label">Нүүр хуудасны Гарчиг - Мөр 2</label>
+              <input class="form-input" type="text" id="settings-hero-title2" placeholder="Жишээ: СУГАЛАА"/>
+            </div>
+            <div>
+              <label class="form-label">Зарлагдсан сугалааны нэр (Зарын гарчиг)</label>
+              <input class="form-input" type="text" id="settings-announced-title" placeholder="Жишээ: Land cruiser Prado 150"/>
+            </div>
+            <div>
+              <label class="form-label">Зарлагдсан сугалааны зураг солих</label>
+              <input class="form-input" type="file" id="settings-announced-image" accept="image/*" style="padding: 10px;"/>
+              <div style="margin-top: 12px;">
+                <img id="settings-announced-image-preview" src="" style="max-width: 200px; border-radius: 8px; display: none; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"/>
+              </div>
+            </div>
+            <button class="btn-gold" style="width:auto; padding:12px 24px" onclick="saveFrontpageSettings()">💾 Хадгалах</button>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="settings-group">
+          <h3>📃 Мэдээллийн хуудасны текст засварлах</h3>
+          <p class="text-sm text-muted" style="margin-bottom: 12px">Бидний тухай, Нөхцөл, Нууцлалын бодлого, Холбоо барих болон Оригнал пүүзний хуудасны текстийг солих.</p>
+          <div style="display:grid; gap:16px; max-width:600px; margin-bottom:20px">
+            <div>
+              <label class="form-label">Засварлах хуудас сонгох</label>
+              <select class="form-input" id="edit-page-select" onchange="loadPageTextToEdit()">
+                <option value="about">🏢 Бидний тухай</option>
+                <option value="terms">📋 Үйлчилгээний нөхцөл</option>
+                <option value="privacy">🔒 Нууцлалын бодлого</option>
+                <option value="contact">📞 Холбоо барих</option>
+                <option value="sneakers">👟 Оригнал пүүзний тайлбар</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Агуулга (Зөвхөн Текст)</label>
+              <textarea class="form-input" id="edit-page-textarea" rows="12" style="font-family:sans-serif; font-size:0.9rem; line-height:1.4; resize:vertical; background:#1a1a24; color:#fff; border:1px solid #333; padding:12px;" placeholder="Текстээ энд оруулна уу..."></textarea>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px; line-height:1.4;">
+                💡 <b>Заавар:</b> Хэсгүүдийг хоосон мөрөөр (2 удаа Enter дарж) тусгаарлана. Эхний мөр нь гарчиг байна. Жагсаалт үүсгэх бол мөрийн эхэнд <b>-</b> эсвэл <b>*</b> тэмдэг тавина. Холбоо барих хуудсанд утас, фэйсбүүк, ажиллах цагийн бүтцийг өөрчлөхгүйгээр бичнэ үү.
+              </div>
+            </div>
+            <div style="display:flex; gap:12px">
+              <button class="btn-gold" style="width:auto; padding:12px 24px" onclick="savePageText()">💾 Хадгалах</button>
+              <button class="btn-outline" style="width:auto; padding:12px 24px" onclick="resetPageText()">🔄 Үндсэн агуулга сэргээх</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="settings-group">
+          <h3>📊 Дата хадгалалт</h3>
+          <p class="text-sm text-muted" style="margin-bottom:16px">Бүх мэдээлэл browser-ийн localStorage-д хадгалагдана. Дата экспортлох боломжтой.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn-outline" onclick="exportCSV()">📥 CSV татах</button>
+            <button class="btn-red" onclick="confirmClearAll()">🗑 Бүх датаг устгах</button>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="settings-group">
+          <h3>ℹ️ Систем мэдээлэл</h3>
+          <div style="font-size:0.875rem;color:var(--text-muted);line-height:2">
+            <div>Вэбсайт: <span class="text-gold">BOOGIIPVVZ.mn</span></div>
+            <div>Хувилбар: <span class="text-gold">v2.0</span></div>
+            <div>Нийт лимит: <span class="text-gold" id="settings-info-limit">00 сугалаа</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast area -->
+<div class="toast-area" id="toast-area"></div>
+
+<!-- Confirm dialog -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div style="font-size:2.5rem;margin-bottom:12px" id="confirm-icon">⚠️</div>
+    <h3 id="confirm-title">Устгах уу?</h3>
+    <p id="confirm-msg">Энэ үйлдлийг буцаах боломжгүй.</p>
+    <div class="confirm-btns">
+      <button class="btn-outline" onclick="closeConfirm()">Болих</button>
+      <button id="confirm-ok-btn">Устгах</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Product Modal Dialog -->
+<div class="confirm-overlay" id="edit-product-overlay" style="z-index: 5100;">
+  <div class="confirm-box" style="max-width: 480px; text-align: left; padding: 28px; position: relative;">
+    <button onclick="closeEditProductModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer; padding: 4px;">✕</button>
+    <h3 style="font-weight: 800; font-size: 1.20rem; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; font-family:'Montserrat',sans-serif;">✏️ Бараа Засварлах</h3>
+    
+    <input type="hidden" id="edit-prod-id" />
+    
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label class="form-label" style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; display:block;">Барааны Нэр</label>
+      <input class="form-input" type="text" id="edit-prod-name" placeholder="Жишээ: Air Jordan 1" style="width:100%; padding:10px 14px; background:var(--bg3); border:1px solid var(--border); border-radius:6px; color:#fff; font-size:0.9rem;" />
+    </div>
+    
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label class="form-label" style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; display:block;">Үнэ (₮)</label>
+      <input class="form-input" type="number" id="edit-prod-price" placeholder="Жишээ: 650000" style="width:100%; padding:10px 14px; background:var(--bg3); border:1px solid var(--border); border-radius:6px; color:#fff; font-size:0.9rem;" />
+    </div>
+
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label class="form-label" style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; display:block;">Барааны Зураг (Солих бол сонгох)</label>
+      <input class="form-input" type="file" id="edit-prod-image" accept="image/*" style="width:100%; padding:8px; background:var(--bg3); border:1px solid var(--border); border-radius:6px; color:#fff; font-size:0.85rem;" />
+      <div id="edit-prod-image-preview-wrapper" style="margin-top: 8px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 0.72rem; color: var(--text-muted);">Одоо байгаа зураг:</span>
+        <img id="edit-prod-image-preview" src="" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #18181f;" />
+      </div>
+    </div>
+    
+    <div class="form-group" style="margin-bottom: 24px;">
+      <label class="form-label" style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; display:block;">Боломжит хэмжээ (Sizes)</label>
+      <div id="edit-prod-sizes-wrapper" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; max-height: 120px; overflow-y: auto; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.15);">
+        <!-- Checkboxes will be injected dynamically -->
+      </div>
+    </div>
+    
+    <div style="display: flex; gap: 12px; justify-content: flex-end;">
+      <button class="del-btn" style="padding: 10px 20px; background: #2a2a35; border-color: var(--border); color: #fff; width: auto; font-size:0.85rem; border-radius:6px;" onclick="closeEditProductModal()">Цуцлах</button>
+      <button class="btn-gold" style="padding: 10px 20px; width: auto; font-size:0.85rem; border-radius:6px;" onclick="saveEditedProduct()">💾 Хадгалах</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONSTANTS & STORAGE HELPERS
+===================================================================== */
+const STORAGE_KEY = 'boogiipvvz_tickets';
+const AUTH_KEY    = 'boogiipvvz_auth';
+const PW_KEY      = 'boogiipvvz_pw';
+
+// Default credentials (stored hashed-ish via btoa)
+const DEFAULT_USER = 'admin';
+const DEFAULT_PASS = '123456';
+
+function getStoredPass() {
+  return localStorage.getItem(PW_KEY) || btoa(DEFAULT_PASS);
+}
+function getTickets() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveTickets(t) { localStorage.setItem(STORAGE_KEY, JSON.stringify(t)); }
+
+const SETTINGS_KEY = 'boogiipvvz_settings';
+function getSettings() {
+  const defaults = {
+    totalLimit: 0,
+    countdownTarget: '',
+    countdownEnabled: false,
+    heroBadgeText: 'BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3',
+    heroTitleLine1: 'BIG 13',
+    heroTitleLine2: 'СУГАЛАА',
+    announcedTitle: 'Land cruiser Prado 150',
+    announcedImage: 'images/hero_car_1779808185806.png'
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    return { ...defaults, ...saved };
+  } catch(e) {
+    return defaults;
+  }
+}
+function initSettings() {
+  const settings = getSettings();
+  const limitInput = document.getElementById('settings-limit');
+  const enabledInput = document.getElementById('settings-countdown-enabled');
+  const targetInput = document.getElementById('settings-countdown-target');
+  const wrapper = document.getElementById('settings-countdown-wrapper');
+  if (limitInput) limitInput.value = settings.totalLimit;
+  if (enabledInput) {
+    enabledInput.checked = settings.countdownEnabled;
+    if (wrapper) wrapper.style.display = settings.countdownEnabled ? 'block' : 'none';
+  }
+  if (targetInput) targetInput.value = settings.countdownTarget || '';
+
+  // Initialize frontpage fields
+  const heroBadgeInput = document.getElementById('settings-hero-badge');
+  const heroTitle1Input = document.getElementById('settings-hero-title1');
+  const heroTitle2Input = document.getElementById('settings-hero-title2');
+  const announcedTitleInput = document.getElementById('settings-announced-title');
+  const announcedImgPreview = document.getElementById('settings-announced-image-preview');
+
+  if (heroBadgeInput) heroBadgeInput.value = settings.heroBadgeText || '';
+  if (heroTitle1Input) heroTitle1Input.value = settings.heroTitleLine1 || '';
+  if (heroTitle2Input) heroTitle2Input.value = settings.heroTitleLine2 || '';
+  if (announcedTitleInput) announcedTitleInput.value = settings.announcedTitle || '';
+  if (announcedImgPreview) {
+    if (settings.announcedImage) {
+      announcedImgPreview.src = settings.announcedImage;
+      announcedImgPreview.style.display = 'block';
+    } else {
+      announcedImgPreview.style.display = 'none';
+    }
+  }
+}
+function saveSettings() {
+  const limit = parseInt(document.getElementById('settings-limit').value) || 0;
+  const enabled = document.getElementById('settings-countdown-enabled').checked;
+  const target = document.getElementById('settings-countdown-target').value;
+  if (enabled && !target) { showToast('⚠️', 'Дуусах хугацааг оруулна уу', ''); return; }
+  
+  const settings = getSettings();
+  settings.totalLimit = limit;
+  settings.countdownEnabled = enabled;
+  settings.countdownTarget = target;
+  
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  showToast('✅', 'Тохиргоо хадгалагдлаа', '');
+  refreshAll();
+}
+function compressImage(file, maxW, maxH, callback) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      let w = img.width;
+      let h = img.height;
+      if (w > maxW || h > maxH) {
+        if (w > h) {
+          h = Math.round(h * maxW / w);
+          w = maxW;
+        } else {
+          w = Math.round(w * maxH / h);
+          h = maxH;
+        }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      callback(dataUrl);
+    };
+    img.onerror = function() {
+      callback(e.target.result);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveFrontpageSettings() {
+  const settings = getSettings();
+  const heroBadgeInput = document.getElementById('settings-hero-badge');
+  const heroTitle1Input = document.getElementById('settings-hero-title1');
+  const heroTitle2Input = document.getElementById('settings-hero-title2');
+  const announcedTitleInput = document.getElementById('settings-announced-title');
+  const imageFileInput = document.getElementById('settings-announced-image');
+  
+  const heroBadge = heroBadgeInput ? heroBadgeInput.value.trim() : '';
+  const heroTitle1 = heroTitle1Input ? heroTitle1Input.value.trim() : '';
+  const heroTitle2 = heroTitle2Input ? heroTitle2Input.value.trim() : '';
+  const announcedTitle = announcedTitleInput ? announcedTitleInput.value.trim() : '';
+  const imageFile = imageFileInput ? imageFileInput.files[0] : null;
+  
+  settings.heroBadgeText = heroBadge || 'BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3';
+  settings.heroTitleLine1 = heroTitle1 || 'BIG 13';
+  settings.heroTitleLine2 = heroTitle2 || 'СУГАЛАА';
+  settings.announcedTitle = announcedTitle || 'Land cruiser Prado 150';
+  
+  const save = () => {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      showToast('✅', 'Нүүр хуудасны агуулга хадгалагдлаа', '');
+      initSettings();
+      if (imageFileInput) imageFileInput.value = '';
+      
+      // Dispatch standard storage event manually for self-tab testing if needed
+      window.dispatchEvent(new Event('storage'));
+    } catch(e) {
+      showToast('⚠️', 'Хадгалахад алдаа гарлаа', 'Зургийн хэмжээ хэтэрхий том байна.');
+    }
+  };
+  
+  if (imageFile) {
+    compressImage(imageFile, 800, 600, (compressedBase64) => {
+      settings.announcedImage = compressedBase64;
+      save();
+    });
+  } else {
+    save();
+  }
+}
+
+function saveDashLimit() {
+  const limitInput = document.getElementById('dash-limit-input');
+  if (!limitInput) return;
+  const limit = parseInt(limitInput.value) || 0;
+  const settings = getSettings();
+  settings.totalLimit = limit;
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  showToast('✅', 'Нийт лимит шинэчлэгдлээ', `${limit.toLocaleString()} сугалаа`);
+  const settingsLimit = document.getElementById('settings-limit');
+  if (settingsLimit) settingsLimit.value = limit;
+  refreshAll();
+}
+
+/* =====================================================================
+   PAGE TEXT EDITING LOGIC
+===================================================================== */
+const DEFAULT_PAGE_TEXTS = {
+  about: `BOOGIIPVVZ LLC — Итгэлтэй, шударга сугалааны платформ
+
+🎯 Бидний зорилго
+BOOGIIPVVZ нь Монголд анхдагч, шударга, ил тод сугалааны үйлчилгээ үзүүлэх зорилготой байгуулагдсан. Бидний зорилго бол хүн бүрт ижил тэгш боломж олгох, азын тоглоомыг шударга зохион байгуулж, хожсон хүмүүсийг бодитоор шагнах юм.
+
+✨ Онцлог давуу талууд
+- BIG-13 загварын шинэлэг сугалааны систем
+- Бүх гүйлгээ ил тод, шалгах боломжтой
+- Азтан шууд шагнагдана — хугацаа алддаггүй
+- Утасны дугаараар хялбар бүртгэл, хяналт
+- 24/7 хэрэглэгчийн дэмжлэг: 86-007-007
+
+🏆 BIG-13 Сугалаа гэж юу вэ?
+BIG-13 бол BOOGIIPVVZ-ийн гол сугалааны бүтээгдэхүүн бөгөөд нэг сугалааны үнэ 50,000₮. Нийт 13 азтан шалгарч, шагнал хуваарилагдана. Сугалаа бүрийн дугаар давтагдашгүй, хожлын шалгуур бүрэн ил тод байна.`,
+  terms: `Сугалаа худалдан авахаас өмнө дараах нөхцлийг анхааралтай уншна уу
+
+📌 Ерөнхий нөхцөл
+- Сугалаа худалдан авсан этгээд 18 ба түүнээс дээш насны иргэн байна.
+- Нэг удаад хамгийн бага 1, хамгийн их 100 ширхэг сугалаа авах боломжтой.
+- Худалдан авалт нь зөвхөн Хаан банкны шилжүүлгээр хийгдэнэ.
+- Гүйлгээний утга дээр утасны дугаараа заавал бичнэ.
+- Оруулсан мэдээлэл буруу бол хариуцлагыг хэрэглэгч өөрөө хүлээнэ.
+
+🎰 Сугалааны дүрэм
+- Сугалааны тоглолт зөвхөн BOOGIIPVVZ-ийн зохион байгуулалтаар явагдана.
+- Хожлын дүнг админ баталгаажуулж, олон нийтэд нээлттэй зарлана.
+- Хожсон шагналыг 72 цагийн дотор олгоно.
+- Шагналыг бусдад шилжүүлэх боломжгүй.
+- Маргаантай тохиолдолд BOOGIIPVVZ-ийн шийдвэр эцсийн байна.
+
+🚫 Буцаалт
+Худалдан авсан сугалааг буцаалт хийхгүй. Гүйлгээ хийхийн өмнө мэдээллээ шалгаарай.`,
+  privacy: `Таны мэдээллийн аюулгүй байдлыг бид нэн тэргүүнд тавьдаг
+
+📊 Цуглуулдаг мэдээлэл
+- Хэрэглэгчийн нэр
+- Утасны дугаар
+- Сугалааны захиалгын мэдээлэл (тоо, огноо)
+
+🛡️ Мэдээлэл хэрхэн ашиглагддаг
+- Зөвхөн сугалааны захиалга, баталгаажуулалтад ашиглана.
+- Хожлын мэдэгдэл илгээхэд ашиглана.
+- Гуравдагч этгээдэд зарж, дамжуулахгүй.
+- Маркетингийн зорилгоор зөвшөөрөлгүйгээр ашиглахгүй.
+
+🔐 Аюулгүй байдал
+Бид таны мэдээллийг зохих ёсоор хамгаалж, зөвхөн эрх бүхий ажилтнууд л хандах боломжтой. Аливаа мэдээллийн зөрчил илэрвэл нэн даруй таньд мэдэгдэнэ.`,
+  contact: `Асуулт, санал хүсэлтээ бидэнд илгээнэ үү
+
+📞 Лавлах утас
+86-007-007
+
+📘 Facebook
+https://www.facebook.com/boogij.p.z.hudaldaa
+
+🕐 Ажиллах цаг
+Даваа — Баасан: 09:00 – 18:00
+Бямба, Ням: Амарна
+Онлайн хүсэлт: 24/7`,
+  sneakers: `💯 100% Оригнал баталгаатай
+АНУ, Япон, Солонгос (USA, Japan, Korea) улсуудын албан ёсны дэлгүүрүүдээс худалдаж авдаг бөгөөд Legit App-аар шалгуулах боломжтой
+
+✈️ Урьдчилсан захиалга
+Нийт 7-14 хоногт Монголд ирж гар дээр очино
+
+🚚 Очиж авах эсвэл Хүргэлтээр авах боломжтой`
+};
+
+function loadPageTextToEdit() {
+  const select = document.getElementById('edit-page-select');
+  const textarea = document.getElementById('edit-page-textarea');
+  if (!select || !textarea) return;
+  const page = select.value;
+  const saved = localStorage.getItem('boogiipvvz_html_' + page);
+  textarea.value = saved !== null ? saved : DEFAULT_PAGE_TEXTS[page];
+}
+
+function savePageText() {
+  const select = document.getElementById('edit-page-select');
+  const textarea = document.getElementById('edit-page-textarea');
+  if (!select || !textarea) return;
+  const page = select.value;
+  const val = textarea.value.trim();
+  localStorage.setItem('boogiipvvz_html_' + page, val);
+  showToast('✅', 'Хуудасны текст хадгалагдлаа', '');
+}
+
+function resetPageText() {
+  const select = document.getElementById('edit-page-select');
+  if (!select) return;
+  const page = select.value;
+  openConfirm('Үндсэн текст сэргээх үү?', 'Энэ хуудасны өөрчлөлтийг устгаж анхны төлөвт оруулах уу?', () => {
+    localStorage.removeItem('boogiipvvz_html_' + page);
+    loadPageTextToEdit();
+    showToast('🔄', 'Үндсэн текст сэргээгдлээ', '');
+  });
+}
+
+/* =====================================================================
+   TICKET NUMBER GENERATOR
+===================================================================== */
+function generateTicketNumber() {
+  const tickets = getTickets();
+  const existing = new Set(tickets.map(t => t.number));
+  let num;
+  do {
+    num = 'BG-' + String(Math.floor(Math.random() * 99999) + 1).padStart(5, '0');
+  } while (existing.has(num));
+  return num;
+}
+
+/* =====================================================================
+   AUTH
+===================================================================== */
+function doLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err  = document.getElementById('login-error');
+
+  if (user === DEFAULT_USER && (pass === "123456" || btoa(pass) === getStoredPass())) {
+    localStorage.setItem(AUTH_KEY, btoa(user + ':' + Date.now()));
+    err.classList.remove('show');
+    showAdmin(user);
+  } else {
+    err.classList.add('show');
+    document.getElementById('login-pass').value = '';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem(AUTH_KEY);
+  document.getElementById('admin-layout').classList.remove('show');
+  document.getElementById('login-page').style.display = 'flex';
+}
+
+function showAdmin(user) {
+  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('admin-layout').classList.add('show');
+  document.getElementById('admin-username-display').textContent = '👤 ' + user;
+  const mobUser = document.getElementById('mobile-admin-username-display');
+  if (mobUser) mobUser.textContent = '👤 ' + user;
+  initSettings();
+  refreshAll();
+}
+
+// Auto-login if session exists
+window.addEventListener('DOMContentLoaded', () => {
+  // Cleanup default mock products
+  try {
+    const stored = localStorage.getItem('boogiipvvz_shop_products');
+    if (stored) {
+      const products = JSON.parse(stored);
+      const filtered = products.filter(p => !p.id.startsWith('PROD-DEFAULT-'));
+      if (products.length !== filtered.length) {
+        localStorage.setItem('boogiipvvz_shop_products', JSON.stringify(filtered));
+      }
+    }
+  } catch(e) {}
+  const enabledCheck = document.getElementById('settings-countdown-enabled');
+  if (enabledCheck) {
+    enabledCheck.addEventListener('change', function() {
+      const wrapper = document.getElementById('settings-countdown-wrapper');
+      if (wrapper) wrapper.style.display = this.checked ? 'block' : 'none';
+    });
+  }
+
+  const session = localStorage.getItem(AUTH_KEY);
+  if (session) {
+    try {
+      const decoded = atob(session).split(':');
+      const ts = parseInt(decoded[1]);
+      // Session valid for 8 hours
+      if (Date.now() - ts < 8 * 3600 * 1000) {
+        showAdmin(decoded[0]);
+        return;
+      }
+    } catch(e) {}
+    localStorage.removeItem(AUTH_KEY);
+  }
+  document.getElementById('act-phone').focus && null;
+});
+
+// Enter key for login
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('login-page').style.display !== 'none') {
+    doLogin();
+  }
+});
+
+/* =====================================================================
+   NAVIGATION
+===================================================================== */
+function toggleMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (sidebar) sidebar.classList.toggle('open');
+  if (overlay) overlay.classList.toggle('open');
+}
+
+function closeMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (sidebar) sidebar.classList.remove('open');
+  if (overlay) overlay.classList.remove('open');
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('nav-' + page).classList.add('active');
+  if (page === 'settings') {
+    initSettings();
+    if (typeof loadPageTextToEdit === 'function') {
+      loadPageTextToEdit();
+    }
+  }
+  refreshAll();
+  closeMobileSidebar();
+}
+
+/* =====================================================================
+   ACTIVATE TICKET
+===================================================================== */
+document.getElementById('act-qty').addEventListener('change', function() {
+  document.getElementById('custom-qty-row').style.display = this.value === 'custom' ? 'block' : 'none';
+});
+
+document.getElementById('act-phone').addEventListener('focus', () => {
+  document.getElementById('act-note').style.display = 'block';
+});
+
+function activateTicket() {
+  const name = document.getElementById('act-name').value.trim() || 'Зочин';
+  const phone = document.getElementById('act-phone').value.trim().replace(/\D/g, '');
+  const qtyEl = document.getElementById('act-qty').value;
+  let qty;
+  if (qtyEl === 'custom') {
+    qty = parseInt(document.getElementById('act-custom-qty').value);
+    if (!qty || qty < 1 || qty > 9999) { showToast('⚠️', 'Тоо буруу байна', '1–9999 хооронд оруулна уу'); return; }
+  } else {
+    qty = parseInt(qtyEl);
+  }
+  
+  if (!phone || phone.length < 8) {
+    showToast('⚠️', 'Утасны дугаар буруу', '8 оронтой дугаар оруулна уу');
+    return;
+  }
+
+  const tickets = getTickets();
+  const now = new Date();
+  const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  
+  const newNums = [];
+  for (let i = 0; i < qty; i++) {
+    const num = generateTicketNumber();
+    tickets.push({ name, phone, number: num, date: dateStr, ts: now.getTime() });
+    newNums.push(num);
+  }
+  saveTickets(tickets);
+
+  document.getElementById('act-name').value = '';
+  document.getElementById('act-phone').value = '';
+  document.getElementById('act-qty').value = '1';
+  document.getElementById('custom-qty-row').style.display = 'none';
+  document.getElementById('act-note').style.display = 'none';
+
+  showToast('✅', `+${qty} сугалаа идэвхжлээ`, `${phone} — ${newNums[0]}${qty > 1 ? ' ... ' + newNums[qty-1] : ''}`);
+  refreshAll();
+}
+
+/* =====================================================================
+   RENDER FUNCTIONS
+===================================================================== */
+function refreshAll() {
+  renderDashboard();
+  renderRecentActivations();
+  renderAllTickets();
+  renderRequests();
+  updateRequestBadge();
+  renderShopOrders();
+  renderProducts();
+  updateShopOrderBadge();
+  updateChatBadge();
+  
+  const chatPage = document.getElementById('page-chat');
+  if (chatPage && chatPage.classList.contains('active')) {
+    renderAdminChat();
+  }
+}
+
+function renderDashboard() {
+  const tickets = getTickets();
+  const today = new Date().toLocaleDateString('mn-MN');
+  const todayCount = tickets.filter(t => new Date(t.ts).toLocaleDateString('mn-MN') === today).length;
+  const uniquePhones = new Set(tickets.map(t => t.phone)).size;
+
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+  const pendingRequests = requests.filter(r => r.status === 'pending');
+
+  document.getElementById('dash-total').textContent  = tickets.length.toLocaleString();
+  document.getElementById('dash-today').textContent  = todayCount;
+  document.getElementById('dash-phones').textContent = uniquePhones;
+  document.getElementById('dash-requests').textContent = pendingRequests.length;
+
+  const settings = getSettings();
+  const dashLimitEl = document.getElementById('dash-limit');
+  if (dashLimitEl) {
+    dashLimitEl.textContent = settings.totalLimit === 0 ? '00' : settings.totalLimit.toLocaleString();
+  }
+  
+  const dashLimitInput = document.getElementById('dash-limit-input');
+  if (dashLimitInput) {
+    dashLimitInput.value = settings.totalLimit;
+  }
+  
+  const infoLimitEl = document.getElementById('settings-info-limit');
+  if (infoLimitEl) {
+    infoLimitEl.textContent = (settings.totalLimit === 0 ? '00' : settings.totalLimit.toLocaleString()) + ' сугалаа';
+  }
+
+  // Recent 5
+  const recent = [...tickets].sort((a,b) => b.ts - a.ts).slice(0, 5);
+  const tbody = document.getElementById('recent-tbody');
+  if (recent.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">🎟</div><p>Одоогоор сугалаа байхгүй</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = recent.map((t, i) => `
+    <tr>
+      <td><span class="text-muted">${i+1}</span></td>
+      <td>👤 ${t.name || 'Зочин'}</td>
+      <td>📱 ${t.phone}</td>
+      <td><span class="ticket-num">${t.number}</span></td>
+      <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
+      <td><span class="text-muted text-sm">${t.date}</span></td>
+    </tr>
+  `).join('');
+}
+
+function renderRecentActivations() {
+  const tickets = getTickets();
+  const tbody = document.getElementById('act-recent-tbody');
+  
+  // Group by phone+session (same timestamp batch)
+  const grouped = {};
+  tickets.forEach(t => {
+    const key = t.phone + '_' + Math.floor(t.ts / 1000); // group by second
+    if (!grouped[key]) grouped[key] = { name: t.name || 'Зочин', phone: t.phone, numbers: [], date: t.date, ts: t.ts };
+    grouped[key].numbers.push(t.number);
+  });
+
+  const groups = Object.values(grouped).sort((a,b) => b.ts - a.ts).slice(0, 10);
+  
+  if (groups.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">📭</div><p>Одоогоор идэвхжүүлсэн сугалаа байхгүй</p></div></td></tr>`;
+    return;
+  }
+  
+  tbody.innerHTML = groups.map(g => `
+    <tr>
+      <td>👤 ${g.name}</td>
+      <td>📱 <strong>${g.phone}</strong></td>
+      <td>
+        <span class="ticket-num">${g.numbers[0]}</span>
+        ${g.numbers.length > 1 ? `<span class="text-muted text-sm"> + ${g.numbers.length - 1} дахь</span>` : ''}
+      </td>
+      <td><span class="badge badge-green">✓ ${g.numbers.length} ш</span> <span style="color:var(--green);font-weight:700;margin-left:8px;">${(g.numbers.length * 50000).toLocaleString()}₮</span></td>
+      <td><span class="text-muted text-sm">${g.date}</span></td>
+      <td><button class="del-btn" onclick="deleteByPhone('${g.phone}', ${g.ts})">🗑</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderAllTickets() {
+  const tickets = getTickets();
+  const query   = (document.getElementById('search-input')?.value || '').toLowerCase();
+  
+  const filtered = tickets.filter(t => 
+    !query || t.phone.includes(query) || t.number.toLowerCase().includes(query) || (t.name && t.name.toLowerCase().includes(query))
+  ).sort((a,b) => b.ts - a.ts);
+
+  document.getElementById('ticket-count-label').textContent = `Нийт: ${filtered.length} сугалаа (хайлт${query ? ' "' + query + '"' : ' байхгүй'})`;
+
+  const tbody = document.getElementById('all-tickets-tbody');
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">🔍</div><p>Олдсонгүй</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((t, i) => `
+    <tr>
+      <td class="text-muted text-sm">${i+1}</td>
+      <td>👤 ${t.name || 'Зочин'}</td>
+      <td>📱 <strong>${t.phone}</strong></td>
+      <td><span class="ticket-num">${t.number}</span></td>
+      <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
+      <td><span class="text-muted text-sm">${t.date}</span></td>
+      <td><button class="del-btn" onclick="deleteSingle('${t.number}')">🗑</button></td>
+    </tr>
+  `).join('');
+}
+
+/* =====================================================================
+   DELETE FUNCTIONS
+===================================================================== */
+function deleteSingle(number) {
+  openConfirm('Сугалаа устгах уу?', `"${number}" дугаартай сугалааг устгах гэж байна.`, () => {
+    let tickets = getTickets().filter(t => t.number !== number);
+    saveTickets(tickets);
+    showToast('🗑', 'Устгагдлаа', number);
+    refreshAll();
+  });
+}
+
+function deleteByPhone(phone, ts) {
+  openConfirm('Устгах уу?', `${phone}-ийн тухайн batch-ийн сугалааг устгах гэж байна.`, () => {
+    const batchSec = Math.floor(ts / 1000);
+    let tickets = getTickets().filter(t => !(t.phone === phone && Math.floor(t.ts / 1000) === batchSec));
+    saveTickets(tickets);
+    showToast('🗑', 'Устгагдлаа', phone);
+    refreshAll();
+  });
+}
+
+function confirmClearAll() {
+  openConfirm('⚠️ Бүгдийг устгах уу?', 'Системд хадгалагдсан БҮХ сугалааны мэдээлэл устгагдана. Энэ үйлдлийг буцаах боломжгүй!', () => {
+    saveTickets([]);
+    showToast('🗑', 'Бүх мэдээлэл устгагдлаа', '');
+    refreshAll();
+  });
+}
+
+/* =====================================================================
+   EXPORT CSV
+===================================================================== */
+function exportCSV() {
+  const tickets = getTickets();
+  if (!tickets.length) { showToast('ℹ️', 'Дата байхгүй', 'Экспортлох мэдээлэл байхгүй'); return; }
+  const rows = [['Утасны дугаар', 'Сугалааны дугаар', 'Огноо']];
+  tickets.forEach(t => rows.push([t.phone, t.number, t.date]));
+  const csv  = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = `boogiipvvz_tickets_${Date.now()}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('📥', 'CSV татагдлаа', `${tickets.length} мөр`);
+}
+
+/* =====================================================================
+   CHANGE PASSWORD
+===================================================================== */
+function changePassword() {
+  const cur  = document.getElementById('pw-current').value;
+  const nw   = document.getElementById('pw-new').value;
+  const conf = document.getElementById('pw-confirm').value;
+
+  if (btoa(cur) !== getStoredPass()) { showToast('⚠️', 'Одоогийн нууц үг буруу', ''); return; }
+  if (nw.length < 6)                 { showToast('⚠️', 'Нууц үг хэт богино', '6+ тэмдэгт'); return; }
+  if (nw !== conf)                   { showToast('⚠️', 'Нууц үг таарахгүй байна', ''); return; }
+
+  localStorage.setItem(PW_KEY, btoa(nw));
+  document.getElementById('pw-current').value = '';
+  document.getElementById('pw-new').value     = '';
+  document.getElementById('pw-confirm').value = '';
+  showToast('✅', 'Нууц үг солигдлоо', 'Дараагийн удаа шинэ нууц үгээ ашиглана уу');
+}
+
+/* =====================================================================
+   CONFIRM DIALOG
+===================================================================== */
+let _confirmCallback = null;
+function openConfirm(title, msg, cb, btnLabel, btnType) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent   = msg;
+  _confirmCallback = cb;
+  const okBtn = document.getElementById('confirm-ok-btn');
+  const icon  = document.getElementById('confirm-icon');
+  if (btnType === 'approve') {
+    okBtn.className = 'btn-gold';
+    okBtn.textContent = btnLabel || '✅ Зөвшөөрөх';
+    okBtn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+    okBtn.style.color = '#fff';
+    okBtn.style.boxShadow = '0 4px 14px rgba(34,197,94,0.4)';
+    if (icon) icon.textContent = '✅';
+  } else {
+    okBtn.className = 'btn-red';
+    okBtn.textContent = btnLabel || 'Устгах';
+    okBtn.style.background = '';
+    okBtn.style.color = '';
+    okBtn.style.boxShadow = '';
+    if (icon) icon.textContent = '⚠️';
+  }
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+function closeConfirm() { document.getElementById('confirm-overlay').classList.remove('open'); }
+document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+  if (_confirmCallback) { _confirmCallback(); _confirmCallback = null; }
+  closeConfirm();
+});
+document.getElementById('confirm-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('confirm-overlay')) closeConfirm();
+});
+
+/* =====================================================================
+   TOAST
+===================================================================== */
+function showToast(icon, title, sub) {
+  const area = document.getElementById('toast-area');
+  const el   = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-icon">${icon}</span><div><strong>${title}</strong><span>${sub}</span></div>`;
+  area.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+/* =====================================================================
+   LOTTERY REQUESTS MANAGEMENT
+===================================================================== */
+function updateRequestBadge() {
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+  const pending = requests.filter(r => r.status === 'pending');
+  const badge = document.getElementById('requests-badge');
+  if (badge) {
+    if (pending.length > 0) {
+      badge.textContent = pending.length;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+}
+
+function renderRequests() {
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+  const pending = requests.filter(r => r.status === 'pending').sort((a, b) => b.ts - a.ts);
+  
+  const tbody = document.getElementById('requests-tbody');
+  if (!tbody) return;
+  
+  if (pending.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">📥</div><p>Хүлээгдэж буй шинэ хүсэлт одоогоор байхгүй</p></div></td></tr>`;
+    return;
+  }
+  
+  tbody.innerHTML = pending.map(r => `
+    <tr>
+      <td><strong>${r.name}</strong></td>
+      <td>📱 ${r.phone}</td>
+      <td><span class="badge badge-gold">${r.qty} ш</span></td>
+      <td><span style="color:var(--green);font-weight:700;">${r.price.toLocaleString()}₮</span></td>
+      <td><span class="text-muted text-sm">${r.date}</span></td>
+      <td>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-gold" style="padding:6px 12px;font-size:0.8rem;width:auto;box-shadow:none;" onclick="approveRequest('${r.id}')">✅ Зөвшөөрөх</button>
+          <button class="del-btn" style="padding:6px 12px;" onclick="rejectRequest('${r.id}')">❌ Цуцлах</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function approveRequest(id) {
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+  const req = requests.find(r => r.id === id);
+  if (!req) return;
+  
+  openConfirm('✅ Хүсэлт Баталгаажуулах уу?', `"${req.name}" — ${req.phone} дугаарт ${req.qty} ширхэг сугалаа үүсгэхийг зөвшөөрөх үү? Зарагдсан тоонд нэмэгдэх болно.`, () => {
+    // 1. Generate tickets
+    const tickets = getTickets();
+    const now = new Date();
+    const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+    const newNums = [];
+    
+    for (let i = 0; i < req.qty; i++) {
+      const num = generateTicketNumber();
+      tickets.push({ name: req.name || "Зочин", phone: req.phone, number: num, date: dateStr, ts: now.getTime() });
+      newNums.push(num);
+    }
+    saveTickets(tickets);
+    
+    // 2. Remove/Archive request
+    let allRequests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
+    allRequests = allRequests.filter(r => r.id !== id);
+    localStorage.setItem('boogiipvvz_requests', JSON.stringify(allRequests));
+    
+    showToast('✅', `Захиалга баталгаажлаа`, `${req.phone} — ${newNums[0]} ... (${req.qty} сугалаа)`);
+    refreshAll();
+  }, 'Батлах', 'approve');
+}
+
+function rejectRequest(id) {
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+  const req = requests.find(r => r.id === id);
+  if (!req) return;
+  
+  openConfirm('Хүсэлт Цуцлах уу?', `"${req.name}" хэрэглэгчийн хүсэлтийг цуцлах уу? Үүсгэсэн дата устах болно.`, () => {
+    let allRequests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
+    allRequests = allRequests.filter(r => r.id !== id);
+    localStorage.setItem('boogiipvvz_requests', JSON.stringify(allRequests));
+    
+    showToast('🗑', 'Хүсэлтийг цуцаллаа', req.phone);
+    refreshAll();
+  });
+}
+
+/* =====================================================================
+   ONLINE SHOP & PRE-ORDERS LOGIC
+===================================================================== */
+function updateShopOrderBadge() {
+  const badge = document.getElementById('shoporders-badge');
+  if (badge) {
+    let orders = [];
+    try { orders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]'); } catch(e) {}
+    const pendingCount = orders.filter(o => o.status === 'pending').length;
+    if (pendingCount > 0) {
+      badge.textContent = pendingCount;
+      badge.style.display = 'inline-flex';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+}
+
+function renderShopOrders() {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]'); } catch(e) {}
+  const pending = orders.filter(o => o.status === 'pending').sort((a,b) => b.ts - a.ts);
+  
+  const tbody = document.getElementById('shoporders-tbody');
+  if (!tbody) return;
+  
+  if (pending.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">📥</div><p>Хүлээгдэж буй урдчилсан захиалга одоогоор байхгүй</p></div></td></tr>`;
+    return;
+  }
+  
+  tbody.innerHTML = pending.map(o => {
+    // Generate items list HTML
+    let itemsHtml = '';
+    if (o.items && Array.isArray(o.items)) {
+      itemsHtml = o.items.map(item => `
+        <div style="margin-bottom: 4px; line-height: 1.3;">
+          👟 <strong>${item.name}</strong> <span class="badge badge-gold">Size: ${item.size}</span> x ${item.qty}
+        </div>
+      `).join('');
+    } else {
+      // Backward compatibility fallback for legacy orders
+      itemsHtml = `
+        <div style="margin-bottom: 4px; line-height: 1.3;">
+          👟 <strong>${o.productName || 'Бараа'}</strong> <span class="badge badge-gold">Size: ${o.size || ''}</span> x 1
+        </div>
+      `;
+    }
+    
+    // Generate delivery details HTML
+    let deliveryHtml = '';
+    if (o.deliveryType === 'delivery') {
+      deliveryHtml = `
+        <div style="color:var(--gold); font-size:0.85rem; font-weight:700;">🚚 Хүргэлт</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); max-width:200px; word-break:break-word; margin-top:2px;">${o.address || 'Хаяг байхгүй'}</div>
+      `;
+    } else {
+      deliveryHtml = `
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">🏃‍♂️ Очиж авах</div>
+      `;
+    }
+
+    const totalPrice = o.totalPrice !== undefined ? o.totalPrice : (o.price || 0);
+    
+    return `
+      <tr>
+        <td><strong>${o.name}</strong></td>
+        <td>📱 ${o.phone}</td>
+        <td>${itemsHtml}</td>
+        <td>${deliveryHtml}</td>
+        <td><span style="color:var(--green);font-weight:700;">${totalPrice.toLocaleString()}₮</span></td>
+        <td><span class="text-muted text-sm">${o.date}</span></td>
+        <td>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-gold" style="padding:6px 12px;font-size:0.8rem;width:auto;box-shadow:none;" onclick="approveShopOrder('${o.id}')">✅ Зөвшөөрөх</button>
+            <button class="del-btn" style="padding:6px 12px;" onclick="rejectShopOrder('${o.id}')">❌ Цуцлах</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function getShopProducts() {
+  try {
+    const stored = localStorage.getItem('boogiipvvz_shop_products');
+    if (!stored) return [];
+    const products = JSON.parse(stored);
+    return products.filter(p => !p.id.startsWith('PROD-DEFAULT-'));
+  } catch(e) {
+    return [];
+  }
+}
+
+function renderProducts() {
+  let products = getShopProducts();
+  
+  const listWrapper = document.getElementById('products-list-wrapper');
+  if (!listWrapper) return;
+  
+  if (products.length === 0) {
+    listWrapper.innerHTML = `<div style="grid-column: span 10; text-align:center; padding:30px; color:var(--text-muted);">Одоогоор нэмсэн бараа байхгүй байна.</div>`;
+    return;
+  }
+  
+  listWrapper.innerHTML = products.map(p => `
+    <div class="card" style="padding:12px; display:flex; flex-direction:column; gap:8px; border:1px solid var(--border); border-radius:8px;">
+      <div style="width:100%; height:140px; overflow:hidden; border-radius:6px; background:#18181f; display:flex; align-items:center; justify-content:center;">
+        <img src="${p.image || 'images/sneaker_collection.jpg'}" style="width:100%; height:100%; object-fit:cover;" alt="${p.name}"/>
+      </div>
+      <div style="font-weight:700; font-size:0.9rem; min-height:40px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">${p.name}</div>
+      <div style="color:var(--gold); font-weight:800; font-size:0.95rem;">${p.price.toLocaleString()}₮</div>
+      <div style="font-size:0.75rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:4px;">
+        ${p.sizes.map(s => `<span style="background:var(--surface); border:1px solid var(--border); padding:2px 6px; border-radius:4px;">${s}</span>`).join('')}
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn-gold" style="padding:8px; font-size:0.8rem; width:100%; box-shadow:none; height:auto; margin-top:0;" onclick="openEditProductModal('${p.id}')">✏️ Засах</button>
+        <button class="del-btn" style="padding:8px; font-size:0.8rem; width:100%; margin-top:0; height:auto;" onclick="deleteProduct('${p.id}')">🗑 Устгах</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openEditProductModal(id) {
+  let products = [];
+  try { products = JSON.parse(localStorage.getItem('boogiipvvz_shop_products') || '[]'); } catch(e) {}
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  document.getElementById('edit-prod-id').value = product.id;
+  document.getElementById('edit-prod-name').value = product.name;
+  document.getElementById('edit-prod-price').value = product.price;
+  document.getElementById('edit-prod-image').value = '';
+
+  const previewImg = document.getElementById('edit-prod-image-preview');
+  if (previewImg) {
+    previewImg.src = product.image || 'images/sneaker_collection.jpg';
+  }
+
+  const sizesWrapper = document.getElementById('edit-prod-sizes-wrapper');
+  if (sizesWrapper) {
+    let checkboxesHtml = '';
+    for (let size = 35; size <= 45; size++) {
+      const isChecked = product.sizes.includes(String(size)) || product.sizes.includes(size);
+      checkboxesHtml += `
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer; color:#fff;">
+          <input type="checkbox" value="${size}" ${isChecked ? 'checked' : ''} style="cursor:pointer;" />
+          Size ${size}
+        </label>
+      `;
+    }
+    sizesWrapper.innerHTML = checkboxesHtml;
+  }
+
+  document.getElementById('edit-product-overlay').classList.add('open');
+}
+
+function closeEditProductModal() {
+  document.getElementById('edit-product-overlay').classList.remove('open');
+}
+
+function saveEditedProduct() {
+  const id = document.getElementById('edit-prod-id').value;
+  const name = document.getElementById('edit-prod-name').value.trim();
+  const priceVal = document.getElementById('edit-prod-price').value.trim();
+  const imageFile = document.getElementById('edit-prod-image').files[0];
+  
+  const checkedSizes = Array.from(document.querySelectorAll('#edit-prod-sizes-wrapper input[type="checkbox"]:checked')).map(el => el.value);
+  
+  if (!name) { showToast('⚠️', 'Нэр оруулна уу', ''); return; }
+  if (!priceVal) { showToast('⚠️', 'Үнэ оруулна уу', ''); return; }
+  if (checkedSizes.length === 0) { showToast('⚠️', 'Хэмжээ сонгоно уу', 'Хамгийн багадаа 1 хэмжээ сонгоно уу.'); return; }
+  
+  const price = parseInt(priceVal);
+
+  const save = (imgBase64) => {
+    let products = [];
+    try { products = JSON.parse(localStorage.getItem('boogiipvvz_shop_products') || '[]'); } catch(e) {}
+    
+    const index = products.findIndex(p => p.id === id);
+    if (index === -1) return;
+
+    products[index].name = name;
+    products[index].price = price;
+    products[index].sizes = checkedSizes;
+    if (imgBase64) {
+      products[index].image = imgBase64;
+    }
+
+    try {
+      localStorage.setItem('boogiipvvz_shop_products', JSON.stringify(products));
+      showToast('✅', 'Пүүзний мэдээлэл шинэчлэгдлээ', name);
+      closeEditProductModal();
+      refreshAll();
+    } catch(e) {
+      showToast('⚠️', 'Хадгалахад алдаа гарлаа', 'Зургийн хэмжээг жижигсгэж эсвэл өөр зураг сонгоно уу.');
+    }
+  };
+
+  if (imageFile) {
+    compressImage(imageFile, 800, 800, (compressedBase64) => {
+      save(compressedBase64);
+    });
+  } else {
+    save(null);
+  }
+}
+
+function addProduct() {
+  const name = document.getElementById('prod-name').value.trim();
+  const priceVal = document.getElementById('prod-price').value.trim();
+  const imageFile = document.getElementById('prod-image').files[0];
+  
+  const checkedSizes = Array.from(document.querySelectorAll('#prod-sizes-wrapper input[type="checkbox"]:checked')).map(el => el.value);
+  
+  if (!name) { showToast('⚠️', 'Нэр оруулна уу', ''); return; }
+  if (!priceVal) { showToast('⚠️', 'Үнэ оруулна уу', ''); return; }
+  if (checkedSizes.length === 0) { showToast('⚠️', 'Хэмжээ сонгоно уу', 'Хамгийн багадаа 1 хэмжээ сонгоно уу.'); return; }
+  
+  const price = parseInt(priceVal);
+  
+  const save = (imgBase64) => {
+    let products = [];
+    try { products = JSON.parse(localStorage.getItem('boogiipvvz_shop_products') || '[]'); } catch(e) {}
+    
+    const newProduct = {
+      id: 'PROD-' + Date.now(),
+      name,
+      price,
+      sizes: checkedSizes,
+      image: imgBase64
+    };
+    
+    products.push(newProduct);
+    try {
+      localStorage.setItem('boogiipvvz_shop_products', JSON.stringify(products));
+      
+      // Reset Form
+      document.getElementById('prod-name').value = '';
+      document.getElementById('prod-price').value = '';
+      document.getElementById('prod-image').value = '';
+      document.querySelectorAll('#prod-sizes-wrapper input[type="checkbox"]').forEach(cb => cb.checked = false);
+      
+      showToast('✅', 'Пүүз нэмэгдлээ', name);
+      refreshAll();
+    } catch(e) {
+      showToast('⚠️', 'Хадгалахад алдаа гарлаа', 'Зургийн хэмжээг жижигсгэж эсвэл өөр зураг сонгоно уу.');
+    }
+  };
+  
+  if (imageFile) {
+    compressImage(imageFile, 800, 800, (compressedBase64) => {
+      save(compressedBase64);
+    });
+  } else {
+    save(''); // No image
+  }
+}
+
+function deleteProduct(id) {
+  openConfirm('Бараа устгах уу?', 'Сонгосон пүүзийг дэлгүүрийн каталогоос устгах уу?', () => {
+    let products = [];
+    try { products = JSON.parse(localStorage.getItem('boogiipvvz_shop_products') || '[]'); } catch(e) {}
+    products = products.filter(p => p.id !== id);
+    localStorage.setItem('boogiipvvz_shop_products', JSON.stringify(products));
+    showToast('🗑', 'Бараа устгагдлаа', '');
+    refreshAll();
+  });
+}
+
+function approveShopOrder(id) {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]'); } catch(e) {}
+  const order = orders.find(o => o.id === id);
+  if (!order) return;
+  
+  openConfirm('Захиалга баталгаажуулах уу?', `"${order.name}" хэрэглэгчийн урдчилсан захиалгыг зөвшөөрөх үү?`, () => {
+    let allOrders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]');
+    allOrders = allOrders.map(o => {
+      if (o.id === id) o.status = 'approved';
+      return o;
+    });
+    localStorage.setItem('boogiipvvz_shop_orders', JSON.stringify(allOrders));
+    
+    // Construct items description for toast
+    let itemsDesc = '';
+    if (order.items && Array.isArray(order.items)) {
+      itemsDesc = order.items.map(item => `${item.name} (${item.size}) x${item.qty}`).join(', ');
+    } else {
+      itemsDesc = order.productName || 'Бараа';
+    }
+    
+    showToast('✅', 'Захиалга баталгаажлаа', itemsDesc);
+    refreshAll();
+  }, 'Батлах', 'approve');
+}
+
+function rejectShopOrder(id) {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]'); } catch(e) {}
+  const order = orders.find(o => o.id === id);
+  if (!order) return;
+  
+  openConfirm('Захиалга цуцлах уу?', `"${order.name}" хэрэглэгчийн урдчилсан захиалгыг устгах уу?`, () => {
+    let allOrders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]');
+    allOrders = allOrders.filter(o => o.id !== id);
+    localStorage.setItem('boogiipvvz_shop_orders', JSON.stringify(allOrders));
+    showToast('🗑', 'Захиалга цуцлагдлаа', order.phone);
+    refreshAll();
+  });
+}
+
+/* Enter key in activate form */
+document.getElementById('act-phone').addEventListener('keydown', e => {
+  if (e.key === 'Enter') activateTicket();
+});
+
+/* Live Storage Sync for requests & shop module */
+window.addEventListener('storage', e => {
+  if (e.key === 'boogiipvvz_requests' || e.key === 'boogiipvvz_shop_orders' || e.key === 'boogiipvvz_shop_products' || e.key === 'boogiipvvz_live_chats') {
+    refreshAll();
+    if (e.key === 'boogiipvvz_live_chats') {
+      renderAdminChat();
+    }
+  }
+});
+
+// --- LIVE CHAT ADMIN FUNCTIONS ---
+window.selectedChatSessionId = '';
+let lastAdminChatStateJson = '';
+
+function updateChatBadge() {
+  const badge = document.getElementById('chat-badge');
+  if (!badge) return;
+  
+  let messages = [];
+  try { messages = JSON.parse(localStorage.getItem('boogiipvvz_live_chats') || '[]'); } catch(e) {}
+  
+  const unreadCount = messages.filter(m => m.sender === 'user' && !m.readByAdmin).length;
+  if (unreadCount > 0) {
+    badge.textContent = unreadCount;
+    badge.style.display = 'inline-flex';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function renderAdminChat() {
+  const activeSessionId = window.selectedChatSessionId || '';
+  const rawChats = localStorage.getItem('boogiipvvz_live_chats') || '[]';
+  const currentStateJson = activeSessionId + '|' + rawChats;
+  
+  if (currentStateJson === lastAdminChatStateJson) {
+    return;
+  }
+  lastAdminChatStateJson = currentStateJson;
+
+  let messages = [];
+  try { messages = JSON.parse(rawChats); } catch(e) {}
+  
+  // Group messages by sessionId to construct active sessions list
+  const sessionsMap = {};
+  messages.forEach(m => {
+    if (!sessionsMap[m.sessionId]) {
+      sessionsMap[m.sessionId] = {
+        sessionId: m.sessionId,
+        name: m.name || 'Тодорхойгүй',
+        phone: m.phone || m.sessionId,
+        lastMsgText: m.text,
+        lastMsgTs: m.ts,
+        unreadCount: 0
+      };
+    } else {
+      if (m.ts > sessionsMap[m.sessionId].lastMsgTs) {
+        sessionsMap[m.sessionId].lastMsgText = m.text;
+        sessionsMap[m.sessionId].lastMsgTs = m.ts;
+      }
+    }
+    
+    if (m.sender === 'user' && !m.readByAdmin) {
+      sessionsMap[m.sessionId].unreadCount++;
+    }
+  });
+  
+  const sessions = Object.values(sessionsMap).sort((a, b) => b.lastMsgTs - a.lastMsgTs);
+  
+  const sessionsContainer = document.getElementById('admin-chat-sessions');
+  if (!sessionsContainer) return;
+  
+  if (sessions.length === 0) {
+    sessionsContainer.innerHTML = `
+      <div style="text-align:center; padding:32px 16px; color:var(--text-muted); font-size:0.8rem;">
+        Идэвхтэй чат байхгүй байна.
+      </div>
+    `;
+  } else {
+    sessionsContainer.innerHTML = sessions.map(s => {
+      const isActive = s.sessionId === window.selectedChatSessionId;
+      const unreadBadge = s.unreadCount > 0 ? `<span style="background:var(--red); color:#fff; font-size:0.7rem; font-weight:800; border-radius:10px; padding:2px 6px; margin-left:auto;">${s.unreadCount}</span>` : '';
+      
+      return `
+        <div class="chat-session-item ${isActive ? 'active' : ''}" onclick="selectChatSession('${s.sessionId}')" style="padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.02); cursor:pointer; display:flex; flex-direction:column; gap:4px; transition:background 0.2s; ${isActive ? 'background:rgba(255,255,255,0.04);' : ''}">
+          <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+            <strong style="color:${isActive ? 'var(--gold)' : '#fff'}; font-size:0.9rem;">${s.name}</strong>
+            ${unreadBadge}
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">📱 ${s.phone}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px; margin-top:2px;">${s.lastMsgText}</div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  const messagesContainer = document.getElementById('admin-chat-messages');
+  const chatHeader = document.getElementById('admin-chat-header');
+  const inputArea = document.getElementById('admin-chat-input-container');
+  
+  if (!window.selectedChatSessionId) {
+    if (messagesContainer) {
+      messagesContainer.innerHTML = `
+        <div style="text-align:center; margin-top:150px; color:var(--text-muted); font-size:0.9rem;">
+          <span style="font-size: 1.2rem;">💬</span> Чатлах хэрэглэгчийг зүүн цэснээс сонгоно уу
+        </div>
+      `;
+    }
+    if (chatHeader) chatHeader.innerHTML = `<span>Сонгосон чат байхгүй</span><span style="font-size:0.8rem; font-weight:400; color:var(--text-muted);">Хэрэглэгчийг сонгож чатлана уу</span>`;
+    if (inputArea) inputArea.style.display = 'none';
+    return;
+  }
+  
+  const activeSession = sessions.find(s => s.sessionId === window.selectedChatSessionId);
+  const activeName = activeSession ? activeSession.name : 'Хэрэглэгч';
+  const activePhone = activeSession ? activeSession.phone : window.selectedChatSessionId;
+  
+  if (chatHeader) {
+    chatHeader.innerHTML = `
+      <div>
+        <span style="font-size:1.02rem; font-weight:900; color:#fff;">${activeName}</span>
+        <span style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;">(📱 ${activePhone})</span>
+      </div>
+      <button class="btn-secondary" style="width:auto; padding:4px 12px; font-size:0.75rem; height:28px; border-radius:15px;" onclick="closeChatSession()">Хаах</button>
+    `;
+  }
+  
+  if (inputArea) inputArea.style.display = 'flex';
+  
+  const thread = messages.filter(m => m.sessionId === window.selectedChatSessionId);
+  
+  // Mark messages as read by admin
+  let updated = false;
+  messages = messages.map(m => {
+    if (m.sessionId === window.selectedChatSessionId && m.sender === 'user' && !m.readByAdmin) {
+      m.readByAdmin = true;
+      updated = true;
+    }
+    return m;
+  });
+  if (updated) {
+    localStorage.setItem('boogiipvvz_live_chats', JSON.stringify(messages));
+    updateChatBadge();
+  }
+  
+  if (messagesContainer) {
+    if (thread.length === 0) {
+      messagesContainer.innerHTML = `
+        <div style="text-align:center; margin-top:150px; color:var(--text-muted); font-size:0.9rem;">
+          Мессеж байхгүй байна.
+        </div>
+      `;
+    } else {
+      messagesContainer.innerHTML = thread.map(m => {
+        const isAdmin = m.sender === 'admin';
+        const timeStr = new Date(m.ts).toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
+        
+        return `
+          <div style="display:flex; flex-direction:column; max-width:70%; margin-bottom:8px; align-self:${isAdmin ? 'flex-end' : 'flex-start'}; align-items:${isAdmin ? 'flex-end' : 'flex-start'};">
+            <div style="background:${isAdmin ? 'var(--gold)' : 'var(--surface2)'}; color:${isAdmin ? '#000' : '#fff'}; font-weight:${isAdmin ? '600' : '400'}; padding:10px 14px; border-radius:12px; font-size:0.85rem; border:${isAdmin ? 'none' : '1px solid var(--border)'}; word-break:break-word; border-${isAdmin ? 'top-right' : 'top-left'}-radius:4px;">
+              ${m.text}
+            </div>
+            <span style="font-size:0.65rem; color:var(--text-muted); margin-top:4px; padding:0 4px;">${timeStr}</span>
+          </div>
+        `;
+      }).join('');
+      
+      setTimeout(() => {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 50);
+    }
+  }
+}
+
+function selectChatSession(sessionId) {
+  window.selectedChatSessionId = sessionId;
+  renderAdminChat();
+}
+
+function closeChatSession() {
+  window.selectedChatSessionId = '';
+  renderAdminChat();
+}
+
+function sendAdminChatMessage() {
+  const input = document.getElementById('admin-chat-input');
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  
+  if (!window.selectedChatSessionId) return;
+  
+  let messages = [];
+  try { messages = JSON.parse(localStorage.getItem('boogiipvvz_live_chats') || '[]'); } catch(e) {}
+  
+  const activeMsg = messages.find(m => m.sessionId === window.selectedChatSessionId);
+  const name = activeMsg ? activeMsg.name : 'Хэрэглэгч';
+  const phone = activeMsg ? activeMsg.phone : window.selectedChatSessionId;
+  
+  const newMsg = {
+    id: 'MSG-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    sessionId: window.selectedChatSessionId,
+    sender: 'admin',
+    text: text,
+    ts: Date.now(),
+    name: name,
+    phone: phone,
+    readByAdmin: true,
+    readByUser: false
+  };
+  
+  messages.push(newMsg);
+  localStorage.setItem('boogiipvvz_live_chats', JSON.stringify(messages));
+  
+  input.value = '';
+  renderAdminChat();
+}
+
+function handleAdminChatKey(e) {
+  if (e.key === 'Enter') {
+    sendAdminChatMessage();
+  }
+}
+
+// Periodic polling to update chat list and badges (sync fallback)
+setInterval(() => {
+  const adminLayout = document.getElementById('admin-layout');
+  if (adminLayout && adminLayout.classList.contains('show')) {
+    updateChatBadge();
+    const chatPage = document.getElementById('page-chat');
+    if (chatPage && chatPage.classList.contains('active')) {
+      renderAdminChat();
+    }
+  }
+}, 1000);
+</script>
+</body>
+</html>
