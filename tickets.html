@@ -441,19 +441,38 @@
   const IS_SERVER = (location.protocol === 'http:' || location.protocol === 'https:') && location.hostname !== '';
   if (!IS_SERVER && !IS_FILE) return;
 
-  const API_BASE = IS_FILE ? 'http://localhost:8000' : '';
-  const API_GET  = API_BASE + '/api/data';
-  const API_SAVE = API_BASE + '/api/save';
+  let apiGet = IS_FILE ? 'http://localhost:8000/api/data' : '/api/data';
+  let apiSave = IS_FILE ? 'http://localhost:8000/api/save' : '/api/save';
+  let useFirebase = false;
 
   const _origSetItem    = localStorage.setItem.bind(localStorage);
   const _origGetItem    = localStorage.getItem.bind(localStorage);
   const _origRemoveItem = localStorage.removeItem.bind(localStorage);
 
+  // Push all existing local data to server (first-time migration)
+  function pushLocalToServer() {
+    const payload = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('boogiipvvz_')) {
+        payload[k] = _origGetItem(k);
+      }
+    }
+    if (Object.keys(payload).length > 0) {
+      return fetch(apiSave, {
+        method: useFirebase ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+    return Promise.resolve();
+  }
+
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
     if (key.startsWith('boogiipvvz_')) {
-      fetch(API_SAVE, {
-        method: 'POST',
+      fetch(apiSave, {
+        method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [key]: value })
       }).catch(() => {});
@@ -463,8 +482,8 @@
   localStorage.removeItem = function(key) {
     _origRemoveItem(key);
     if (key.startsWith('boogiipvvz_')) {
-      fetch(API_SAVE, {
-        method: 'POST',
+      fetch(apiSave, {
+        method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [key]: null })
       }).catch(() => {});
@@ -473,34 +492,62 @@
 
   function applyServerData(data) {
     let changed = false;
-    Object.keys(data).forEach(k => {
-      if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
-        _origSetItem(k, data[k]);
-        changed = true;
-      }
-    });
+    if (data) {
+      Object.keys(data).forEach(k => {
+        if (k.startsWith('boogiipvvz_') && _origGetItem(k) !== data[k]) {
+          _origSetItem(k, data[k]);
+          changed = true;
+        }
+      });
+    }
     return changed;
   }
 
-  // Initial pull
-  fetch(API_GET)
+  // Load config then start sync
+  fetch('/db-config.json')
     .then(r => r.json())
-    .then(data => {
-      const changed = applyServerData(data);
-      if (changed && typeof checkLottery === 'function') checkLottery();
+    .then(config => {
+      if (config.databaseURL) {
+        let url = config.databaseURL;
+        if (!url.endsWith('/')) url += '/';
+        apiGet = url + 'boogiipvvz.json';
+        apiSave = url + 'boogiipvvz.json';
+        useFirebase = true;
+      }
+      startSync();
     })
-    .catch(() => {});
+    .catch(() => {
+      startSync();
+    });
 
-  // Periodic sync every 3 seconds
-  setInterval(() => {
-    fetch(API_GET)
+  function startSync() {
+    // Initial sync
+    fetch(apiGet)
       .then(r => r.json())
       .then(data => {
-        const changed = applyServerData(data);
-        if (changed && typeof checkLottery === 'function') checkLottery();
+        const hasData = data && Object.keys(data).some(k => k.startsWith('boogiipvvz_'));
+        if (!hasData) {
+          pushLocalToServer().then(() => {
+            if (typeof checkLottery === 'function') checkLottery();
+          });
+        } else {
+          const changed = applyServerData(data);
+          if (changed && typeof checkLottery === 'function') checkLottery();
+        }
       })
       .catch(() => {});
-  }, 3000);
+
+    // Periodic sync every 3 seconds
+    setInterval(() => {
+      fetch(apiGet)
+        .then(r => r.json())
+        .then(data => {
+          const changed = applyServerData(data);
+          if (changed && typeof checkLottery === 'function') checkLottery();
+        })
+        .catch(() => {});
+    }, 3000);
+  }
 })();
 </script>
 </head>
