@@ -774,8 +774,9 @@
           <div class="search-box">
             <input class="form-input" type="text" id="search-input" placeholder="Утас эсвэл дугаараар хайх..." oninput="renderAllTickets()"/>
           </div>
-          <div style="display:flex;gap:10px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn-outline" onclick="exportCSV()">📥 CSV татах</button>
+            <button class="btn-outline" onclick="openSheetImportModal()" style="border-color:#34d399;color:#34d399">📊 Google Sheet-ээс оруулах</button>
             <button class="btn-red" onclick="confirmClearAll()">🗑 Бүгдийг устгах</button>
           </div>
         </div>
@@ -1098,6 +1099,34 @@
   </div>
 </div>
 
+<!-- Google Sheet Import Modal -->
+<div class="confirm-overlay" id="sheet-import-overlay" style="z-index:5200">
+  <div class="confirm-box" style="max-width:520px;text-align:left;padding:28px;position:relative;">
+    <button onclick="closeSheetImportModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-muted);font-size:1.25rem;cursor:pointer;padding:4px;">✕</button>
+    <h3 style="font-weight:800;font-size:1.15rem;margin-bottom:6px;display:flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;">📊 Google Sheet-ээс Эрх Оруулах</h3>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:18px;">Google Sheet нь <strong>Нэр, Утас, Тоо</strong> гэсэн 3 баганатай байх ёстой. Хуудсыг <em>Файл → Хуваалцах → Вэбд нийтлэх → CSV</em> форматаар нийтэлж, холбоосыг доор оруулна уу.</p>
+    <div style="margin-bottom:14px">
+      <label style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;display:block;margin-bottom:6px;">Google Sheet CSV Холбоос</label>
+      <input class="form-input" type="text" id="sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv" style="width:100%;box-sizing:border-box;"/>
+    </div>
+    <div id="sheet-preview-area" style="display:none;margin-bottom:14px;">
+      <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;margin-bottom:8px;" id="sheet-preview-count"></div>
+      <div style="max-height:200px;overflow-y:auto;border:1px solid rgba(255,255,255,0.08);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+          <thead><tr style="background:rgba(255,255,255,0.05);"><th style="padding:8px 10px;text-align:left;color:var(--text-muted);">Нэр</th><th style="padding:8px 10px;text-align:left;color:var(--text-muted);">Утас</th><th style="padding:8px 10px;text-align:left;color:var(--text-muted);">Тоо</th></tr></thead>
+          <tbody id="sheet-preview-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="sheet-import-error" style="display:none;color:#f87171;font-size:0.8rem;margin-bottom:12px;"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn-outline" onclick="closeSheetImportModal()">Болих</button>
+      <button class="btn-outline" onclick="previewSheetData()" style="border-color:#60a5fa;color:#60a5fa" id="sheet-preview-btn">🔍 Урьдчилан харах</button>
+      <button class="btn-gold" onclick="confirmSheetImport()" id="sheet-import-btn" style="display:none;">✅ Оруулах</button>
+    </div>
+  </div>
+</div>
+
 <!-- Edit Product Modal Dialog -->
 <div class="confirm-overlay" id="edit-product-overlay" style="z-index: 5100;">
   <div class="confirm-box" style="max-width: 480px; text-align: left; padding: 28px; position: relative;">
@@ -1318,7 +1347,15 @@ function saveSettings() {
   saveSettingsUnified('general');
 }
 
-function saveBankAccountSettings() {
+async function saveBankAccountSettings() {
+  const pin = prompt('Банкны дансны мэдээллийг өөрчлөхийн тулд админ нууц үгээ оруулна уу:');
+  if (pin === null) return;
+  const storedPass = getStoredPass();
+  const isValid = await verifyPassword(pin, storedPass);
+  if (!isValid) {
+    alert('Нууц үг буруу байна!');
+    return;
+  }
   saveSettingsUnified('bank');
 }
 
@@ -1817,6 +1854,134 @@ function confirmClearAll() {
     showToast('🗑', 'Бүх мэдээлэл устгагдлаа', '');
     refreshAll();
   });
+}
+
+/* =====================================================================
+   GOOGLE SHEET IMPORT
+===================================================================== */
+let _sheetParsedRows = [];
+
+function openSheetImportModal() {
+  document.getElementById('sheet-url-input').value = '';
+  document.getElementById('sheet-preview-area').style.display = 'none';
+  document.getElementById('sheet-import-error').style.display = 'none';
+  document.getElementById('sheet-import-btn').style.display = 'none';
+  document.getElementById('sheet-preview-btn').style.display = 'inline-flex';
+  document.getElementById('sheet-import-overlay').classList.add('open');
+  _sheetParsedRows = [];
+}
+
+function closeSheetImportModal() {
+  document.getElementById('sheet-import-overlay').classList.remove('open');
+}
+
+document.getElementById('sheet-import-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('sheet-import-overlay')) closeSheetImportModal();
+});
+
+async function previewSheetData() {
+  const url = document.getElementById('sheet-url-input').value.trim();
+  const errEl = document.getElementById('sheet-import-error');
+  const previewArea = document.getElementById('sheet-preview-area');
+  const previewBtn = document.getElementById('sheet-preview-btn');
+
+  errEl.style.display = 'none';
+  previewArea.style.display = 'none';
+  document.getElementById('sheet-import-btn').style.display = 'none';
+  _sheetParsedRows = [];
+
+  if (!url) {
+    errEl.textContent = 'CSV холбоосыг оруулна уу.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Convert regular sheet URL to CSV export URL if needed
+  let csvUrl = url;
+  const sheetMatch = url.match(/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (sheetMatch && !url.includes('export?format=csv')) {
+    const gidMatch = url.match(/[#&?]gid=(\d+)/);
+    const gid = gidMatch ? gidMatch[1] : '0';
+    csvUrl = `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/export?format=csv&gid=${gid}`;
+  }
+
+  previewBtn.textContent = '⏳ Уншиж байна...';
+  previewBtn.disabled = true;
+
+  try {
+    const resp = await fetch(csvUrl);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const text = await resp.text();
+    const lines = text.trim().split('\n').filter(l => l.trim());
+    if (lines.length < 2) throw new Error('Хоосон Sheet байна.');
+
+    // Skip header row
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+      const name  = cols[0] || '';
+      const phone = (cols[1] || '').replace(/\D/g, '');
+      const qty   = parseInt(cols[2]) || 1;
+      if (!phone || phone.length < 8) continue;
+      rows.push({ name: name || 'Зочин', phone, qty });
+    }
+
+    if (rows.length === 0) throw new Error('Боловсруулж болох мөр олдсонгүй. Нэр, Утас, Тоо гэсэн багана байгаа эсэхийг шалгана уу.');
+
+    _sheetParsedRows = rows;
+
+    // Render preview
+    const tbody = document.getElementById('sheet-preview-tbody');
+    const totalTickets = rows.reduce((s, r) => s + r.qty, 0);
+    document.getElementById('sheet-preview-count').textContent = `${rows.length} хэрэглэгч — нийт ${totalTickets} эрх оруулна`;
+    tbody.innerHTML = rows.slice(0, 10).map(r =>
+      `<tr><td style="padding:6px 10px;border-top:1px solid rgba(255,255,255,0.05);">${r.name}</td><td style="padding:6px 10px;border-top:1px solid rgba(255,255,255,0.05);">${r.phone}</td><td style="padding:6px 10px;border-top:1px solid rgba(255,255,255,0.05);">${r.qty}</td></tr>`
+    ).join('') + (rows.length > 10 ? `<tr><td colspan="3" style="padding:6px 10px;color:var(--text-muted);font-style:italic;">... болон өөр ${rows.length - 10} мөр</td></tr>` : '');
+
+    previewArea.style.display = 'block';
+    document.getElementById('sheet-import-btn').style.display = 'inline-flex';
+  } catch(e) {
+    errEl.textContent = `Алдаа: ${e.message}. Sheet нийтлэгдсэн эсэхийг шалгана уу.`;
+    errEl.style.display = 'block';
+  } finally {
+    previewBtn.textContent = '🔍 Урьдчилан харах';
+    previewBtn.disabled = false;
+  }
+}
+
+function confirmSheetImport() {
+  if (!_sheetParsedRows.length) return;
+  const total = _sheetParsedRows.reduce((s, r) => s + r.qty, 0);
+  openConfirm(
+    '📊 Google Sheet-ээс оруулах',
+    `${_sheetParsedRows.length} хэрэглэгчийн нийт ${total} эрхийг оруулах уу?`,
+    () => {
+      closeSheetImportModal();
+      doSheetImport();
+    },
+    'Оруулах',
+    'approve'
+  );
+}
+
+function doSheetImport() {
+  const tickets = getTickets();
+  const now = new Date();
+  const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  let addedCount = 0;
+
+  _sheetParsedRows.forEach(row => {
+    for (let i = 0; i < row.qty; i++) {
+      const num = generateTicketNumber();
+      tickets.push({ name: row.name, phone: row.phone, number: num, date: dateStr, ts: now.getTime() });
+      addedCount++;
+    }
+  });
+
+  saveTickets(tickets);
+  refreshAll();
+  showToast('✅', `${addedCount} эрх нэмэгдлээ`, `${_sheetParsedRows.length} хэрэглэгч`);
+  _sheetParsedRows = [];
 }
 
 /* =====================================================================
