@@ -68,6 +68,7 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
                 data = read_db()
             self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
             return
+
         super().do_GET()
 
     def do_POST(self):
@@ -97,6 +98,53 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(json.dumps({"error": str(e)}).encode())
             return
+
+        if parsed.path == '/api/fetch_sheet':
+            length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(length)
+            try:
+                import re
+                import urllib.request
+                incoming = json.loads(body.decode('utf-8'))
+                sheet_url = incoming.get('url', '')
+                
+                sheet_id = ''
+                is_published = False
+                
+                if '/spreadsheets/d/e/' in sheet_url:
+                    match = re.search(r'/spreadsheets/d/e/([a-zA-Z0-9-_]+)', sheet_url)
+                    if match:
+                        sheet_id = match.group(1)
+                        is_published = True
+                else:
+                    match = re.search(r'/spreadsheets/d/([a-zA-Z0-9-_]+)', sheet_url)
+                    if match:
+                        sheet_id = match.group(1)
+                
+                if not sheet_id:
+                    raise Exception("Google Sheet URL буруу байна.")
+                
+                if is_published:
+                    fetch_url = f"https://docs.google.com/spreadsheets/d/e/{sheet_id}/pub?output=tsv"
+                else:
+                    fetch_url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=tsv"
+                
+                req = urllib.request.Request(fetch_url, headers={'User-Agent': 'Mozilla/5.0'})
+                with urllib.request.urlopen(req, timeout=10) as response:
+                    tsv_text = response.read().decode('utf-8')
+                
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.add_cors_headers()
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "data": tsv_text}, ensure_ascii=False).encode('utf-8'))
+            except Exception as e:
+                self.send_response(400)
+                self.add_cors_headers()
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}, ensure_ascii=False).encode('utf-8'))
+            return
+
         self.send_response(404)
         self.end_headers()
 

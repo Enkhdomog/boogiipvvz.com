@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="db-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOOGIIPVVZ — Сугалааны Бүртгэл</title>
+  <title>BOOGIIPVVZ — Эрхийн Бүртгэл</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -659,14 +659,14 @@
   <!-- MAIN CONTAINER -->
   <main class="main-container">
     <div class="page-title-section">
-      <h1><span>Сугалааны</span> Дугаар Шалгах</h1>
-      <p>Бүртгүүлсэн утасны дугаараа оруулан сугалаагаа шалгана уу</p>
+      <h1><span>Эрхийн</span> Дугаар Шалгах</h1>
+      <p>Бүртгүүлсэн утасны дугаараа оруулан эрхийгаа шалгана уу</p>
     </div>
 
     <!-- SEARCH CARD -->
     <div class="search-card">
       <h2>📱 Утасны дугаар оруулах</h2>
-      <p>Төлбөр баталгаажсан сугалааны дугаарууд харагдах болно.</p>
+      <p>Төлбөр баталгаажсан эрхийн дугаарууд харагдах болно.</p>
       <div class="search-input-group">
         <input type="tel" id="search-phone-input" class="search-input-large" placeholder="Утасны дугаар (жишээ нь: 99112233)" maxlength="8" onkeyup="if(event.key==='Enter') checkLottery()" />
         <button class="btn-search" onclick="checkLottery()">Шалгах</button>
@@ -679,7 +679,7 @@
       <div class="state-card">
         <div class="state-icon">🎟</div>
         <h3>Шалгах заавар</h3>
-        <p>Дээрх хэсэгт сугалаа худалдаж авсан 8 оронтой утасны дугаараа оруулаад "Шалгах" товчийг дарна уу.</p>
+        <p>Дээрх хэсэгт эрх захиалсан 8 оронтой утасны дугаараа оруулаад "Шалгах" товчийг дарна уу.</p>
       </div>
     </div>
   </main>
@@ -763,7 +763,7 @@
           <div class="state-card">
             <div class="state-icon">🎟</div>
             <h3>Шалгах заавар</h3>
-            <p>Дээрх хэсэгт сугалаа худалдаж авсан 8 оронтой утасны дугаараа оруулаад "Шалгах" товчийг дарна уу.</p>
+            <p>Дээрх хэсэгт эрх захиалсан 8 оронтой утасны дугаараа оруулаад "Шалгах" товчийг дарна уу.</p>
           </div>
         `;
         return;
@@ -781,14 +781,14 @@
       }
       
       const tickets = getTickets();
-      const userTickets = tickets.filter(t => t.phone === input);
+      const userTickets = tickets.filter(t => t.phone.split(/[^\d+]+/).includes(input));
       
       if (userTickets.length === 0) {
         area.innerHTML = `
           <div class="state-card" style="border-color: var(--red-light);">
             <div class="state-icon">🔍</div>
             <h3>Бүртгэл олдсонгүй</h3>
-            <p>Энэ дугаар дээр баталгаажсан сугалаа одоогоор бүртгэгдээгүй байна. Хэрэв та төлбөрөө шилжүүлсэн бол админ баталгаажуулах хүртэл түр хүлээнэ үү.</p>
+            <p>Энэ дугаар дээр баталгаажсан эрх одоогоор бүртгэгдээгүй байна. Хэрэв та төлбөрөө шилжүүлсэн бол админ баталгаажуулах хүртэл түр хүлээнэ үү.</p>
           </div>
         `;
         return;
@@ -834,7 +834,7 @@
               </div>
             </div>
             
-            <div class="ticket-numbers-title">🎫 Таны сугалааны дугаарууд:</div>
+            <div class="ticket-numbers-title">🎫 Таны эрхийн дугаарууд:</div>
             <div class="ticket-grid">
               ${badgesHtml}
             </div>

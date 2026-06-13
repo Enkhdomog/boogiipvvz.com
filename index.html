@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="db-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOOGIIPVVZ — BIG 13 СУГАЛАА</title>
-  <meta name="description" content="BOOGIIPVVZ — BIG-13 сугалаа эхэллээ. Сугалаанд оролцож, хүслийн хүлгийг эзэмш!" />
+  <title>BOOGIIPVVZ — BIG 13 ЭРХ</title>
+  <meta name="description" content="BOOGIIPVVZ — BIG-13 эрх эхэллээ. Эрхэнд оролцож, хүслийн хүлгийг эзэмш!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -2091,11 +2091,11 @@
   <div class="welcome-card">
     <button class="welcome-close" onclick="closeWelcomeModal()">✕</button>
     <div class="welcome-fire">🔥</div>
-    <h2 class="welcome-title" id="welcome-title">"БИГ-13" СУГАЛАА 6 САРЫН 3-НД ЭХЭЛНЭ!</h2>
+    <h2 class="welcome-title" id="welcome-title">"БИГ-13" ЭРХ 6 САРЫН 3-НД ЭХЭЛНЭ!</h2>
     <p class="welcome-subtitle">Ердөө <span>50,000₮</span>-ийн тасалбараар шууд оролцоорой!</p>
     
     <div class="welcome-banner-container" style="margin-bottom: 20px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-gold); box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
-      <img src="images/welcome_banner.png" alt="BIG-13 СУГАЛАА" style="width: 100%; display: block; object-fit: contain;" />
+      <img id="welcome-banner-img" src="images/welcome_banner.png" alt="BIG-13 ЭРХ" style="width: 100%; display: block; object-fit: contain;" />
     </div>
     
     <div class="welcome-chance">
@@ -2161,26 +2161,26 @@
     <div class="hero-spotlight-glow"></div>
     <div class="hero-badge">
       <span class="status-pulse"></span>
-      <span id="hero-badge-text">BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3</span>
+      <span id="hero-badge-text">BIG-13 ЭРХ ЭХЛЭХ ӨДӨР: 6 САРЫН 3</span>
     </div>
 
     <h1 class="hero-title">
       <span class="line1" id="hero-title-line1">BIG 13</span>
-      <span class="line2" id="hero-title-line2">СУГАЛАА</span>
+      <span class="line2" id="hero-title-line2">ЭРХ</span>
     </h1>
 
     <div class="hero-btns">
       <button class="btn-primary" onclick="window.location.href='tickets.html'">
-        🎟 Сугалаа шалгах
+        🎟 Эрх шалгах
       </button>
       <button class="btn-secondary" onclick="openBuyModal()">
-        💳 Сугалаа захиалах
+        💳 Эрх захиалах
       </button>
     </div>
 
     <!-- COUNTDOWN -->
     <div class="countdown-wrapper">
-      <p class="countdown-label">🎯 Сугалаа эхлэх хүртэл</p>
+      <p class="countdown-label">🎯 Эрх эхлэх хүртэл</p>
       <div class="countdown">
         <div class="cd-item">
           <span class="cd-num" id="cd-days">00</span>
@@ -2214,7 +2214,7 @@
       <div class="stat-card">
         <div class="stat-icon">🏆</div>
         <div class="stat-num red" id="stat-total">00</div>
-        <div class="stat-label">Нийт сугалаа</div>
+        <div class="stat-label">Нийт эрх</div>
       </div>
       <div class="stat-card">
         <div class="stat-icon">🔥</div>
@@ -2395,7 +2395,7 @@
      PROGRESS
 ============================================================ -->
 <div class="lottery-progress-container reveal">
-  <h2 class="lottery-title">Зарлагдсан сугалаа</h2>
+  <h2 class="lottery-title">Зарлагдсан эрх</h2>
   <div class="lottery-main-card">
     <!-- Image Wrapper -->
     <div class="lottery-image-wrapper">
@@ -2634,7 +2634,7 @@
           </div>
           <div class="logo-text">BOOGII<span>PVVZ</span></div>
         </a>
-        <p>BIG-13 сугалаа эхэллээ. BOOGIIPVVZ LLC.</p>
+        <p>BIG-13 эрх эхэллээ. BOOGIIPVVZ LLC.</p>
         <div class="footer-socials">
           <a href="#" class="footer-social">📘</a>
           <a href="#" class="footer-social">📸</a>
@@ -2695,7 +2695,7 @@
 <div class="modal-overlay" id="buy-modal-overlay" onclick="closeBuyModalOutside(event)" role="dialog" aria-modal="true" aria-labelledby="buy-modal-title">
   <div class="modal" id="buy-modal" style="max-width: 540px;">
     <button class="modal-close" onclick="closeBuyModal()">✕</button>
-    <h3 id="buy-modal-title">💳 Сугалаа Захиалах</h3>
+    <h3 id="buy-modal-title">💳 Эрх Захиалах</h3>
     <p>Хаан банкаар шилжүүлэг хийж дуусаад, хүсэлтээ илгээнэ үү.</p>
     
     <!-- Дансны мэдээлэл -->
@@ -2747,13 +2747,13 @@
       <input type="tel" id="req-phone" placeholder="99001122" maxlength="8" oninput="calculatePrice()" />
     </div>
     <div class="buy-field">
-      <label for="req-qty">Сугалааны тоо</label>
+      <label for="req-qty">Эрхийн тоо</label>
       <select id="req-qty" class="form-input" style="width:100%; background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; color:var(--text); font-size:0.95rem; font-family:inherit; margin-bottom:12px; outline:none; transition:border-color 0.2s;" onchange="handleQtyChange()">
-        <option value="1" selected>1 сугалаа — 50,000₮</option>
-        <option value="2">2 сугалаа — 100,000₮</option>
-        <option value="3">3 сугалаа — 150,000₮</option>
-        <option value="5">5 сугалаа — 250,000₮</option>
-        <option value="10">10 сугалаа — 500,000₮</option>
+        <option value="1" selected>1 эрх — 50,000₮</option>
+        <option value="2">2 эрх — 100,000₮</option>
+        <option value="3">3 эрх — 150,000₮</option>
+        <option value="5">5 эрх — 250,000₮</option>
+        <option value="10">10 эрх — 500,000₮</option>
         <option value="custom">Өөр тоо оруулах</option>
       </select>
     </div>
@@ -2764,7 +2764,7 @@
 
     <div class="buy-summary" style="margin-top:10px;">
       <div class="buy-summary-row">
-        <span>Сугалааны тоо:</span>
+        <span>Эрхийн тоо:</span>
         <strong id="summary-qty">1 ш</strong>
       </div>
       <div class="buy-summary-row">
@@ -2789,8 +2789,8 @@
 <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
   <div class="modal" id="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <h3 id="ticket-modal-title">🎟 Сугалаа шалгах</h3>
-    <p>Та сугалаа худалдаж авсан утасны дугаараа оруулж шалгана уу.<br/><span style="font-size:0.8rem;color:var(--gold);margin-top:4px;display:inline-block;">Лавлах утас: 86-007-007</span></p>
+    <h3 id="ticket-modal-title">🎟 Эрх шалгах</h3>
+    <p>Та эрх захиалсан утасны дугаараа оруулж шалгана уу.<br/><span style="font-size:0.8rem;color:var(--gold);margin-top:4px;display:inline-block;">Лавлах утас: 86-007-007</span></p>
     <input type="tel" id="ticket-input" placeholder="Утасны дугаар (жишээ: 99001122)" maxlength="8" />
     <button class="btn-primary" style="width:100%;justify-content:center" onclick="checkTicket()">
       🔍 Шалгах
@@ -3014,8 +3014,9 @@ function updateStatsAndTicker() {
       const sortedGroups = Object.values(grouped).sort((a, b) => b.ts - a.ts).slice(0, 10);
       
       const tickerItems = sortedGroups.map(g => {
-        const masked = g.phone.substring(0, 2) + '****' + g.phone.substring(6);
-        return `<div class="ticker-item"><span>🔥</span> 📱 ${masked} дугаартай хэрэглэгч саяхан <strong>${g.count} ш</strong> сугалаа идэвхжүүллээ!</div>`;
+        const firstPhone = g.phone.split(/[^\d+]+/)[0] || '';
+        const masked = firstPhone.length >= 8 ? firstPhone.substring(0, 2) + '****' + firstPhone.substring(6) : firstPhone;
+        return `<div class="ticker-item"><span>🔥</span> 📱 ${masked} дугаартай хэрэглэгч саяхан <strong>${g.count} ш</strong> эрх идэвхжүүллээ!</div>`;
       });
       
       if (tickerItems.length > 0) {
@@ -3234,47 +3235,47 @@ function parsePageTextToHTML(text, pageType) {
 
 /* ---- DEFAULT PAGE TEXTS ---- */
 const DEFAULT_PAGE_TEXTS = {
-  about: `BOOGIIPVVZ LLC — Итгэлтэй, шударга сугалааны платформ
+  about: `BOOGIIPVVZ LLC — Итгэлтэй, шударга эрхийн платформ
 
 🎯 Бидний зорилго
-BOOGIIPVVZ нь Монголд анхдагч, шударга, ил тод сугалааны үйлчилгээ үзүүлэх зорилготой байгуулагдсан. Бидний зорилго бол хүн бүрт ижил тэгш боломж олгох, азын тоглоомыг шударга зохион байгуулж, хожсон хүмүүсийг бодитоор шагнах юм.
+BOOGIIPVVZ нь Монголд анхдагч, шударга, ил тод эрхийн үйлчилгээ үзүүлэх зорилготой байгуулагдсан. Бидний зорилго бол хүн бүрт ижил тэгш боломж олгох, азын тоглоомыг шударга зохион байгуулж, хожсон хүмүүсийг бодитоор шагнах юм.
 
 ✨ Онцлог давуу талууд
-- BIG-13 загварын шинэлэг сугалааны систем
+- BIG-13 загварын шинэлэг эрхийн систем
 - Бүх гүйлгээ ил тод, шалгах боломжтой
 - Азтан шууд шагнагдана — хугацаа алддаггүй
 - Утасны дугаараар хялбар бүртгэл, хяналт
 - 24/7 хэрэглэгчийн дэмжлэг: 86-007-007
 
-🏆 BIG-13 Сугалаа гэж юу вэ?
-BIG-13 бол BOOGIIPVVZ-ийн гол сугалааны бүтээгдэхүүн бөгөөд нэг сугалааны үнэ 50,000₮. Нийт 13 азтан шалгарч, шагнал хуваарилагдана. Сугалаа бүрийн дугаар давтагдашгүй, хожлын шалгуур бүрэн ил тод байна.`,
-  terms: `Сугалаа худалдан авахаас өмнө дараах нөхцлийг анхааралтай уншна уу
+🏆 BIG-13 Эрх гэж юу вэ?
+BIG-13 бол BOOGIIPVVZ-ийн гол эрхийн бүтээгдэхүүн бөгөөд нэг эрхийн үнэ 50,000₮. Нийт 13 азтан шалгарч, шагнал хуваарилагдана. Эрх бүрийн дугаар давтагдашгүй, хожлын шалгуур бүрэн ил тод байна.`,
+  terms: `Эрх худалдан авахаас өмнө дараах нөхцлийг анхааралтай уншна уу
 
 📌 Ерөнхий нөхцөл
-- Сугалаа худалдан авсан этгээд 18 ба түүнээс дээш насны иргэн байна.
-- Нэг удаад хамгийн бага 1, хамгийн их 100 ширхэг сугалаа авах боломжтой.
+- Эрх худалдан авсан этгээд 18 ба түүнээс дээш насны иргэн байна.
+- Нэг удаад хамгийн бага 1, хамгийн их 100 ширхэг эрх авах боломжтой.
 - Худалдан авалт нь зөвхөн Хаан банкны шилжүүлгээр хийгдэнэ.
 - Гүйлгээний утга дээр утасны дугаараа заавал бичнэ.
 - Оруулсан мэдээлэл буруу бол хариуцлагыг хэрэглэгч өөрөө хүлээнэ.
 
-🎰 Сугалааны дүрэм
-- Сугалааны тоглолт зөвхөн BOOGIIPVVZ-ийн зохион байгуулалтаар явагдана.
+🎰 Эрхийн дүрэм
+- Эрхийн тоглолт зөвхөн BOOGIIPVVZ-ийн зохион байгуулалтаар явагдана.
 - Хожлын дүнг админ баталгаажуулж, олон нийтэд нээлттэй зарлана.
 - Хожсон шагналыг 72 цагийн дотор олгоно.
 - Шагналыг бусдад шилжүүлэх боломжгүй.
 - Маргаантай тохиолдолд BOOGIIPVVZ-ийн шийдвэр эцсийн байна.
 
 🚫 Буцаалт
-Худалдан авсан сугалааг буцаалт хийхгүй. Гүйлгээ хийхийн өмнө мэдээллээ шалгаарай.`,
+Захиалсан эрхийг буцаалт хийхгүй. Гүйлгээ хийхийн өмнө мэдээллээ шалгаарай.`,
   privacy: `Таны мэдээллийн аюулгүй байдлыг бид нэн тэргүүнд тавьдаг
 
 📊 Цуглуулдаг мэдээлэл
 - Хэрэглэгчийн нэр
 - Утасны дугаар
-- Сугалааны захиалгын мэдээлэл (тоо, огноо)
+- Эрхийн захиалгын мэдээлэл (тоо, огноо)
 
 🛡️ Мэдээлэл хэрхэн ашиглагддаг
-- Зөвхөн сугалааны захиалга, баталгаажуулалтад ашиглана.
+- Зөвхөн эрхийн захиалга, баталгаажуулалтад ашиглана.
 - Хожлын мэдэгдэл илгээхэд ашиглана.
 - Гуравдагч этгээдэд зарж, дамжуулахгүй.
 - Маркетингийн зорилгоор зөвшөөрөлгүйгээр ашиглахгүй.
@@ -3663,7 +3664,7 @@ function sendTicketRequest() {
     return;
   }
   if (qty <= 0 || qty > 100) {
-    showToast('⚠️', 'Сугалааны тоо буруу', '1-100 хооронд оруулна уу');
+    showToast('⚠️', 'Эрхийн тоо буруу', '1-100 хооронд оруулна уу');
     return;
   }
 
@@ -3696,7 +3697,7 @@ function sendTicketRequest() {
   showToast('✅', 'Хүсэлт илгээгдлээ!', 'Админ төлбөрийг шалгаж байна.');
   
   // Custom dialog to show to user
-  alert(`🎟 Сугалааны хүсэлт амжилттай илгээгдлээ!\n\nНэр: ${name}\nУтас: ${phone}\nТоо: ${qty} ш\nНийт дүн: ${totalPrice.toLocaleString()}₮\n\nТа Хаан банкны шилжүүлгээ (Гүйлгээний утга дээр утасны дугаараа бичиж) хийсэн эсэхээ дахин нягтална уу. Админ төлбөр шалгаж зөвшөөрсний дараа сугалааны дугаарууд идэвхжих болно!`);
+  alert(`🎟 Эрхийн хүсэлт амжилттай илгээгдлээ!\n\nНэр: ${name}\nУтас: ${phone}\nТоо: ${qty} ш\nНийт дүн: ${totalPrice.toLocaleString()}₮\n\nТа Хаан банкны шилжүүлгээ (Гүйлгээний утга дээр утасны дугаараа бичиж) хийсэн эсэхээ дахин нягтална уу. Админ төлбөр шалгаж зөвшөөрсний дараа эрхийн дугаарууд идэвхжих болно!`);
 
   closeBuyModal();
 }
@@ -3720,7 +3721,7 @@ function checkTicket() {
   try { tickets = JSON.parse(localStorage.getItem('boogiipvvz_tickets') || '[]'); } catch(e) {}
   try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
   
-  const foundTickets = tickets.filter(t => t.phone === val);
+  const foundTickets = tickets.filter(t => t.phone.split(/[^\d+]+/).includes(val));
   const foundRequests = requests.filter(r => r.phone === val && r.status === 'pending');
 
   if (foundTickets.length > 0 || foundRequests.length > 0) {
@@ -3734,7 +3735,7 @@ function checkTicket() {
       const numsHtml = foundTickets.map(t => `<span style="display:inline-block;background:rgba(245,200,66,0.15);border:1px solid var(--border-gold);color:var(--gold);padding:4px 8px;border-radius:6px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;">${t.number}</span>`).join(' ');
       
       htmlContent += `
-        <strong style="font-size:1.1rem;color:#4ade80">Идэвхтэй сугалаа олдлоо!</strong>
+        <strong style="font-size:1.1rem;color:#4ade80">Идэвхтэй эрх олдлоо!</strong>
         <div style="font-size:0.85rem;color:var(--text-muted);margin:8px 0;">Утасны дугаар: <strong>${val}</strong> (Нийт ${foundTickets.length} ширхэг)</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;margin-bottom:14px;max-height:120px;overflow-y:auto;padding:4px;">
           ${numsHtml}
@@ -3752,10 +3753,10 @@ function checkTicket() {
         <div style="background: rgba(245,200,66,0.06); border: 1px solid var(--border-gold); padding: 14px; border-radius: var(--radius); margin-top: 10px; text-align: left;">
           <strong style="color: var(--gold); display: block; margin-bottom: 6px; font-size: 0.9rem;">⏳ Төлбөр хүлээгдэж буй захиалга</strong>
           <span style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; display: block;">
-            Таны <strong>${foundRequests[0].name}</strong> нэрээр илгээсэн <strong>${totalPendingQty} ш</strong> сугалааны хүсэлт одоогоор хүлээгдэж байна.
+            Таны <strong>${foundRequests[0].name}</strong> нэрээр илгээсэн <strong>${totalPendingQty} ш</strong> эрхийн хүсэлт одоогоор хүлээгдэж байна.
             <br/>Төлөх дүн: <strong>${totalPendingPrice.toLocaleString()}₮</strong>
             <br/><br/>
-            ℹ️ Админ Хаан банкны шилжүүлгийг шалгаад сугалааг идэвхжүүлэх болно. Лавлах утас: 86-007-007
+            ℹ️ Админ Хаан банкны шилжүүлгийг шалгаад эрхийг идэвхжүүлэх болно. Лавлах утас: 86-007-007
           </span>
         </div>
       `;
@@ -3765,7 +3766,7 @@ function checkTicket() {
   } else {
     result.className = 'modal-result show lose';
     icon.textContent = '😔';
-    text.innerHTML   = '<strong style="color:var(--red-light)">Сугалаа олдсонгүй</strong><br/><span style="font-size:0.85rem;color:var(--text-muted)">Энэ утасны дугаар дээр идэвхтэй сугалаа эсвэл илгээсэн хүсэлт одоогоор алга байна. Хэрэв та саяхан хүсэлт илгээсэн бол зөв дугаараар шалгасан эсэхээ нягтална уу. Лавлах утас: 86-007-007</span>';
+    text.innerHTML   = '<strong style="color:var(--red-light)">Эрх олдсонгүй</strong><br/><span style="font-size:0.85rem;color:var(--text-muted)">Энэ утасны дугаар дээр идэвхтэй эрх эсвэл илгээсэн хүсэлт одоогоор алга байна. Хэрэв та саяхан хүсэлт илгээсэн бол зөв дугаараар шалгасан эсэхээ нягтална уу. Лавлах утас: 86-007-007</span>';
   }
 }
 
@@ -3885,9 +3886,9 @@ function submitPreOrder(id, productName, price) {
 /* ---- FRONTPAGE SETTINGS ---- */
 function applyFrontpageSettings() {
   let settings = {
-    heroBadgeText: 'BIG-13 СУГАЛАА ЭХЛЭХ ӨДӨР: 6 САРЫН 3',
+    heroBadgeText: 'BIG-13 ЭРХ ЭХЛЭХ ӨДӨР: 6 САРЫН 3',
     heroTitleLine1: 'BIG 13',
-    heroTitleLine2: 'СУГАЛАА',
+    heroTitleLine2: 'ЭРХ',
     announcedTitle: 'Land cruiser Prado 150',
     announcedImage: 'images/hero_car_1779808185806.png',
     ticketAccount: '5070158439',
@@ -3917,11 +3918,27 @@ function applyFrontpageSettings() {
   }
   if (announcedLabelEl) announcedLabelEl.textContent = settings.announcedTitle;
 
+  // Load hero background
+  const heroBgEl = document.querySelector('.hero-bg');
+  if (heroBgEl && settings.heroBg) {
+    if (settings.heroBg.startsWith('data:video/') || settings.heroBg.endsWith('.mp4') || settings.heroBg.includes('video')) {
+      heroBgEl.innerHTML = `
+        <video autoplay loop muted playsinline class="hero-video">
+          <source src="${settings.heroBg}" type="video/mp4">
+        </video>
+        <div class="hero-video-overlay"></div>
+      `;
+    } else {
+      heroBgEl.innerHTML = `
+        <div class="hero-video" style="background-image: url('${settings.heroBg}'); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+        <div class="hero-video-overlay"></div>
+      `;
+    }
+  }
+
   // Sync welcome banner card
   const welcomeTitleEl = document.getElementById('welcome-title');
-  const welcomePrizeImgEl = document.getElementById('welcome-prize-img');
-  const welcomePrizeLabelEl = document.getElementById('welcome-prize-label');
-  const welcomePrizeQuestionEl = document.getElementById('welcome-prize-question');
+  const welcomeBannerImgEl = document.getElementById('welcome-banner-img');
 
   if (welcomeTitleEl && settings.heroBadgeText) {
     let dateStr = '6 САРЫН 3-НД';
@@ -3929,12 +3946,10 @@ function applyFrontpageSettings() {
     if (dateMatch) {
       dateStr = dateMatch[1].trim() + '-НД';
     }
-    welcomeTitleEl.textContent = `"${settings.heroTitleLine1}" СУГАЛАА ${dateStr} ЭХЭЛНЭ!`;
+    welcomeTitleEl.textContent = `"${settings.heroTitleLine1}" ЭРХ ${dateStr} ЭХЭЛНЭ!`;
   }
-  if (welcomePrizeImgEl) welcomePrizeImgEl.src = settings.announcedImage;
-  if (welcomePrizeLabelEl) welcomePrizeLabelEl.textContent = settings.announcedTitle;
-  if (welcomePrizeQuestionEl) {
-    welcomePrizeQuestionEl.innerHTML = `Таны сонголт аль нь вэ? <strong>${settings.announcedTitle} машиныг хөлөглөх үү?</strong> Эсвэл <strong>100% оригнал Пүүзээр гангарах уу?</strong>`;
+  if (welcomeBannerImgEl && settings.welcomeBannerImage) {
+    welcomeBannerImgEl.src = settings.welcomeBannerImage;
   }
 
   // Sync bank account details
