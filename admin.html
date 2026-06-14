@@ -1976,15 +1976,13 @@ function parseTsvWithAutoHeader(text) {
     const qty = parseInt(rawQty) || 1;
     
     if (phoneList.length > 0) {
-      phoneList.forEach(phone => {
-        results.push({
-          index: indexCounter++,
-          name: name || 'Зочин',
-          phone: rawPhone, // Keep both phone numbers in the phone field (e.g. 1 эгнээнд бич)
-          qty: 1, // multiple numbers on one row means 1 ticket each
-          isValid: true,
-          errorMsg: ''
-        });
+      results.push({
+        index: indexCounter++,
+        name: name || 'Зочин',
+        phone: phoneList.join(', '), // Keep all phone numbers matched in the row
+        qty: 1, // 2 numbers in 1 row have 1 ticket (1 right)
+        isValid: true,
+        errorMsg: ''
       });
     } else {
       const cleanPhone = rawPhone.replace(/\D/g, '');
@@ -1993,15 +1991,12 @@ function parseTsvWithAutoHeader(text) {
       if (!cleanPhone || cleanPhone.length < 8) {
         isValid = false;
         errorMsg = 'Утас буруу (8 оронтой байх)';
-      } else if (qty < 1 || qty > 100) {
-        isValid = false;
-        errorMsg = 'Тоо буруу (1-100 хооронд)';
       }
       results.push({
         index: indexCounter++,
         name: name || 'Зочин',
         phone: cleanPhone,
-        qty,
+        qty: 1, // Enforce 1 ticket per row
         isValid,
         errorMsg
       });
