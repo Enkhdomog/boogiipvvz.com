@@ -851,12 +851,12 @@
 
       <!-- Quick history -->
       <div class="card" style="border-color: rgba(74,222,128,0.2); background: linear-gradient(135deg, var(--bg2), rgba(74,222,128,0.01)); margin-bottom: 24px;">
-        <div class="card-title" style="color: var(--green);">📋 Сүүлд идэвхжүүлсэн (100)</div>
+        <div class="card-title" id="act-recent-title" style="color: var(--green);">📋 Сүүлд идэвхжүүлсэн (0)</div>
         <p class="text-sm text-muted" style="margin-bottom: 16px;">Сүүлд нэмэгдсэн багцууд. Эндээс багцаар нь устгах боломжтой.</p>
         <div class="table-wrapper">
           <table>
             <thead>
-              <tr><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Дугаарууд</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+              <tr><th>#</th><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Дугаарууд</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
             </thead>
             <tbody id="act-recent-tbody"></tbody>
           </table>
@@ -2338,15 +2338,22 @@ function renderRecentActivations() {
     grouped[key].numbers.push(t.number);
   });
 
+  const totalGroups = Object.keys(grouped).length;
+  const titleEl = document.getElementById('act-recent-title');
+  if (titleEl) {
+    titleEl.textContent = `📋 Сүүлд идэвхжүүлсэн (${totalGroups})`;
+  }
+
   const groups = Object.values(grouped).sort((a,b) => b.ts - a.ts).slice(0, 100);
   
   if (groups.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">📭</div><p>Одоогоор идэвхжүүлсэн эрх байхгүй</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">📭</div><p>Одоогоор идэвхжүүлсэн эрх байхгүй</p></div></td></tr>`;
     return;
   }
   
-  tbody.innerHTML = groups.map(g => `
+  tbody.innerHTML = groups.map((g, i) => `
     <tr>
+      <td><span class="text-muted text-sm">${i+1}</span></td>
       <td>👤 ${g.name}</td>
       <td>📱 <strong>${g.phone}</strong></td>
       <td>
