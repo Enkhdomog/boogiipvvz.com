@@ -726,7 +726,7 @@
         <div class="table-wrapper">
           <table>
             <thead>
-              <tr><th>#</th><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Эрхийн дугаар</th><th>Дүн</th><th>Огноо</th></tr>
+              <tr><th>#</th><th>Эрхийн дугаар</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Дүн</th><th>Огноо</th></tr>
             </thead>
             <tbody id="recent-tbody"></tbody>
           </table>
@@ -856,7 +856,7 @@
         <div class="table-wrapper">
           <table>
             <thead>
-              <tr><th>#</th><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Дугаарууд</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+              <tr><th>#</th><th>Дугаарууд</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
             </thead>
             <tbody id="act-recent-tbody"></tbody>
           </table>
@@ -876,7 +876,7 @@
         <div class="table-wrapper">
           <table>
             <thead>
-              <tr><th>#</th><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Эрхийн дугаар</th><th>Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+              <tr><th>#</th><th>Эрхийн дугаар</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
             </thead>
             <tbody id="all-tickets-tbody"></tbody>
           </table>
@@ -2320,9 +2320,9 @@ function renderDashboard() {
   tbody.innerHTML = recent.map((t, i) => `
     <tr>
       <td><span class="text-muted">${i+1}</span></td>
-      <td>👤 ${t.name || 'Зочин'}</td>
-      <td>📱 ${t.phone}</td>
       <td><span class="ticket-num">${t.number}</span></td>
+      <td>📱 ${t.phone}</td>
+      <td>👤 ${t.name || 'Зочин'}</td>
       <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
       <td><span class="text-muted text-sm">${t.date}</span></td>
     </tr>
@@ -2357,12 +2357,12 @@ function renderRecentActivations() {
   tbody.innerHTML = groups.map((g, i) => `
     <tr>
       <td><span class="text-muted text-sm">${i+1}</span></td>
-      <td>👤 ${g.name}</td>
-      <td>📱 <strong>${g.phone}</strong></td>
       <td>
         <span class="ticket-num">${g.numbers[0]}</span>
         ${g.numbers.length > 1 ? `<span class="text-muted text-sm"> + ${g.numbers.length - 1} дахь</span>` : ''}
       </td>
+      <td>📱 <strong>${g.phone}</strong></td>
+      <td>👤 ${g.name}</td>
       <td><span class="badge badge-green">✓ ${g.numbers.length} ш</span> <span style="color:var(--green);font-weight:700;margin-left:8px;">${(g.numbers.length * 50000).toLocaleString()}₮</span></td>
       <td><span class="text-muted text-sm">${g.date}</span></td>
       <td><button class="del-btn" onclick="deleteByPhone('${g.phone}', ${g.ts})">🗑</button></td>
@@ -2434,9 +2434,9 @@ function renderAllTickets() {
   tbody.innerHTML = filtered.map((t, i) => `
     <tr>
       <td class="text-muted text-sm">${i+1}</td>
-      <td>👤 ${t.name || 'Зочин'}</td>
-      <td>📱 <strong>${t.phone}</strong></td>
       <td><span class="ticket-num">${t.number}</span></td>
+      <td>📱 <strong>${t.phone}</strong></td>
+      <td>👤 ${t.name || 'Зочин'}</td>
       <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
       <td><span class="text-muted text-sm">${t.date}</span></td>
       <td><button class="del-btn" onclick="deleteSingle('${t.number}')">🗑</button></td>
