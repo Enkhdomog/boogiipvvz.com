@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <script src="db-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>BOOGIIPVVZ — Эрхийн Бүртгэл</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -660,7 +661,7 @@
   <main class="main-container">
     <div class="page-title-section">
       <h1><span>Эрхийн</span> Дугаар Шалгах</h1>
-      <p>Бүртгүүлсэн утасны дугаараа оруулан эрхийгаа шалгана уу</p>
+      <p>Бүртгүүлсэн утасны дугаараа оруулан эрхээ шалгана уу</p>
     </div>
 
     <!-- SEARCH CARD -->
@@ -668,7 +669,7 @@
       <h2>📱 Утасны дугаар оруулах</h2>
       <p>Төлбөр баталгаажсан эрхийн дугаарууд харагдах болно.</p>
       <div class="search-input-group">
-        <input type="tel" id="search-phone-input" class="search-input-large" placeholder="Утасны дугаар (жишээ нь: 99112233)" maxlength="8" onkeyup="if(event.key==='Enter') checkLottery()" />
+        <input type="tel" id="search-phone-input" class="search-input-large" placeholder="Утасны дугаар оруулах" onkeyup="if(event.key==='Enter') checkLottery()" />
         <button class="btn-search" onclick="checkLottery()">Шалгах</button>
       </div>
     </div>
@@ -755,33 +756,34 @@
     }
 
     function checkLottery() {
-      const input = document.getElementById('search-phone-input').value.trim();
+      const rawInput = document.getElementById('search-phone-input').value.trim();
+      const input = rawInput.replace(/\D/g, '');
       const area = document.getElementById('tickets-result-area');
       
-      if (!input) {
+      if (!rawInput) {
         area.innerHTML = `
           <div class="state-card">
             <div class="state-icon">🎟</div>
             <h3>Шалгах заавар</h3>
-            <p>Дээрх хэсэгт эрх захиалсан 8 оронтой утасны дугаараа оруулаад "Шалгах" товчийг дарна уу.</p>
+            <p>Дээрх хэсэгт эрх захиалсан утасны дугаараа оруулаад "Шалгах" товчийг дарна уу.</p>
           </div>
         `;
         return;
       }
       
-      if (input.length < 8 || isNaN(input)) {
+      if (input.length < 8) {
         area.innerHTML = `
           <div class="state-card" style="border-color: var(--red);">
             <div class="state-icon" style="color: var(--red);">⚠️</div>
             <h3>Алдаатай дугаар</h3>
-            <p>Утасны дугаараа зөвхөн 8 оронтой тоогоор оруулна уу.</p>
+            <p>Утасны дугаараа зөвхөн тоогоор оруулна уу (хамгийн багадаа 8 оронтой).</p>
           </div>
         `;
         return;
       }
       
       const tickets = getTickets();
-      const userTickets = tickets.filter(t => t.phone.split(/[^\d+]+/).includes(input));
+      const userTickets = tickets.filter(t => t.phone && t.phone.split(/[,;/ \t]+/).map(p => p.replace(/\D/g, '')).includes(input));
       
       if (userTickets.length === 0) {
         area.innerHTML = `

@@ -470,6 +470,184 @@
     .preview-row-error td {
       color: var(--red-light);
     }
+
+    /* ===== PREMIUM QUICK ACTIVATION CARD ===== */
+    .activation-card {
+      border: 1px solid rgba(74,222,128,0.25);
+      background: linear-gradient(135deg, var(--bg2), rgba(74,222,128,0.02));
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .activation-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(74,222,128,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .activation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 768px) {
+      .activation-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .input-wrapper:hover {
+      border-color: rgba(74,222,128,0.4);
+      background: rgba(255,255,255,0.04);
+    }
+    .input-wrapper:focus-within {
+      border-color: var(--green);
+      background: rgba(74,222,128,0.03);
+      box-shadow: 0 0 15px rgba(74,222,128,0.15);
+    }
+    .input-wrapper .input-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease;
+    }
+    .input-wrapper:focus-within .input-icon {
+      color: var(--green);
+    }
+    .input-wrapper .form-input-styled {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 16px 15px 46px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .input-wrapper .form-input-styled::placeholder {
+      color: var(--text-muted);
+    }
+    .act-note-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(245, 200, 66, 0.08);
+      border: 1px solid rgba(245, 200, 66, 0.2);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-top: 10px;
+      line-height: 1.4;
+      animation: slideDownFade 0.25s ease both;
+    }
+    @keyframes slideDownFade {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .action-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .qty-select-container {
+      flex: 1;
+      min-width: 280px;
+    }
+    .qty-badge-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .qty-badge-btn {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+    }
+    .qty-badge-btn:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(74,222,128,0.4);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+    .qty-badge-btn.active {
+      background: rgba(74, 222, 128, 0.12);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 15px rgba(74, 222, 128, 0.15);
+      transform: translateY(-2px) scale(1.02);
+    }
+    .btn-activate-premium {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #07070A;
+      font-weight: 800;
+      font-size: 1rem;
+      font-family: inherit;
+      border: none;
+      border-radius: var(--radius);
+      padding: 16px 36px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 20px rgba(74,222,128,0.25);
+      min-width: 200px;
+    }
+    .btn-activate-premium:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(74,222,128,0.4);
+      filter: brightness(1.08);
+    }
+    .btn-activate-premium:active {
+      transform: translateY(-1px);
+    }
+    .custom-qty-wrapper {
+      margin-top: 14px;
+      max-width: 200px;
+      animation: slideDownFade 0.25s ease both;
+    }
   </style>
 
 <script>
@@ -684,9 +862,6 @@
     <div class="nav-item" onclick="showPage('requests')" id="nav-requests">
       <span class="nav-icon">📥</span> Хүсэлтүүд <span class="badge badge-red" id="requests-badge" style="margin-left:auto;display:none;background:var(--red);border-color:var(--red-dark);color:white;">0</span>
     </div>
-    <div class="nav-item" onclick="showPage('activate')" id="nav-activate">
-      <span class="nav-icon">✅</span> Эрх идэвхжүүлэх
-    </div>
     <div class="nav-item" onclick="showPage('tickets')" id="nav-tickets">
       <span class="nav-icon">🎟</span> Бүх эрхүүд
     </div>
@@ -787,48 +962,6 @@
       </div>
     </div>
 
-    <!-- ACTIVATE -->
-    <div class="page" id="page-activate">
-      <div class="page-header">
-        <h2>✅ Эрх идэвхжүүлэх</h2>
-        <p>Хаан банкаар төлбөр хийсэн үйлчлэгчийн утасны дугаарыг оруулж эрхийг идэвхжүүлнэ</p>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📱 Шинэ эрх идэвхжүүлэх</div>
-        
-        <!-- Google Sheet URL Form -->
-        <div class="import-content active" id="import-sheet-link">
-          <p class="text-sm text-muted" style="margin-bottom: 16px;">
-            Таны Google Sheet нь <strong>хүн бүр харах боломжтой (Public)</strong> эсвэл <strong>вэбэд нийтлэгдсэн (Published to web as CSV)</strong> байх шаардлагатай.
-          </p>
-          <div style="display: flex; gap: 16px; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 280px;">
-              <label class="form-label">Google Sheet Линк (URL)</label>
-              <input class="form-input" type="url" id="sheet-link-input" placeholder="https://docs.google.com/spreadsheets/d/.../edit?usp=sharing"/>
-            </div>
-            <button class="btn-gold" style="width: auto; padding: 14px 24px; height: 50px;" onclick="fetchSheetData()">⚡ Бүртгэх</button>
-          </div>
-          <div id="link-preview-area" style="margin-top: 20px; display: none;"></div>
-        </div>
-      </div>
-
-
-
-      <!-- Quick history -->
-      <div class="card">
-        <div class="card-title">📋 Сүүлд идэвхжүүлсэн (10)</div>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Дугаарууд</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th></th></tr>
-            </thead>
-            <tbody id="act-recent-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
     <!-- ALL TICKETS -->
     <div class="page" id="page-tickets">
       <div class="page-header">
@@ -836,7 +969,117 @@
         <p>Системд хадгалагдсан бүх идэвхтэй эрхнууд</p>
       </div>
 
+      <!-- Quick Activate Card -->
+      <div class="activation-card" style="display: none;">
+        <div class="card-title" style="color: var(--green); margin-bottom: 8px;">⚡ Эрх идэвхжүүлэх</div>
+        <p class="text-sm text-muted" style="margin-bottom: 24px;">Нэр болон утасны дугаар оруулаад шинэ эрх шууд идэвхжүүлнэ үү. Эрхийн дугаар автоматаар үүснэ.</p>
+        
+        <div class="activation-grid">
+          <div>
+            <label class="form-label">Нэр</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input class="form-input-styled" type="text" id="act-name" placeholder="Хэрэглэгчийн нэр" maxlength="30"/>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Утасны дугаар</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <input class="form-input-styled" type="tel" id="act-phone" placeholder="Утасны дугаар оруулах" oninput="this.value=this.value.replace(/[^\d, ]/g,'')"/>
+            </div>
+            <div id="act-note" class="act-note-banner" style="display: none;">
+              <span>⚠️</span>
+              <div>Гүйлгээний утга дээр энэ дугаараа бичсэн эсэхийг шалгана уу.</div>
+            </div>
+          </div>
+        </div>
+
+        <select id="act-qty" style="display: none;">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="custom">custom</option>
+        </select>
+
+        <div class="action-row">
+          <div class="qty-select-container">
+            <label class="form-label">Эрхийн тоо</label>
+            <div class="qty-badge-group">
+              <button type="button" class="qty-badge-btn active" data-value="1">1 эрх</button>
+              <button type="button" class="qty-badge-btn" data-value="2">2 эрх</button>
+              <button type="button" class="qty-badge-btn" data-value="3">3 эрх</button>
+              <button type="button" class="qty-badge-btn" data-value="5">5 эрх</button>
+              <button type="button" class="qty-badge-btn" data-value="10">10 эрх</button>
+              <button type="button" class="qty-badge-btn" data-value="custom">Бусад...</button>
+            </div>
+            
+            <div id="custom-qty-row" class="custom-qty-wrapper" style="display: none;">
+              <label class="form-label">Дурын тоо</label>
+              <div class="input-wrapper">
+                <span class="input-icon">⚡</span>
+                <input class="form-input-styled" style="padding-left:36px;" type="number" id="act-custom-qty" placeholder="Тоо оруулна уу" min="1" max="9999"/>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <button class="btn-activate-premium" id="btn-activate-ticket" onclick="activateTicket()">
+              <span>✅</span> <span id="btn-activate-text">1 эрх идэвхжүүлэх</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Sheet URL Form Card -->
+      <div class="card" style="border-color: rgba(245,200,66,0.3); background: linear-gradient(135deg, var(--bg2), rgba(245,200,66,0.02)); margin-bottom: 24px; display: none;">
+        <div class="card-title" style="color: var(--gold);">📥 Google Sheet-ээс багцаар бүртгэх</div>
+        <p class="text-sm text-muted" style="margin-bottom: 16px;">
+          Таны Google Sheet нь <strong>хүн бүр харах боломжтой (Public)</strong> эсвэл <strong>вэбэд нийтлэгдсэн (Published to web as CSV)</strong> байх шаардлагатай.
+        </p>
+        <div style="display: flex; gap: 16px; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 280px;">
+            <label class="form-label">Google Sheet Линк (URL)</label>
+            <input class="form-input" type="url" id="sheet-link-input" placeholder="https://docs.google.com/spreadsheets/d/.../edit?usp=sharing"/>
+          </div>
+          <button class="btn-gold" style="width: auto; padding: 14px 24px; height: 50px;" onclick="fetchSheetData()">⚡ Бүртгэх</button>
+        </div>
+        <div id="link-preview-area" style="margin-top: 20px; display: none;"></div>
+      </div>
+
+      <!-- Quick history -->
+      <div class="card" style="border-color: rgba(74,222,128,0.2); background: linear-gradient(135deg, var(--bg2), rgba(74,222,128,0.01)); margin-bottom: 24px;">
+        <div class="card-title" style="color: var(--green);">📋 Сүүлд идэвхжүүлсэн (100)</div>
+        <p class="text-sm text-muted" style="margin-bottom: 16px;">Сүүлд нэмэгдсэн багцууд. Эндээс багцаар нь устгах боломжтой.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Хэрэглэгчийн нэр</th><th>Утасны дугаар</th><th>Дугаарууд</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="act-recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="card">
+        <!-- Хавтас / Хэсгээр шүүх -->
+        <div class="ticket-batch-tabs" style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+          <button class="batch-tab-btn" onclick="setBatchFilter('all')" id="batch-tab-all" style="padding: 8px 16px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--gold); color: #000; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">Бүгд</button>
+          <button class="batch-tab-btn" onclick="setBatchFilter('batch1')" id="batch-tab-batch1" style="padding: 8px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg2); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Эхний хэсэг (1-2735)</button>
+          <button class="batch-tab-btn" onclick="setBatchFilter('batch2')" id="batch-tab-batch2" style="padding: 8px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg2); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Дараах хэсэг (2736+)</button>
+        </div>
+
         <div class="table-controls">
           <div class="search-box">
             <input class="form-input" type="text" id="search-input" placeholder="Утас эсвэл дугаараар хайх..." oninput="renderAllTickets()"/>
@@ -1096,13 +1339,7 @@
                 </div>
               </div>
             </div>
-            <div>
-              <label class="form-label">Угтах поп-ап банер зураг солих (Welcome Modal Banner)</label>
-              <input class="form-input" type="file" id="settings-welcome-banner" accept="image/*" style="padding: 10px;"/>
-              <div style="margin-top: 12px;">
-                <img id="settings-welcome-banner-preview" src="" style="max-width: 200px; border-radius: 8px; display: none; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"/>
-              </div>
-            </div>
+
             <button class="btn-gold" style="width:auto; padding:12px 24px" onclick="saveFrontpageSettings()">💾 Хадгалах</button>
           </div>
         </div>
@@ -1690,7 +1927,7 @@ async function doLogin() {
   );
 
   if (isValid) {
-    sessionStorage.setItem(AUTH_KEY, btoa(user + ':' + Date.now()));
+    localStorage.setItem(AUTH_KEY, btoa(user + ':' + Date.now()));
     err.classList.remove('show');
     showAdmin(user);
   } else {
@@ -1700,7 +1937,7 @@ async function doLogin() {
 }
 
 function doLogout() {
-  sessionStorage.removeItem(AUTH_KEY);
+  localStorage.removeItem(AUTH_KEY);
   document.getElementById('admin-layout').classList.remove('show');
   document.getElementById('login-page').style.display = 'flex';
 }
@@ -1741,20 +1978,19 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const session = sessionStorage.getItem(AUTH_KEY);
+  const session = localStorage.getItem(AUTH_KEY);
   if (session) {
     try {
       const decoded = atob(session).split(':');
       const ts = parseInt(decoded[1]);
-      // Session valid for 2 hours (more secure, requires relogin if idle or closed)
-      if (Date.now() - ts < 2 * 3600 * 1000) {
+      // Session valid for 30 days
+      if (Date.now() - ts < 30 * 24 * 3600 * 1000) {
         showAdmin(decoded[0]);
         return;
       }
     } catch(e) {}
-    sessionStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem(AUTH_KEY);
   }
-  document.getElementById('act-phone').focus && null;
 });
 
 // Enter key for login
@@ -1799,17 +2035,56 @@ function showPage(page) {
 /* =====================================================================
    ACTIVATE TICKET
 ===================================================================== */
-document.getElementById('act-qty').addEventListener('change', function() {
-  document.getElementById('custom-qty-row').style.display = this.value === 'custom' ? 'block' : 'none';
+// Pill buttons logic
+document.querySelectorAll('.qty-badge-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const val = this.getAttribute('data-value');
+    document.getElementById('act-qty').value = val;
+    document.getElementById('act-qty').dispatchEvent(new Event('change'));
+  });
 });
 
+function updateActivationButtonText() {
+  const val = document.getElementById('act-qty').value;
+  const textEl = document.getElementById('btn-activate-text');
+  if (!textEl) return;
+  
+  if (val === 'custom') {
+    const customVal = document.getElementById('act-custom-qty').value || '';
+    textEl.textContent = `${customVal ? customVal : 'Дурын'} эрх идэвхжүүлэх`;
+  } else {
+    textEl.textContent = `${val} эрх идэвхжүүлэх`;
+  }
+}
+
+document.getElementById('act-qty').addEventListener('change', function() {
+  const val = this.value;
+  document.querySelectorAll('.qty-badge-btn').forEach(btn => {
+    if (btn.getAttribute('data-value') === val) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+  document.getElementById('custom-qty-row').style.display = val === 'custom' ? 'block' : 'none';
+  updateActivationButtonText();
+});
+
+document.getElementById('act-custom-qty').addEventListener('input', updateActivationButtonText);
+
 document.getElementById('act-phone').addEventListener('focus', () => {
-  document.getElementById('act-note').style.display = 'block';
+  document.getElementById('act-note').style.display = 'flex';
+});
+
+document.getElementById('act-phone').addEventListener('blur', function() {
+  if (this.value.trim() === '') {
+    document.getElementById('act-note').style.display = 'none';
+  }
 });
 
 function activateTicket() {
   const name = document.getElementById('act-name').value.trim() || 'Зочин';
-  const phone = document.getElementById('act-phone').value.trim().replace(/\D/g, '');
+  const phone = document.getElementById('act-phone').value.trim();
   const qtyEl = document.getElementById('act-qty').value;
   let qty;
   if (qtyEl === 'custom') {
@@ -1819,8 +2094,9 @@ function activateTicket() {
     qty = parseInt(qtyEl);
   }
   
-  if (!phone || phone.length < 8) {
-    showToast('⚠️', 'Утасны дугаар буруу', '8 оронтой дугаар оруулна уу');
+  const cleanPhone = phone.replace(/\D/g, '');
+  if (!cleanPhone || cleanPhone.length < 8) {
+    showToast('⚠️', 'Утасны дугаар буруу', 'Хамгийн багадаа 8 оронтой байна');
     return;
   }
 
@@ -1840,7 +2116,8 @@ function activateTicket() {
   document.getElementById('act-name').value = '';
   document.getElementById('act-phone').value = '';
   document.getElementById('act-qty').value = '1';
-  document.getElementById('custom-qty-row').style.display = 'none';
+  document.getElementById('act-qty').dispatchEvent(new Event('change'));
+  document.getElementById('act-custom-qty').value = '';
   document.getElementById('act-note').style.display = 'none';
 
   showToast('✅', `+${qty} эрх идэвхжлээ`, `${phone} — ${newNums[0]}${qty > 1 ? ' ... ' + newNums[qty-1] : ''}`);
@@ -2026,7 +2303,47 @@ function fetchSheetData() {
   
   showToast('🔄', 'Google Sheet-ээс уншиж байна...', 'Түр хүлээнэ үү');
   
-  fetch('/api/fetch_sheet', {
+  const fetchUrl = (location.protocol === 'file:') ? 'http://localhost:8000/api/fetch_sheet' : '/api/fetch_sheet';
+  
+  const fetchDirectlyFromGoogle = () => {
+    let sheetId = '';
+    let isPublished = false;
+    let directUrl = '';
+    
+    if (url.includes('/spreadsheets/d/e/')) {
+      const match = url.match(/\/spreadsheets\/d\/e\/([a-zA-Z0-9-_]+)/);
+      if (match) {
+        sheetId = match[1];
+        isPublished = true;
+      }
+    } else {
+      const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match) {
+        sheetId = match[1];
+      }
+    }
+    
+    if (!sheetId) {
+      throw new Error('Google Sheet URL буруу байна.');
+    }
+    
+    if (isPublished) {
+      directUrl = `https://docs.google.com/spreadsheets/d/e/${sheetId}/pub?output=tsv`;
+    } else {
+      directUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=tsv`;
+    }
+    
+    return fetch(directUrl)
+      .then(res => {
+        if (!res.ok) throw new Error('Google-ээс шууд татаж чадсангүй.');
+        return res.text();
+      })
+      .then(tsvText => {
+        return { ok: true, data: tsvText };
+      });
+  };
+
+  fetch(fetchUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
@@ -2034,11 +2351,16 @@ function fetchSheetData() {
     body: JSON.stringify({ url: url })
   })
     .then(res => {
-      if (!res.ok) throw new Error('Холбоосын хариу амжилтгүй боллоо');
+      if (!res.ok) return fetchDirectlyFromGoogle();
       return res.json();
     })
     .then(resData => {
-      if (!resData.ok) throw new Error(resData.error || 'Алдаа гарлаа');
+      if (!resData.ok) {
+        return fetchDirectlyFromGoogle();
+      }
+      return resData;
+    })
+    .then(resData => {
       const text = resData.data;
       parsedTickets = parseTsvWithAutoHeader(text);
       
@@ -2230,7 +2552,7 @@ function renderRecentActivations() {
     grouped[key].numbers.push(t.number);
   });
 
-  const groups = Object.values(grouped).sort((a,b) => b.ts - a.ts).slice(0, 10);
+  const groups = Object.values(grouped).sort((a,b) => b.ts - a.ts).slice(0, 100);
   
   if (groups.length === 0) {
     tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">📭</div><p>Одоогоор идэвхжүүлсэн эрх байхгүй</p></div></td></tr>`;
@@ -2252,13 +2574,59 @@ function renderRecentActivations() {
   `).join('');
 }
 
+let currentBatchFilter = 'all';
+function setBatchFilter(filter) {
+  currentBatchFilter = filter;
+  
+  // Style tabs
+  const btns = ['all', 'batch1', 'batch2'];
+  btns.forEach(b => {
+    const btn = document.getElementById('batch-tab-' + b);
+    if (btn) {
+      if (b === filter) {
+        btn.style.background = 'var(--gold)';
+        btn.style.color = '#000';
+        btn.style.border = '1px solid var(--gold)';
+        btn.style.fontWeight = '700';
+      } else {
+        btn.style.background = 'var(--bg2)';
+        btn.style.color = 'var(--text)';
+        btn.style.border = '1px solid var(--border)';
+        btn.style.fontWeight = '600';
+      }
+    }
+  });
+  
+  renderAllTickets();
+}
+
 function renderAllTickets() {
   const tickets = getTickets();
   const query   = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const cleanQuery = query.replace(/\D/g, '');
   
-  const filtered = tickets.filter(t => 
-    !query || t.phone.includes(query) || t.number.toLowerCase().includes(query) || (t.name && t.name.toLowerCase().includes(query))
-  ).sort((a,b) => b.ts - a.ts);
+  const filtered = tickets.filter(t => {
+    // 1. Search Query Filter
+    const matchesSearch = !query || 
+      t.phone.includes(query) || 
+      t.number.toLowerCase().includes(query) || 
+      (t.name && t.name.toLowerCase().includes(query)) ||
+      (cleanQuery && t.phone.replace(/\D/g, '').includes(cleanQuery));
+      
+    if (!matchesSearch) return false;
+    
+    // 2. Batch Filter
+    const num = parseInt(t.number);
+    if (isNaN(num)) return true; // keep non-numeric
+    
+    if (currentBatchFilter === 'batch1') {
+      return num <= 2735;
+    } else if (currentBatchFilter === 'batch2') {
+      return num > 2735;
+    }
+    
+    return true;
+  }).sort((a,b) => b.ts - a.ts);
 
   document.getElementById('ticket-count-label').textContent = `Нийт: ${filtered.length} эрх (хайлт${query ? ' "' + query + '"' : ' байхгүй'})`;
 
@@ -2454,7 +2822,7 @@ function approveRequest(id) {
   const req = requests.find(r => r.id === id);
   if (!req) return;
   
-  openConfirm('✅ Хүсэлт Баталгаажуулах уу?', `"${req.name}" — ${req.phone} дугаарт ${req.qty} ширхэг эрх үүсгэхийг зөвшөөрөх үү? Зарагдсан тоонд нэмэгдэх болно.`, () => {
+  openConfirm('✅ Хүсэлт Баталгаажуулах уу?', `"${req.name}" — ${req.phone} дугаарт ${req.qty} ширхэг эрх үүсгэхийг зөвшөөрөх үү? Авсан тоонд нэмэгдэх болно.`, () => {
     // 1. Generate tickets
     const tickets = getTickets();
     const now = new Date();

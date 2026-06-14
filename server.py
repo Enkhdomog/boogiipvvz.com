@@ -139,6 +139,9 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(json.dumps({"ok": True, "data": tsv_text}, ensure_ascii=False).encode('utf-8'))
             except Exception as e:
+                import traceback
+                print(f"Error fetching sheet: {e}", file=sys.stderr)
+                traceback.print_exc()
                 self.send_response(400)
                 self.add_cors_headers()
                 self.end_headers()
