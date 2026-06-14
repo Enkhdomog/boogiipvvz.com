@@ -1958,6 +1958,14 @@ function parseTsvWithAutoHeader(text) {
     if (tempNameIdx !== -1) nameColIdx = tempNameIdx;
     if (tempPhoneIdx !== -1) phoneColIdx = tempPhoneIdx;
     if (tempQtyIdx !== -1) qtyColIdx = tempQtyIdx;
+  } else {
+    // Fallback: check if col0 contains phone numbers (mostly digits)
+    const col0Digits = (firstLineCols[0] || '').replace(/\D/g, '').length;
+    const col1Digits = (firstLineCols[1] || '').replace(/\D/g, '').length;
+    if (col0Digits >= 8 && col1Digits < 8) {
+      phoneColIdx = 0;
+      nameColIdx = 1;
+    }
   }
   
   const results = [];
