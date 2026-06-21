@@ -41,6 +41,143 @@ def write_db(data):
     with open(DB_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
+def merge_json_lists(local_val, fb_val, key_field):
+    is_string_format = isinstance(local_val, str) or isinstance(fb_val, str)
+    try:
+        local_list = json.loads(local_val) if isinstance(local_val, str) else local_val
+    except:
+        local_list = []
+    try:
+        fb_list = json.loads(fb_val) if isinstance(fb_val, str) else fb_val
+    except:
+        fb_list = []
+        
+    if not isinstance(local_list, list): local_list = []
+    if not isinstance(fb_list, list): fb_list = []
+    
+    merged_items = {}
+    for item in local_list + fb_list:
+        if not isinstance(item, dict):
+            continue
+        key_val = item.get(key_field)
+        if not key_val:
+            continue
+        key_val = str(key_val)
+        existing = merged_items.get(key_val)
+        if existing:
+            ts_existing = existing.get('ts', 0) or 0
+            ts_item = item.get('ts', 0) or 0
+            if ts_item > ts_existing:
+                merged_items[key_val] = item
+            elif ts_item == ts_existing:
+                if item.get('status') != existing.get('status') and item.get('status') == 'payment_approved':
+                    merged_items[key_val] = item
+                else:
+                    merged_items[key_val] = {**existing, **item}
+        else:
+            merged_items[key_val] = item
+            
+    res_list = list(merged_items.values())
+    if key_field == 'number':
+        try:
+            res_list.sort(key=lambda x: int(x.get('number', 0)))
+        except:
+            pass
+    elif key_field == 'id':
+        try:
+            res_list.sort(key=lambda x: x.get('ts', 0) or 0)
+        except:
+            pass
+            
+    if is_string_format:
+        return json.dumps(res_list, ensure_ascii=False)
+    return res_list
+
+def merge_json_dicts(local_val, fb_val):
+    is_string_format = isinstance(local_val, str) or isinstance(fb_val, str)
+    try:
+        local_dict = json.loads(local_val) if isinstance(local_val, str) else local_val
+    except:
+        local_dict = {}
+    try:
+        fb_dict = json.loads(fb_val) if isinstance(fb_val, str) else fb_val
+    except:
+        fb_dict = {}
+        
+    if not isinstance(local_dict, dict): local_dict = {}
+    if not isinstance(fb_dict, dict): fb_dict = {}
+    
+    merged_dict = {**fb_dict, **local_dict}
+    if is_string_format:
+        return json.dumps(merged_dict, ensure_ascii=False)
+    return merged_dict
+
+def merge_db_objects(local_db, fb_db):
+    if not isinstance(local_db, dict):
+        return fb_db or {}
+    if not isinstance(fb_db, dict):
+        return local_db or {}
+
+    merged = {}
+    all_keys = set(local_db.keys()) | set(fb_db.keys())
+    for k in all_keys:
+        val_local = local_db.get(k)
+        val_fb = fb_db.get(k)
+        
+        if val_local is None:
+            merged[k] = val_fb
+        elif val_fb is None:
+            merged[k] = val_local
+        else:
+            if k == 'boogiipvvz_tickets':
+                merged[k] = merge_json_lists(val_local, val_fb, 'number')
+            elif k in ('boogiipvvz_requests', 'boogiipvvz_shop_orders', 'boogiipvvz_live_chats'):
+                merged[k] = merge_json_lists(val_local, val_fb, 'id')
+            elif k == 'boogiipvvz_settings':
+                merged[k] = merge_json_dicts(val_local, val_fb)
+            else:
+                merged[k] = val_local if val_local else val_fb
+    return merged
+
+def sync_with_firebase_now():
+    try:
+        import urllib.request
+        fb_url = "https://boogiipvvz-default-rtdb.asia-southeast1.firebasedatabase.app/boogiipvvz.json"
+        req = urllib.request.Request(fb_url, method="GET")
+        with urllib.request.urlopen(req, timeout=15) as response:
+            fb_data = json.loads(response.read().decode('utf-8'))
+            
+        if not fb_data or not isinstance(fb_data, dict):
+            return
+            
+        with _db_lock:
+            local_db = read_db()
+            merged_db = merge_db_objects(local_db, fb_data)
+            
+            if merged_db != local_db or merged_db != fb_data:
+                # Save locally
+                with open(DB_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(merged_db, f, ensure_ascii=False, indent=2)
+                
+                # Push back to Firebase
+                data_bytes = json.dumps(merged_db, ensure_ascii=False).encode("utf-8")
+                req_put = urllib.request.Request(fb_url, data=data_bytes, method="PUT")
+                req_put.add_header("Content-Type", "application/json")
+                with urllib.request.urlopen(req_put, timeout=15) as resp:
+                    pass
+    except Exception as e:
+        print(f"Error in sync_with_firebase_now: {e}", file=sys.stderr)
+
+def start_periodic_sync():
+    def sync_loop():
+        import time
+        sync_with_firebase_now()
+        while True:
+            time.sleep(10)
+            sync_with_firebase_now()
+
+    threading.Thread(target=sync_loop, daemon=True).start()
+
 _db_lock = threading.Lock()
 
 class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
@@ -87,11 +224,55 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
                         else:
                             db[k] = v
                     write_db(db)
+                threading.Thread(target=sync_with_firebase_now, daemon=True).start()
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json')
                 self.add_cors_headers()
                 self.end_headers()
                 self.wfile.write(b'{"ok":true}')
+            except Exception as e:
+                self.send_response(400)
+                self.add_cors_headers()
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}).encode())
+            return
+
+        if parsed.path == '/api/upload':
+            from urllib.parse import parse_qs
+            import re
+            query = parse_qs(parsed.query)
+            filename = query.get('filename', ['upload.bin'])[0]
+            # Sanitize filename (allow letters, digits, underscores, dashes, dots)
+            filename = re.sub(r'[^a-zA-Z0-9_.-]', '', filename)
+            if not filename:
+                filename = 'upload.bin'
+            
+            # Save into images/ folder
+            images_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
+            os.makedirs(images_dir, exist_ok=True)
+            filepath = os.path.join(images_dir, filename)
+            
+            try:
+                length = int(self.headers.get('Content-Length', 0))
+                chunk_size = 64 * 1024
+                remaining = length
+                with open(filepath, 'wb') as f:
+                    while remaining > 0:
+                        to_read = min(chunk_size, remaining)
+                        chunk = self.rfile.read(to_read)
+                        if not chunk:
+                            break
+                        f.write(chunk)
+                        remaining -= len(chunk)
+                
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.add_cors_headers()
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": True,
+                    "url": f"images/{filename}"
+                }).encode('utf-8'))
             except Exception as e:
                 self.send_response(400)
                 self.add_cors_headers()
@@ -130,7 +311,7 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
                     fetch_url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=tsv"
                 
                 req = urllib.request.Request(fetch_url, headers={'User-Agent': 'Mozilla/5.0'})
-                with urllib.request.urlopen(req, timeout=10) as response:
+                with urllib.request.urlopen(req, timeout=20) as response:
                     tsv_text = response.read().decode('utf-8')
                 
                 self.send_response(200)
@@ -181,6 +362,9 @@ if __name__ == '__main__':
     if not os.path.exists(DB_FILE):
         write_db({})
         print("\n  Created database.json file.")
+
+    # Start bi-directional Firebase sync
+    start_periodic_sync()
 
     with socketserver.ThreadingTCPServer(("", PORT), BoogiiHandler) as httpd:
         httpd.allow_reuse_address = True

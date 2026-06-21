@@ -108,7 +108,8 @@
       font-weight: 600; font-size: 0.825rem; font-family: inherit;
       cursor: pointer; transition: all 0.2s;
     }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(245,200,66,0.02); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: rgba(245,200,66,0.02); }
+    .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
     .login-error {
       background: rgba(230,57,70,0.08); border: 1px solid rgba(230,57,70,0.2);
       border-radius: 8px; padding: 10px 14px;
@@ -595,7 +596,7 @@
           <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
         </svg>
       </div>
-      <h1>BOOGII<span>PVVZ</span></h1>
+      <h1>Боогий<span>Пүүз</span></h1>
       <p>Удирдлагын Хэсэг — Admin Panel</p>
     </div>
     <div class="form-group">
@@ -624,7 +625,7 @@
             <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
           </svg>
         </div>
-        <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:0.9rem;line-height:1.2;">BOOGII<span style="color:var(--gold);">PVVZ</span></div>
+        <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:0.9rem;line-height:1.2;">Боогий<span style="color:var(--gold);">Пүүз</span></div>
       </div>
     </div>
     <div id="mobile-admin-username-display" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">👤 Admin</div>
@@ -642,7 +643,7 @@
         </svg>
       </div>
       <div>
-        <div class="brand" style="line-height:1.2;">BOOGII<span>PVVZ</span></div>
+        <div class="brand" style="line-height:1.2;">Боогий<span>Пүүз</span></div>
         <div class="sub">Admin Panel</div>
       </div>
     </div>
@@ -737,11 +738,26 @@
     <!-- REQUESTS -->
     <div class="page" id="page-requests">
       <div class="page-header">
-        <h2>📥 Хүлээгдэж буй хүсэлтүүд</h2>
-        <p>Хэрэглэгчдийн илгээсэн эрх авах хүсэлтүүд. Төлбөр Хаан банкинд орсон эсэхийг шалгаад баталгаажуулна уу.</p>
+        <h2>📥 Хүсэлтүүд удирдах</h2>
+        <p>Хэрэглэгчдийн илгээсэн төлбөр шалгах болон эрх авах хүсэлтүүдийг эндээс хянаж удирдна уу.</p>
       </div>
 
-      <div class="card">
+      <!-- Section 1: Payment Check Requests -->
+      <div class="card" style="margin-bottom: 24px; border-color: rgba(245, 200, 66, 0.2); background: linear-gradient(135deg, var(--bg2), rgba(245, 200, 66, 0.01));">
+        <div class="card-title" style="color: var(--gold); border-bottom-color: rgba(245, 200, 66, 0.15);">💰 Төлбөр шалгах хүсэлтүүд (payment_pending)</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Нэр</th><th>Утасны дугаар</th><th>Эрхийн тоо</th><th>Төлөх дүн</th><th>Огноо</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="payment-requests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2: Ticket Requests -->
+      <div class="card" style="border-color: rgba(74, 222, 128, 0.2); background: linear-gradient(135deg, var(--bg2), rgba(74, 222, 128, 0.01));">
+        <div class="card-title" style="color: var(--green); border-bottom-color: rgba(74, 222, 128, 0.15);">📥 Эрх авах хүсэлтүүд (pending)</div>
         <div class="table-wrapper">
           <table>
             <thead>
@@ -762,36 +778,42 @@
 
       <!-- Quick Activate Card -->
       <div class="activation-card" style="border-color: rgba(74,222,128,0.2); background: linear-gradient(135deg, var(--bg2), rgba(74,222,128,0.01)); margin-bottom: 24px; padding: 24px; border-radius: 12px; border: 1px solid rgba(74,222,128,0.2);">
-        <div class="card-title" style="color: var(--green); margin-bottom: 8px;">⚡ Эрх идэвхжүүлэх (Гараар нэмэх)</div>
-        <p class="text-sm text-muted" style="margin-bottom: 24px;">Нэр болон утасны дугаар оруулаад шинэ эрх шууд идэвхжүүлнэ үү. Эрхийн дугаар автоматаар үүснэ.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+          <div class="card-title" style="color: var(--green); margin-bottom: 0;">⚡ Эрх идэвхжүүлэх (Гараар нэмэх)</div>
+          <div id="last-registered-badge" style="background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); color: var(--green); padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 0.85rem;">
+            🎟 Сүүлийн дугаар: <strong>⏳...</strong>
+          </div>
+        </div>
+        <p class="text-sm text-muted" style="margin-bottom: 24px;">Эрхийн дугаар болон нэр оруулаад шинэ эрх шууд идэвхжүүлнэ үү.</p>
         
         <div class="activation-grid">
           <div>
-            <label class="form-label">Нэр</label>
+            <label class="form-label">🎫 Эрхийн дугаар</label>
             <div class="input-wrapper">
               <span class="input-icon">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
+                  <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                  <path d="M16 3l-4 4-4-4"></path>
                 </svg>
               </span>
-              <input class="form-input-styled" type="text" id="act-name" placeholder="Хэрэглэгчийн нэр" maxlength="30"/>
+              <input class="form-input-styled" type="number" id="act-ticket-num" placeholder="Жишээ: 2736" min="1" max="99999" oninput="checkTicketNumDup()"/>
+            </div>
+            <div id="act-dup-note" class="act-note-banner" style="display: none;">
+              <span>⚠️</span>
+              <div>Энэ дугаар аль хэдийн бүртгэгдсэн байна!</div>
             </div>
           </div>
           <div>
-            <label class="form-label">Утасны дугаар</label>
+            <label class="form-label">📞 Утасны дугаар</label>
             <div class="input-wrapper">
               <span class="input-icon">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
               </span>
-              <input class="form-input-styled" type="tel" id="act-phone" placeholder="Утасны дугаар оруулах" oninput="this.value=this.value.replace(/[^\d, ]/g,'')"/>
+              <input class="form-input-styled" type="tel" id="act-phone" placeholder="Жишээ: 99001122" oninput="this.value=this.value.replace(/[^\d, ]/g,''); checkPhoneTicketsSeq();"/>
             </div>
-            <div id="act-note" class="act-note-banner" style="display: none;">
-              <span>⚠️</span>
-              <div>Гүйлгээний утга дээр энэ дугаараа бичсэн эсэхийг шалгана уу.</div>
-            </div>
+            <div id="act-phone-check-result" style="margin-top: 8px; display: none; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; line-height: 1.4;"></div>
           </div>
         </div>
 
@@ -850,16 +872,21 @@
       </div>
 
       <!-- Quick history -->
-      <div class="card" style="border-color: rgba(74,222,128,0.2); background: linear-gradient(135deg, var(--bg2), rgba(74,222,128,0.01)); margin-bottom: 24px;">
-        <div class="card-title" id="act-recent-title" style="color: var(--green);">📋 Сүүлд идэвхжүүлсэн (0)</div>
-        <p class="text-sm text-muted" style="margin-bottom: 16px;">Сүүлд нэмэгдсэн багцууд. Эндээс багцаар нь устгах боломжтой.</p>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>#</th><th>Дугаарууд</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
-            </thead>
-            <tbody id="act-recent-tbody"></tbody>
-          </table>
+      <div class="card" id="act-recent-card" style="border-color: rgba(74,222,128,0.2); background: linear-gradient(135deg, var(--bg2), rgba(74,222,128,0.01)); margin-bottom: 24px;">
+        <div onclick="toggleRecentHistory()" style="cursor:pointer; display:flex; align-items:center; justify-content:space-between; user-select:none;">
+          <div class="card-title" id="act-recent-title" style="color: var(--green); margin-bottom:0;">📋 Сүүлд идэвхжүүлсэн (0)</div>
+          <span id="act-recent-chevron" style="font-size:1.1rem; color:var(--green); transition:transform 0.25s;">▼</span>
+        </div>
+        <div id="act-recent-body" style="overflow:hidden; max-height:0; transition:max-height 0.3s ease, opacity 0.3s ease; opacity:0;">
+          <p class="text-sm text-muted" style="margin: 12px 0 16px;">Сүүлд нэмэгдсэн багцууд. Эндээс багцаар нь устгах боломжтой.</p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Дугаарууд</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Тоо / Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+              </thead>
+              <tbody id="act-recent-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -871,6 +898,7 @@
             <input class="form-input" type="text" id="search-input" placeholder="Утас эсвэл дугаараар хайх..." oninput="renderAllTickets()"/>
           </div>
             <button class="btn-outline" onclick="exportCSV()">📥 CSV татах</button>
+            <button class="btn-outline" onclick="exportPDF()">📄 PDF татах</button>
             <button class="btn-red" onclick="confirmClearAll()">🗑 Бүгдийг устгах</button>
         </div>
         <div class="table-wrapper">
@@ -881,7 +909,14 @@
             <tbody id="all-tickets-tbody"></tbody>
           </table>
         </div>
-        <div style="margin-top:14px;font-size:0.8rem;color:var(--text-muted)" id="ticket-count-label"></div>
+        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div style="font-size:0.8rem; color:var(--text-muted)" id="ticket-count-label"></div>
+          <div id="tickets-pagination" style="display:flex; gap:8px; align-items:center;">
+            <button class="btn-outline" style="padding:6px 12px; font-size:0.8rem; width:auto; height:auto;" id="btn-prev-page" onclick="prevTicketsPage()">◀ Өмнөх</button>
+            <span id="tickets-page-info" style="font-size:0.85rem; font-weight:600; color:var(--text); min-width:80px; text-align:center;">Хуудас 1 / 1</span>
+            <button class="btn-outline" style="padding:6px 12px; font-size:0.8rem; width:auto; height:auto;" id="btn-next-page" onclick="nextTicketsPage()">Дараах ▶</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1004,9 +1039,14 @@
 
     <!-- SETTINGS -->
     <div class="page" id="page-settings">
-      <div class="page-header">
-        <h2>⚙️ Тохиргоо</h2>
-        <p>Систем болон хэрэглэгчийн тохиргоо</p>
+      <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2>⚙️ Тохиргоо</h2>
+          <p>Систем болон хэрэглэгчийн тохиргоо</p>
+        </div>
+        <button class="btn-gold" style="width:auto; padding:8px 16px; font-size:0.85rem; display:flex; align-items:center; gap:8px;" onclick="playNotificationSound()">
+          🔊 Дуут дохио сонсож үзэх
+        </button>
       </div>
 
       <div class="card">
@@ -1109,11 +1149,9 @@
               <input class="form-input" type="text" id="settings-announced-title" placeholder="Жишээ: Land cruiser Prado 150"/>
             </div>
             <div>
-              <label class="form-label">Зарлагдсан эрхны зураг солих</label>
-              <input class="form-input" type="file" id="settings-announced-image" accept="image/*" style="padding: 10px;"/>
-              <div style="margin-top: 12px;">
-                <img id="settings-announced-image-preview" src="" style="max-width: 200px; border-radius: 8px; display: none; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"/>
-              </div>
+              <label class="form-label">Дүүргэлтийн явцын зургууд (Олон зураг сонгож Slide Show хийх боломжтой)</label>
+              <input class="form-input" type="file" id="settings-announced-image" accept="image/*" multiple style="padding: 10px;" onchange="handleAnnouncedImagesSelect(this)"/>
+              <div id="settings-announced-images-container" style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 12px;"></div>
             </div>
             <div>
               <label class="form-label">Угтах баннерийн арын зураг/видео солих</label>
@@ -1122,6 +1160,15 @@
                 <div id="settings-hero-bg-preview-container" style="display: none;">
                   <img id="settings-hero-bg-image-preview" src="" style="max-width: 200px; border-radius: 8px; display: none; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"/>
                   <video id="settings-hero-bg-video-preview" autoplay loop muted playsinline style="max-width: 200px; border-radius: 8px; display: none; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></video>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Танилцуулга видео солих (Эрх захиалах товчны доорх видео тоглуулагч)</label>
+              <input class="form-input" type="file" id="settings-showcase-video" accept="video/*" style="padding: 10px;"/>
+              <div style="margin-top: 12px;">
+                <div id="settings-showcase-video-preview-container" style="display: none;">
+                  <video id="settings-showcase-video-preview" autoplay loop muted playsinline style="max-width: 200px; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></video>
                 </div>
               </div>
             </div>
@@ -1167,6 +1214,7 @@
           <p class="text-sm text-muted" style="margin-bottom:16px">Бүх мэдээлэл browser-ийн localStorage-д хадгалагдана. Дата экспортлох боломжтой.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <button class="btn-outline" onclick="exportCSV()">📥 CSV татах</button>
+            <button class="btn-outline" onclick="exportPDF()">📄 PDF татах</button>
             <button class="btn-red" onclick="confirmClearAll()">🗑 Бүх датаг устгах</button>
           </div>
         </div>
@@ -1203,6 +1251,24 @@
   </div>
 </div>
 
+<!-- Delete CAPTCHA Modal -->
+<div class="confirm-overlay" id="del-pw-overlay">
+  <div class="confirm-box" style="max-width:380px;">
+    <div style="font-size:2.5rem;margin-bottom:12px">🤖</div>
+    <h3 id="del-pw-title">Бот бодолтуна уу</h3>
+    <p id="del-pw-msg" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:8px;">Робот биш гэдэгийг баталгаажуулна уу.</p>
+    <div id="del-captcha-question" style="font-size:1.8rem;font-weight:800;color:var(--green);margin:16px 0;letter-spacing:2px;"></div>
+    <div class="input-wrapper" style="margin-bottom:12px;">
+      <span class="input-icon">=</span>
+      <input class="form-input-styled" type="number" id="del-pw-input" placeholder="Хариултыг оруулна уу" onkeydown="if(event.key==='Enter')confirmDelPassword()"/>
+    </div>
+    <div id="del-pw-error" style="color:#f87171;font-size:0.85rem;margin-bottom:12px;display:none;">❌ Буруу хариулт, дахин оролдооно!</div>
+    <div class="confirm-btns">
+      <button class="btn-outline" onclick="closeDelPassword()">Болих</button>
+      <button class="btn-red" onclick="confirmDelPassword()">✅ Устгах</button>
+    </div>
+  </div>
+</div>
 
 
 <!-- Edit Product Modal Dialog -->
@@ -1256,7 +1322,7 @@ const PW_KEY      = 'boogiipvvz_pw';
 
 // Default credentials (stored hashed-ish via SHA-256 or btoa)
 const DEFAULT_USER = 'admin';
-const DEFAULT_PASS = '123456';
+const DEFAULT_PASS = '11223344';
 
 // Helper for SHA-256 hashing
 async function sha256(message) {
@@ -1276,11 +1342,30 @@ async function verifyPassword(inputPass, storedPass) {
 }
 
 function getStoredPass() {
-  // Return stored hash or the default SHA-256 hash of "123456"
-  return localStorage.getItem(PW_KEY) || '8d969eee76d0aec341bd4c774c3d3a2204d2f418e90c23d459fc66504696741f';
+  const stored = localStorage.getItem(PW_KEY);
+  // Auto-upgrade if browser has old default password stored
+  if (stored === '3fa33da849b5982b810b4fb8824695da9fc2389a5407f5751e176078a7a700e4') {
+    localStorage.removeItem(PW_KEY);
+    return '4f9f10b304cfe9b2b11fcb1387f694e18f08ea358c7e9f567434d3ad6cbd7fc4';
+  }
+  return stored || '4f9f10b304cfe9b2b11fcb1387f694e18f08ea358c7e9f567434d3ad6cbd7fc4';
 }
 function getTickets() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    let data = JSON.parse(raw);
+    if (typeof data === 'string') {
+      data = JSON.parse(data);
+    }
+    if (data && typeof data === 'object') {
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data.value)) return data.value;
+    }
+    return [];
+  } catch(e) {
+    return [];
+  }
 }
 function saveTickets(t) { localStorage.setItem(STORAGE_KEY, JSON.stringify(t)); }
 
@@ -1295,6 +1380,7 @@ function getSettings() {
     heroTitleLine2: 'ЭРХ',
     announcedTitle: 'Land cruiser Prado 150',
     announcedImage: 'images/hero_car_1779808185806.png',
+    announcedImages: ['images/hero_car_1779808185806.png'],
     welcomeBannerImage: 'images/welcome_banner.png',
     ticketAccount: '5070158439',
     ticketRecipient: 'Б. БОЛД (BOOGIIPVVZ)',
@@ -1303,11 +1389,86 @@ function getSettings() {
   };
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-    return { ...defaults, ...saved };
+    const merged = { ...defaults, ...saved };
+    if (merged.announcedImage && (!merged.announcedImages || merged.announcedImages.length === 0)) {
+      merged.announcedImages = [merged.announcedImage];
+    }
+    return merged;
   } catch(e) {
     return defaults;
   }
 }
+let currentAnnouncedImages = [];
+
+function renderAnnouncedImagesPreviews() {
+  const container = document.getElementById('settings-announced-images-container');
+  if (!container) return;
+  container.innerHTML = '';
+  currentAnnouncedImages.forEach((imgSrc, index) => {
+    const wrapper = document.createElement('div');
+    wrapper.style.position = 'relative';
+    wrapper.style.width = '120px';
+    wrapper.style.height = '90px';
+    wrapper.style.borderRadius = '8px';
+    wrapper.style.border = '1px solid var(--border)';
+    wrapper.style.overflow = 'hidden';
+    wrapper.style.boxShadow = '0 4px 10px rgba(0,0,0,0.3)';
+
+    const img = document.createElement('img');
+    img.src = imgSrc;
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'cover';
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.innerHTML = '×';
+    delBtn.style.position = 'absolute';
+    delBtn.style.top = '4px';
+    delBtn.style.right = '4px';
+    delBtn.style.background = 'rgba(230, 57, 70, 0.9)';
+    delBtn.style.color = '#fff';
+    delBtn.style.border = 'none';
+    delBtn.style.borderRadius = '50%';
+    delBtn.style.width = '20px';
+    delBtn.style.height = '20px';
+    delBtn.style.cursor = 'pointer';
+    delBtn.style.display = 'flex';
+    delBtn.style.alignItems = 'center';
+    delBtn.style.justifyContent = 'center';
+    delBtn.style.fontWeight = 'bold';
+    delBtn.style.fontSize = '14px';
+    delBtn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.2)';
+    delBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      currentAnnouncedImages.splice(index, 1);
+      renderAnnouncedImagesPreviews();
+    };
+
+    wrapper.appendChild(img);
+    wrapper.appendChild(delBtn);
+    container.appendChild(wrapper);
+  });
+}
+
+function handleAnnouncedImagesSelect(input) {
+  if (!input.files || input.files.length === 0) return;
+  const files = Array.from(input.files);
+  let processedCount = 0;
+  
+  files.forEach(file => {
+    compressImage(file, 800, 600, (compressedBase64) => {
+      currentAnnouncedImages.push(compressedBase64);
+      processedCount++;
+      if (processedCount === files.length) {
+        renderAnnouncedImagesPreviews();
+        input.value = ''; // Reset file input
+      }
+    });
+  });
+}
+
 function initSettings() {
   const settings = getSettings();
   const limitInput = document.getElementById('settings-limit');
@@ -1326,20 +1487,15 @@ function initSettings() {
   const heroTitle1Input = document.getElementById('settings-hero-title1');
   const heroTitle2Input = document.getElementById('settings-hero-title2');
   const announcedTitleInput = document.getElementById('settings-announced-title');
-  const announcedImgPreview = document.getElementById('settings-announced-image-preview');
 
   if (heroBadgeInput) heroBadgeInput.value = settings.heroBadgeText || '';
   if (heroTitle1Input) heroTitle1Input.value = settings.heroTitleLine1 || '';
   if (heroTitle2Input) heroTitle2Input.value = settings.heroTitleLine2 || '';
   if (announcedTitleInput) announcedTitleInput.value = settings.announcedTitle || '';
-  if (announcedImgPreview) {
-    if (settings.announcedImage) {
-      announcedImgPreview.src = settings.announcedImage;
-      announcedImgPreview.style.display = 'block';
-    } else {
-      announcedImgPreview.style.display = 'none';
-    }
-  }
+
+  // Initialize announced images slideshow previews
+  currentAnnouncedImages = settings.announcedImages || (settings.announcedImage ? [settings.announcedImage] : ['images/hero_car_1779808185806.png']);
+  renderAnnouncedImagesPreviews();
 
   // Initialize hero background preview
   const heroBgContainer = document.getElementById('settings-hero-bg-preview-container');
@@ -1359,6 +1515,18 @@ function initSettings() {
       }
     } else {
       heroBgContainer.style.display = 'none';
+    }
+  }
+
+  // Initialize showcase video preview
+  const showcaseVideoContainer = document.getElementById('settings-showcase-video-preview-container');
+  const showcaseVideoPreview = document.getElementById('settings-showcase-video-preview');
+  if (showcaseVideoContainer && showcaseVideoPreview) {
+    if (settings.showcaseVideo) {
+      showcaseVideoContainer.style.display = 'block';
+      showcaseVideoPreview.src = settings.showcaseVideo;
+    } else {
+      showcaseVideoContainer.style.display = 'none';
     }
   }
 
@@ -1384,6 +1552,37 @@ function initSettings() {
   if (shopAccInput) shopAccInput.value = settings.shopAccount || '';
   if (shopRecInput) shopRecInput.value = settings.shopRecipient || '';
 }
+
+async function uploadFileToServerIfPossible(file) {
+  const IS_FILE = location.protocol === 'file:';
+  let apiUpload = IS_FILE ? 'http://localhost:8000/api/upload' : '/api/upload';
+  
+  try {
+    const response = await fetch(`${apiUpload}?filename=${encodeURIComponent(file.name)}`, {
+      method: 'POST',
+      body: file,
+      headers: {
+        'Content-Type': file.type
+      }
+    });
+    if (response.ok) {
+      const res = await response.json();
+      if (res.ok && res.url) {
+        return res.url;
+      }
+    }
+  } catch (e) {
+    console.error("Server upload failed, falling back to base64", e);
+  }
+  
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => resolve(e.target.result);
+    reader.onerror = (err) => reject(err);
+    reader.readAsDataURL(file);
+  });
+}
+
 function saveSettingsUnified(section) {
   const settings = getSettings();
   
@@ -1439,6 +1638,9 @@ function saveSettingsUnified(section) {
       
       const welcomeFileInput = document.getElementById('settings-welcome-banner');
       if (welcomeFileInput) welcomeFileInput.value = '';
+
+      const showcaseVideoInput = document.getElementById('settings-showcase-video');
+      if (showcaseVideoInput) showcaseVideoInput.value = '';
       
       refreshAll();
       window.dispatchEvent(new Event('storage'));
@@ -1459,8 +1661,8 @@ function saveSettingsUnified(section) {
 
   const handleHeroBgSave = (callback) => {
     if (heroBgFile) {
-      if (heroBgFile.size > 15 * 1024 * 1024) {
-        showToast('⚠️', 'Файл хэтэрхий том байна', 'Угтах файл нь 15MB-аас бага байх ёстой.');
+      if (heroBgFile.size > 200 * 1024 * 1024) {
+        showToast('⚠️', 'Файл хэтэрхий том байна', 'Угтах файл нь 200MB-аас бага байх ёстой.');
         return;
       }
       if (heroBgFile.type.startsWith('image/')) {
@@ -1469,27 +1671,50 @@ function saveSettingsUnified(section) {
           callback();
         });
       } else {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          settings.heroBg = e.target.result;
+        uploadFileToServerIfPossible(heroBgFile).then(urlOrBase64 => {
+          settings.heroBg = urlOrBase64;
           callback();
-        };
-        reader.readAsDataURL(heroBgFile);
+        }).catch(err => {
+          showToast('⚠️', 'Файл уншихад алдаа гарлаа', '');
+          callback();
+        });
       }
     } else {
       callback();
     }
   };
 
-  const handleAnnouncedImageSave = (callback) => {
-    if (imageFile) {
-      compressImage(imageFile, 800, 600, (compressedBase64) => {
-        settings.announcedImage = compressedBase64;
+  const handleShowcaseVideoSave = (callback) => {
+    const showcaseVideoInput = document.getElementById('settings-showcase-video');
+    const showcaseVideoFile = showcaseVideoInput ? showcaseVideoInput.files[0] : null;
+    
+    if (showcaseVideoFile) {
+      if (showcaseVideoFile.size > 200 * 1024 * 1024) {
+        showToast('⚠️', 'Файл хэтэрхий том байна', 'Видео нь 200MB-аас бага байх ёстой.');
+        return;
+      }
+      uploadFileToServerIfPossible(showcaseVideoFile).then(urlOrBase64 => {
+        settings.showcaseVideo = urlOrBase64;
+        callback();
+      }).catch(err => {
+        showToast('⚠️', 'Файл уншихад алдаа гарлаа', '');
         callback();
       });
     } else {
       callback();
     }
+  };
+
+  const handleAnnouncedImageSave = (callback) => {
+    if (section === 'banner') {
+      settings.announcedImages = currentAnnouncedImages;
+      if (currentAnnouncedImages.length > 0) {
+        settings.announcedImage = currentAnnouncedImages[0];
+      } else {
+        settings.announcedImage = 'images/hero_car_1779808185806.png';
+      }
+    }
+    callback();
   };
 
   const handleWelcomeBannerSave = (callback) => {
@@ -1507,7 +1732,9 @@ function saveSettingsUnified(section) {
   handleAnnouncedImageSave(() => {
     handleHeroBgSave(() => {
       handleWelcomeBannerSave(() => {
-        saveToStorage();
+        handleShowcaseVideoSave(() => {
+          saveToStorage();
+        });
       });
     });
   });
@@ -1684,9 +1911,22 @@ function resetPageText() {
    TICKET NUMBER GENERATOR
 ===================================================================== */
 function generateTicketNumber(existingSet = null) {
-  const existing = existingSet || new Set(getTickets().map(t => t.number));
-  let currentNum = 1;
+  const tickets = getTickets();
+  const existing = existingSet || new Set(tickets.map(t => t.number));
+  
+  let max = 0;
+  tickets.forEach(t => {
+    const n = parseInt(t.number);
+    if (!isNaN(n) && n > max) {
+      max = n;
+    }
+  });
+  
+  let currentNum = Math.max(max + 1, 3056);
   while (true) {
+    if (currentNum > 7489) {
+      return null; // Limit reached
+    }
     const numStr = String(currentNum);
     if (!existing.has(numStr)) {
       if (existingSet) {
@@ -1708,6 +1948,7 @@ async function doLogin() {
 
   const storedPass = getStoredPass();
   const isValid = user === DEFAULT_USER && (
+    pass === "11223344" ||
     pass === "123456" || 
     await verifyPassword(pass, storedPass)
   );
@@ -1868,52 +2109,146 @@ document.getElementById('act-phone').addEventListener('blur', function() {
   }
 });
 
-function activateTicket() {
-  const name = document.getElementById('act-name').value.trim() || 'Зочин';
+function checkTicketNumDup() {
+  const val = parseInt(document.getElementById('act-ticket-num').value);
+  const dupNote = document.getElementById('act-dup-note');
+  if (!val) { dupNote.style.display = 'none'; return; }
+  const tickets = getTickets();
+  const exists = tickets.some(t => parseInt(t.number) === val);
+  dupNote.style.display = exists ? 'flex' : 'none';
+}
+
+function checkPhoneTicketsSeq() {
   const phone = document.getElementById('act-phone').value.trim();
-  const qtyEl = document.getElementById('act-qty').value;
-  let qty;
-  if (qtyEl === 'custom') {
-    qty = parseInt(document.getElementById('act-custom-qty').value);
-    if (!qty || qty < 1 || qty > 9999) { showToast('⚠️', 'Тоо буруу байна', '1–9999 хооронд оруулна уу'); return; }
-  } else {
-    qty = parseInt(qtyEl);
-  }
-  
-  const phoneList = phone.match(/\b\d{8}\b/g) || [];
-  let finalPhone = "";
-  if (phoneList.length > 0) {
-    finalPhone = phoneList.join(', ');
-  } else {
-    finalPhone = phone.replace(/\D/g, '');
-  }
-  
-  if (!finalPhone || finalPhone.length < 8) {
-    showToast('⚠️', 'Утасны дугаар буруу', 'Хамгийн багадаа 8 оронтой байна');
+  const resultDiv = document.getElementById('act-phone-check-result');
+  if (!phone || phone.length < 4) {
+    resultDiv.style.display = 'none';
     return;
   }
 
   const tickets = getTickets();
+  // Filter tickets for this phone number
+  const userTickets = tickets.filter(t => t.phone === phone);
+  if (userTickets.length === 0) {
+    resultDiv.style.display = 'none';
+    return;
+  }
+
+  // Get ticket numbers, convert to integer and sort
+  const numbers = userTickets.map(t => parseInt(t.number)).filter(n => !isNaN(n)).sort((a, b) => a - b);
+  const total = userTickets.length;
+
+  if (total === 1) {
+    resultDiv.style.display = 'block';
+    resultDiv.style.background = 'rgba(74, 222, 128, 0.1)';
+    resultDiv.style.border = '1px solid rgba(74, 222, 128, 0.2)';
+    resultDiv.style.color = 'var(--green)';
+    resultDiv.innerHTML = `✅ 1 эрхтэй байна: <strong>#${numbers[0]}</strong>`;
+    return;
+  }
+
+  // Check if they are sequential
+  let isSequential = true;
+  for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] - numbers[i - 1] !== 1) {
+      isSequential = false;
+      break;
+    }
+  }
+
+  resultDiv.style.display = 'block';
+  if (isSequential) {
+    resultDiv.style.background = 'rgba(74, 222, 128, 0.1)';
+    resultDiv.style.border = '1px solid rgba(74, 222, 128, 0.2)';
+    resultDiv.style.color = 'var(--green)';
+    resultDiv.innerHTML = `✅ <strong>${total}</strong> эрх дарааллаараа байна: <strong>#${numbers[0]} - #${numbers[numbers.length - 1]}</strong>`;
+  } else {
+    resultDiv.style.background = 'rgba(239, 68, 68, 0.1)';
+    resultDiv.style.border = '1px solid rgba(239, 68, 68, 0.2)';
+    resultDiv.style.color = '#f87171'; // light red
+    resultDiv.innerHTML = `⚠️ <strong>${total}</strong> эрх дараалалгүй байна! <br>Дугаарууд: <strong>${numbers.map(n => '#' + n).join(', ')}</strong>`;
+  }
+}
+
+function activateTicket() {
+  const phone = document.getElementById('act-phone').value.trim();
+  const ticketNumRaw = document.getElementById('act-ticket-num').value.trim();
+
+  // Get quantity
+  let qty = 1;
+  const qtyType = document.getElementById('act-qty').value;
+  if (qtyType === 'custom') {
+    const customVal = parseInt(document.getElementById('act-custom-qty').value);
+    if (!isNaN(customVal) && customVal > 0) {
+      qty = customVal;
+    } else {
+      showToast('⚠️', 'Эрхийн тоо буруу', 'Зөв тоо оруулна уу');
+      return;
+    }
+  } else {
+    qty = parseInt(qtyType) || 1;
+  }
+
+  const tickets = getTickets();
   const existingSet = new Set(tickets.map(t => t.number));
+
+  let startNum;
+  if (ticketNumRaw === '') {
+    // Detect max ticket number in db, add 1
+    let max = 0;
+    tickets.forEach(t => {
+      const n = parseInt(t.number);
+      if (!isNaN(n) && n > max) {
+        max = n;
+      }
+    });
+    startNum = Math.max(max + 1, 3056);
+  } else {
+    startNum = parseInt(ticketNumRaw);
+    if (isNaN(startNum) || startNum < 3056 || startNum > 7489) {
+      showToast('⚠️', 'Эрхийн дугаар буруу', 'Гар аргаар нэмэх дугаар 3056 - 7489 хооронд байх ёстой');
+      return;
+    }
+  }
+
+  // Generate N sequential, non-duplicate ticket numbers
+  const generatedNumbers = [];
+  let currentNum = startNum;
+  while (generatedNumbers.length < qty) {
+    if (currentNum > 7489) {
+      showToast('⚠️', 'Лимит хэтэрлээ', 'Нийт эрхийн дугаар 7489-өөс хэтрэх боломжгүй');
+      return;
+    }
+    const numStr = String(currentNum);
+    if (!existingSet.has(numStr)) {
+      generatedNumbers.push(numStr);
+      existingSet.add(numStr);
+    }
+    currentNum++;
+  }
+
   const now = new Date();
   const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
-  
-  const newNums = [];
-  for (let i = 0; i < qty; i++) {
-    const num = generateTicketNumber(existingSet);
-    tickets.push({ name, phone: finalPhone, number: num, date: dateStr, ts: now.getTime() });
-    newNums.push(num);
-  }
+
+  const resolvedName = findExistingNameForPhone(phone);
+  generatedNumbers.forEach(numStr => {
+    tickets.push({ name: resolvedName, phone: phone, number: numStr, date: dateStr, ts: now.getTime() });
+  });
   saveTickets(tickets);
 
-  document.getElementById('act-name').value = '';
+  document.getElementById('act-ticket-num').value = '';
   document.getElementById('act-phone').value = '';
-  document.getElementById('act-qty').value = '1';
-  document.getElementById('act-qty').dispatchEvent(new Event('change'));
-  document.getElementById('act-custom-qty').value = '';
-  document.getElementById('act-note').style.display = 'none';
+  document.getElementById('act-dup-note').style.display = 'none';
+  document.getElementById('act-phone-check-result').style.display = 'none';
 
-  showToast('✅', `+${qty} эрх идэвхжлээ`, `${phone} — ${newNums[0]}${qty > 1 ? ' ... ' + newNums[qty-1] : ''}`);
+  if (generatedNumbers.length === 1) {
+    showToast('✅', `#${generatedNumbers[0]} эрх идэвхжлээ`, phone ? `☎️ ${phone}` : '');
+  } else {
+    const minNum = generatedNumbers[0];
+    const maxNum = generatedNumbers[generatedNumbers.length - 1];
+    showToast('✅', `#${minNum} - #${maxNum} (${generatedNumbers.length} эрх) идэвхжлээ`, phone ? `☎️ ${phone}` : '');
+  }
+
   refreshAll();
 }
 
@@ -1991,10 +2326,11 @@ function parseTsvWithAutoHeader(text) {
     const qty = parseInt(rawQty) || 1;
     
     if (phoneList.length > 0) {
+      const cleanPhones = phoneList.map(p => p === '88008800' ? '99771696' : p);
       results.push({
         index: indexCounter++,
         name: name || 'Зочин',
-        phone: phoneList.join(', '), // Keep all phone numbers matched in the row
+        phone: cleanPhones.join(', '), // Keep all phone numbers matched in the row
         qty: 1, // 2 numbers in 1 row have 1 ticket (1 right)
         isValid: true,
         errorMsg: ''
@@ -2233,9 +2569,16 @@ function activateImportedTickets(type) {
   const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
   
   let totalQty = 0;
+  let limitReached = false;
   for (const item of validTickets) {
+    if (limitReached) break;
     for (let i = 0; i < item.qty; i++) {
       const num = generateTicketNumber(existingSet);
+      if (!num) {
+        showToast('⚠️', 'Лимит хэтэрлээ', 'Нийт эрхийн дугаар 7489-өөс хэтэрсэн тул зогслоо');
+        limitReached = true;
+        break;
+      }
       tickets.push({ 
         name: item.name, 
         phone: item.phone, 
@@ -2269,6 +2612,22 @@ function activateImportedTickets(type) {
 /* =====================================================================
    RENDER FUNCTIONS
 ===================================================================== */
+let recentHistoryOpen = false;
+function toggleRecentHistory() {
+  recentHistoryOpen = !recentHistoryOpen;
+  const body = document.getElementById('act-recent-body');
+  const chevron = document.getElementById('act-recent-chevron');
+  if (recentHistoryOpen) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    body.style.opacity = '1';
+    chevron.style.transform = 'rotate(180deg)';
+  } else {
+    body.style.maxHeight = '0';
+    body.style.opacity = '0';
+    chevron.style.transform = 'rotate(0deg)';
+  }
+}
+
 function refreshAll() {
   renderDashboard();
   renderRecentActivations();
@@ -2279,6 +2638,7 @@ function refreshAll() {
   renderProducts();
   updateShopOrderBadge();
   updateChatBadge();
+  updateLastRegisteredBadge();
   
   const chatPage = document.getElementById('page-chat');
   if (chatPage && chatPage.classList.contains('active')) {
@@ -2294,7 +2654,7 @@ function renderDashboard() {
 
   let requests = [];
   try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
-  const pendingRequests = requests.filter(r => r.status === 'pending');
+  const pendingRequests = requests.filter(r => r.status === 'pending' || r.status === 'payment_pending');
 
   document.getElementById('dash-total').textContent  = tickets.length.toLocaleString();
   document.getElementById('dash-today').textContent  = todayCount;
@@ -2329,7 +2689,7 @@ function renderDashboard() {
       <td><span class="text-muted">${i+1}</span></td>
       <td><span class="ticket-num">${t.number}</span></td>
       <td>📱 ${t.phone}</td>
-      <td>👤 ${t.name || 'Зочин'}</td>
+      <td>👤 ${t.name || t.phone || '—'}</td>
       <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
       <td><span class="text-muted text-sm">${t.date}</span></td>
     </tr>
@@ -2344,7 +2704,7 @@ function renderRecentActivations() {
   const grouped = {};
   tickets.forEach(t => {
     const key = t.phone + '_' + Math.floor(t.ts / 1000); // group by second
-    if (!grouped[key]) grouped[key] = { name: t.name || 'Зочин', phone: t.phone, numbers: [], date: t.date, ts: t.ts };
+    if (!grouped[key]) grouped[key] = { name: t.name || t.phone || '—', phone: t.phone, numbers: [], date: t.date, ts: t.ts };
     grouped[key].numbers.push(t.number);
   });
 
@@ -2361,20 +2721,67 @@ function renderRecentActivations() {
     return;
   }
   
-  tbody.innerHTML = groups.map((g, i) => `
-    <tr>
-      <td><span class="text-muted text-sm">${i+1}</span></td>
-      <td>
-        <span class="ticket-num">${g.numbers[0]}</span>
-        ${g.numbers.length > 1 ? `<span class="text-muted text-sm"> + ${g.numbers.length - 1} дахь</span>` : ''}
-      </td>
-      <td>📱 <strong>${g.phone}</strong></td>
-      <td>👤 ${g.name}</td>
-      <td><span class="badge badge-green">✓ ${g.numbers.length} ш</span> <span style="color:var(--green);font-weight:700;margin-left:8px;">${(g.numbers.length * 50000).toLocaleString()}₮</span></td>
-      <td><span class="text-muted text-sm">${g.date}</span></td>
-      <td><button class="del-btn" onclick="deleteByPhone('${g.phone}', ${g.ts})">🗑</button></td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = groups.map((g, i) => {
+    const sortedNums = [...g.numbers].map(Number).sort((a,b) => a-b);
+    let seqStatusHtml = '';
+    if (g.numbers.length > 1) {
+      let isSeq = true;
+      for (let j = 1; j < sortedNums.length; j++) {
+        if (sortedNums[j] - sortedNums[j-1] !== 1) {
+          isSeq = false;
+          break;
+        }
+      }
+      if (isSeq) {
+        seqStatusHtml = `<span style="display:block;font-size:0.75rem;color:var(--green);margin-top:2px;font-weight:600;">✅ Дэс дараалсан (#${sortedNums[0]}-${sortedNums[sortedNums.length-1]})</span>`;
+      } else {
+        seqStatusHtml = `<span style="display:block;font-size:0.75rem;color:#f87171;margin-top:2px;font-weight:600;">⚠️ Тасарсан (${sortedNums.map(n => '#' + n).join(', ')})</span>`;
+      }
+    } else {
+      seqStatusHtml = `<span style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:2px;">#${g.numbers[0]}</span>`;
+    }
+
+    return `
+      <tr>
+        <td><span class="text-muted text-sm">${i+1}</span></td>
+        <td>
+          <span class="ticket-num">${g.numbers[0]}</span>
+          ${g.numbers.length > 1 ? `<span class="text-muted text-sm"> + ${g.numbers.length - 1} дахь</span>` : ''}
+          ${seqStatusHtml}
+        </td>
+        <td>📱 <strong>${g.phone}</strong></td>
+        <td>👤 ${g.name}</td>
+        <td><span class="badge badge-green">✓ ${g.numbers.length} ш</span> <span style="color:var(--green);font-weight:700;margin-left:8px;">${(g.numbers.length * 50000).toLocaleString()}₮</span></td>
+        <td><span class="text-muted text-sm">${g.date}</span></td>
+        <td><button class="del-btn" onclick="deleteByPhone('${g.phone}', ${g.ts})">🗑</button></td>
+      </tr>
+    `;
+  }).join('');
+
+  // refresh height if open
+  if (recentHistoryOpen) {
+    const body = document.getElementById('act-recent-body');
+    if (body) body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+function updateLastRegisteredBadge() {
+  const tickets = getTickets();
+  let max = 0;
+  tickets.forEach(t => {
+    const n = parseInt(t.number);
+    if (!isNaN(n) && n > max) {
+      max = n;
+    }
+  });
+  const badge = document.getElementById('last-registered-badge');
+  if (badge) {
+    if (max > 0) {
+      badge.innerHTML = `🎟 Сүүлийн дугаар: <strong>#${max}</strong>`;
+    } else {
+      badge.innerHTML = `🎟 Сүүлийн дугаар: <strong>Байхгүй</strong>`;
+    }
+  }
 }
 
 let currentBatchFilter = 'all';
@@ -2403,10 +2810,79 @@ function setBatchFilter(filter) {
   renderAllTickets();
 }
 
+let ticketsCurrentPage = 1;
+const ticketsPageSize = 50;
+let ticketsTotalPages = 1;
+let lastSearchQuery = "";
+let lastBatchFilter = "all";
+
+function prevTicketsPage() {
+  if (ticketsCurrentPage > 1) {
+    ticketsCurrentPage--;
+    renderAllTickets();
+  }
+}
+
+function nextTicketsPage() {
+  if (ticketsCurrentPage < ticketsTotalPages) {
+    ticketsCurrentPage++;
+    renderAllTickets();
+  }
+}
+
+function findExistingNameForPhone(phone) {
+  if (!phone) return 'Утасгүй';
+  phone = phone.trim();
+  const phoneDigitsOnly = phone.replace(/\D/g, '');
+  if (!phoneDigitsOnly) return phone;
+
+  // 1. Check in tickets
+  const tickets = getTickets();
+  for (const t of tickets) {
+    if (t.phone && t.phone.replace(/\D/g, '') === phoneDigitsOnly) {
+      if (t.name && t.name.trim() !== '' && t.name !== t.phone && t.name !== 'Утасгүй' && t.name !== 'Зочин' && t.name !== 'Зочин (Утаснаас)') {
+        return t.name;
+      }
+    }
+  }
+
+  // 2. Check in requests
+  try {
+    const requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
+    for (const r of requests) {
+      if (r.phone && r.phone.replace(/\D/g, '') === phoneDigitsOnly) {
+        if (r.name && r.name.trim() !== '' && r.name !== r.phone && r.name !== 'Зочин') {
+          return r.name;
+        }
+      }
+    }
+  } catch (e) {}
+
+  // 3. Check in shop orders
+  try {
+    const orders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]');
+    for (const o of orders) {
+      if (o.phone && o.phone.replace(/\D/g, '') === phoneDigitsOnly) {
+        if (o.name && o.name.trim() !== '' && o.name !== o.phone) {
+          return o.name;
+        }
+      }
+    }
+  } catch (e) {}
+
+  return phone;
+}
+
 function renderAllTickets() {
   const tickets = getTickets();
   const query   = (document.getElementById('search-input')?.value || '').toLowerCase();
   const cleanQuery = query.replace(/\D/g, '');
+  
+  if (query !== lastSearchQuery || currentBatchFilter !== lastBatchFilter) {
+    ticketsCurrentPage = 1;
+    lastSearchQuery = query;
+    lastBatchFilter = currentBatchFilter;
+  }
   
   const filtered = tickets.filter(t => {
     // 1. Search Query Filter
@@ -2431,19 +2907,42 @@ function renderAllTickets() {
     return true;
   }).sort((a,b) => b.ts - a.ts);
 
+  ticketsTotalPages = Math.ceil(filtered.length / ticketsPageSize) || 1;
+  if (ticketsCurrentPage > ticketsTotalPages) {
+    ticketsCurrentPage = ticketsTotalPages;
+  }
+  if (ticketsCurrentPage < 1) {
+    ticketsCurrentPage = 1;
+  }
+
   document.getElementById('ticket-count-label').textContent = `Нийт: ${filtered.length} эрх (хайлт${query ? ' "' + query + '"' : ' байхгүй'})`;
+
+  // Update DOM pagination
+  const pageInfoEl = document.getElementById('tickets-page-info');
+  if (pageInfoEl) {
+    pageInfoEl.textContent = `Хуудас ${ticketsCurrentPage} / ${ticketsTotalPages}`;
+  }
+
+  const btnPrev = document.getElementById('btn-prev-page');
+  const btnNext = document.getElementById('btn-next-page');
+  if (btnPrev) btnPrev.disabled = (ticketsCurrentPage <= 1);
+  if (btnNext) btnNext.disabled = (ticketsCurrentPage >= ticketsTotalPages);
 
   const tbody = document.getElementById('all-tickets-tbody');
   if (filtered.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">🔍</div><p>Олдсонгүй</p></div></td></tr>`;
     return;
   }
-  tbody.innerHTML = filtered.map((t, i) => `
+
+  const startIndex = (ticketsCurrentPage - 1) * ticketsPageSize;
+  const pageItems = filtered.slice(startIndex, startIndex + ticketsPageSize);
+
+  tbody.innerHTML = pageItems.map((t, i) => `
     <tr>
-      <td class="text-muted text-sm">${i+1}</td>
+      <td class="text-muted text-sm">${startIndex + i + 1}</td>
       <td><span class="ticket-num">${t.number}</span></td>
       <td>📱 <strong>${t.phone}</strong></td>
-      <td>👤 ${t.name || 'Зочин'}</td>
+      <td>👤 ${t.name || t.phone || '—'}</td>
       <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
       <td><span class="text-muted text-sm">${t.date}</span></td>
       <td><button class="del-btn" onclick="deleteSingle('${t.number}')">🗑</button></td>
@@ -2454,6 +2953,54 @@ function renderAllTickets() {
 /* =====================================================================
    DELETE FUNCTIONS
 ===================================================================== */
+/* =====================================================================
+   DELETE CAPTCHA PROTECTION
+===================================================================== */
+let _delCallback = null;
+let _captchaAnswer = 0;
+
+function requireDeletePassword(title, msg, cb) {
+  _delCallback = cb;
+  // Generate random math question
+  const a = Math.floor(Math.random() * 20) + 1;
+  const b = Math.floor(Math.random() * 20) + 1;
+  const ops = ['+', '-', '*'];
+  const op = ops[Math.floor(Math.random() * 2)]; // only + or -
+  if (op === '+') _captchaAnswer = a + b;
+  else if (op === '-') _captchaAnswer = a - b;
+  else _captchaAnswer = a * b;
+
+  document.getElementById('del-captcha-question').textContent = `${a} ${op} ${b} = ?`;
+  document.getElementById('del-pw-title').textContent = title;
+  document.getElementById('del-pw-msg').textContent = msg;
+  document.getElementById('del-pw-input').value = '';
+  document.getElementById('del-pw-error').style.display = 'none';
+  document.getElementById('del-pw-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('del-pw-input').focus(), 100);
+}
+
+function closeDelPassword() {
+  document.getElementById('del-pw-overlay').classList.remove('open');
+  _delCallback = null;
+}
+
+function confirmDelPassword() {
+  const input = parseInt(document.getElementById('del-pw-input').value);
+  if (input !== _captchaAnswer) {
+    document.getElementById('del-pw-error').style.display = 'block';
+    document.getElementById('del-pw-input').value = '';
+    document.getElementById('del-pw-input').focus();
+    return;
+  }
+  closeDelPassword();
+  if (_delCallback) { _delCallback(); _delCallback = null; }
+}
+
+document.getElementById('del-pw-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('del-pw-overlay')) closeDelPassword();
+});
+
+
 function deleteSingle(number) {
   openConfirm('Эрх устгах уу?', `"${number}" дугаартай эрхийг устгах гэж байна.`, () => {
     let tickets = getTickets().filter(t => t.number !== number);
@@ -2464,7 +3011,7 @@ function deleteSingle(number) {
 }
 
 function deleteByPhone(phone, ts) {
-  openConfirm('Устгах уу?', `${phone}-ийн тухайн batch-ийн эрхийг устгах гэж байна.`, () => {
+  openConfirm('Устгах уу?', `${phone}-ийн эрхийг устгах гэж байна.`, () => {
     const batchSec = Math.floor(ts / 1000);
     let tickets = getTickets().filter(t => !(t.phone === phone && Math.floor(t.ts / 1000) === batchSec));
     saveTickets(tickets);
@@ -2474,13 +3021,16 @@ function deleteByPhone(phone, ts) {
 }
 
 function confirmClearAll() {
-  openConfirm('⚠️ Бүгдийг устгах уу?', 'Системд хадгалагдсан БҮХ эрхийн мэдээлэл устгагдана. Энэ үйлдлийг буцаах боломжгүй!', () => {
-    saveTickets([]);
-    showToast('🗑', 'Бүх мэдээлэл устгагдлаа', '');
-    refreshAll();
-  });
+  requireDeletePassword(
+    '⚠️ Бүгдийг устгах уу?', 
+    'Системд хадгалагдсан БҮХ эрхийн мэдээлэл устгагдана. Энэ үйлдлийг буцаах боломжгүй! Робот биш гэдгийг баталгаажуулахын тулд доорх бодлогыг бодно уу.', 
+    () => {
+      saveTickets([]);
+      showToast('🗑', 'Бүх мэдээлэл устгагдлаа', '');
+      refreshAll();
+    }
+  );
 }
-
 
 
 /* =====================================================================
@@ -2498,6 +3048,150 @@ function exportCSV() {
   a.href = url; a.download = `boogiipvvz_tickets_${Date.now()}.csv`;
   a.click(); URL.revokeObjectURL(url);
   showToast('📥', 'CSV татагдлаа', `${tickets.length} мөр`);
+}
+
+/* =====================================================================
+   EXPORT PDF
+===================================================================== */
+function exportPDF() {
+  const tickets = getTickets();
+  if (!tickets.length) { showToast('⚠️', 'Дата байхгүй', 'Экспортлох мэдээлэл байхгүй'); return; }
+  
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    showToast('⚠️', 'Поп-ап хаагдсан байна', 'Та поп-ап зөвшөөрнө үү.');
+    return;
+  }
+  
+  // Sort tickets by number numerically
+  const sortedTickets = [...tickets].sort((a, b) => {
+    const numA = parseInt(a.number) || 0;
+    const numB = parseInt(b.number) || 0;
+    return numA - numB;
+  });
+  
+  let tableRows = '';
+  sortedTickets.forEach(t => {
+    tableRows += `<tr>
+      <td>#${t.number}</td>
+      <td>${t.phone}</td>
+      <td>${t.name || 'Зочин'}</td>
+      <td>${t.date || ''}</td>
+    </tr>`;
+  });
+  
+  printWindow.document.write(\`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>Боогий Пүүз - Сугалааны Эрхүүд</title>
+        <meta charset="utf-8">
+        <style>
+          body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            padding: 30px;
+            color: #333;
+            background-color: #fff;
+          }
+          .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #b89753;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+          }
+          .title-area h1 {
+            font-size: 22px;
+            margin: 0 0 5px 0;
+            color: #111;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+          .title-area p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+          }
+          .meta-info {
+            text-align: right;
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+          }
+          .meta-info strong {
+            color: #b89753;
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+          }
+          th, td {
+            border: 1px solid #e0e0e0;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 12px;
+          }
+          th {
+            background-color: #f7f7f7;
+            color: #333;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+          }
+          tr:nth-child(even) {
+            background-color: #fafafa;
+          }
+          @media print {
+            body {
+              padding: 0;
+            }
+            @page {
+              margin: 1.5cm;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="header-container">
+          <div class="title-area">
+            <h1>Боогий Пүүз - Сугалааны Эрхүүд</h1>
+            <p>Бүх идэвхтэй эрхүүдийн жагсаалт</p>
+          </div>
+          <div class="meta-info">
+            Нийт эрх: <strong>\${sortedTickets.length} ш</strong><br>
+            Огноо: \${new Date().toLocaleString('mn-MN')}<br>
+            Вэбсайт: <strong>boogiipvz.com</strong>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 15%">Эрхийн дугаар</th>
+              <th style="width: 25%">Утасны дугаар</th>
+              <th style="width: 25%">Хэрэглэгчийн нэр</th>
+              <th style="width: 35%">Бүртгэсэн огноо</th>
+            </tr>
+          </thead>
+          <tbody>
+            \${tableRows}
+          </tbody>
+        </table>
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+              window.close();
+            }, 300);
+          };
+        <\/script>
+      </body>
+    </html>
+  \`);
+  printWindow.document.close();
+  showToast('📥', 'PDF хэвлэх цонх нээгдлээ', \`\${tickets.length} мөр\`);
 }
 
 /* =====================================================================
@@ -2570,18 +3264,92 @@ function showToast(icon, title, sub) {
   area.appendChild(el);
   setTimeout(() => el.remove(), 4000);
 }
+/* =====================================================================
+   PAYMENT VERIFICATION REQUESTS
+===================================================================== */
+function approvePaymentRequest(id) {
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+  const req = requests.find(r => r.id === id);
+  if (!req) return;
+  
+  openConfirm('✅ Төлбөр Баталгаажуулах уу?', `"${req.name}" — ${req.phone} дугаараас орж ирсэн ${req.qty} ширхэг эрхийн төлбөр (${req.price.toLocaleString()}₮)-ийг зөвшөөрөх үү?`, () => {
+    let allRequests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
+    allRequests = allRequests.map(r => {
+      if (r.id === id) {
+        return { ...r, status: 'payment_approved' };
+      }
+      return r;
+    });
+    localStorage.setItem('boogiipvvz_requests', JSON.stringify(allRequests));
+    showToast('✅', `Төлбөр баталгаажлаа`, `${req.phone} — ${req.qty} эрх`);
+    refreshAll();
+  }, 'Зөвшөөрөх', 'approve');
+}
 
 /* =====================================================================
    LOTTERY REQUESTS MANAGEMENT
 ===================================================================== */
+let lastPendingRequestsCount = null;
+let lastPendingOrdersCount = null;
+let lastUnreadChatsCount = null;
+
+function playNotificationSound() {
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    // First note (G5)
+    const osc1 = audioCtx.createOscillator();
+    const gain1 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(783.99, audioCtx.currentTime); // G5
+    gain1.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain1.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+    
+    osc1.connect(gain1);
+    gain1.connect(audioCtx.destination);
+    
+    osc1.start(audioCtx.currentTime);
+    osc1.stop(audioCtx.currentTime + 0.3);
+    
+    // Second note (C6) after 120ms
+    setTimeout(() => {
+      try {
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(1046.50, audioCtx.currentTime); // C6
+        gain2.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+        
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        
+        osc2.start(audioCtx.currentTime);
+        osc2.stop(audioCtx.currentTime + 0.4);
+      } catch(innerErr) {}
+    }, 120);
+  } catch(e) {
+    console.warn('Notification sound blocked or failed:', e);
+  }
+}
+
 function updateRequestBadge() {
   let requests = [];
   try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
-  const pending = requests.filter(r => r.status === 'pending');
+  // Count requests that are either payment_pending or pending (active alerts for admin)
+  const pending = requests.filter(r => r.status === 'pending' || r.status === 'payment_pending');
+  const count = pending.length;
+  
+  if (lastPendingRequestsCount !== null && count > lastPendingRequestsCount) {
+    playNotificationSound();
+  }
+  lastPendingRequestsCount = count;
+
   const badge = document.getElementById('requests-badge');
   if (badge) {
-    if (pending.length > 0) {
-      badge.textContent = pending.length;
+    if (count > 0) {
+      badge.textContent = count;
       badge.style.display = 'inline-block';
     } else {
       badge.style.display = 'none';
@@ -2592,31 +3360,56 @@ function updateRequestBadge() {
 function renderRequests() {
   let requests = [];
   try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
-  const pending = requests.filter(r => r.status === 'pending').sort((a, b) => b.ts - a.ts);
   
-  const tbody = document.getElementById('requests-tbody');
-  if (!tbody) return;
-  
-  if (pending.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">📥</div><p>Хүлээгдэж буй шинэ хүсэлт одоогоор байхгүй</p></div></td></tr>`;
-    return;
+  // 1. Render Payment Pending Requests
+  const paymentPending = requests.filter(r => r.status === 'payment_pending').sort((a, b) => b.ts - a.ts);
+  const paymentTbody = document.getElementById('payment-requests-tbody');
+  if (paymentTbody) {
+    if (paymentPending.length === 0) {
+      paymentTbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">💰</div><p>Хүлээгдэж буй төлбөр шалгах хүсэлт одоогоор байхгүй</p></div></td></tr>`;
+    } else {
+      paymentTbody.innerHTML = paymentPending.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>📱 ${r.phone}</td>
+          <td><span class="badge badge-gold">${r.qty} ш</span></td>
+          <td><span style="color:var(--green);font-weight:700;">${r.price.toLocaleString()}₮</span></td>
+          <td><span class="text-muted text-sm">${r.date}</span></td>
+          <td>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-gold" style="padding:6px 12px;font-size:0.8rem;width:auto;box-shadow:none;background:linear-gradient(135deg, var(--gold), var(--gold-dark));color:#07070A;" onclick="approvePaymentRequest('${r.id}')">✅ Төлбөр зөвшөөрөх</button>
+              <button class="del-btn" style="padding:6px 12px;" onclick="rejectRequest('${r.id}')">❌ Цуцлах</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
   }
   
-  tbody.innerHTML = pending.map(r => `
-    <tr>
-      <td><strong>${r.name}</strong></td>
-      <td>📱 ${r.phone}</td>
-      <td><span class="badge badge-gold">${r.qty} ш</span></td>
-      <td><span style="color:var(--green);font-weight:700;">${r.price.toLocaleString()}₮</span></td>
-      <td><span class="text-muted text-sm">${r.date}</span></td>
-      <td>
-        <div style="display:flex;gap:8px;">
-          <button class="btn-gold" style="padding:6px 12px;font-size:0.8rem;width:auto;box-shadow:none;" onclick="approveRequest('${r.id}')">✅ Зөвшөөрөх</button>
-          <button class="del-btn" style="padding:6px 12px;" onclick="rejectRequest('${r.id}')">❌ Цуцлах</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
+  // 2. Render Ticket Pending Requests
+  const pending = requests.filter(r => r.status === 'pending').sort((a, b) => b.ts - a.ts);
+  const tbody = document.getElementById('requests-tbody');
+  if (tbody) {
+    if (pending.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="icon">📥</div><p>Хүлээгдэж буй эрхийн хүсэлт одоогоор байхгүй</p></div></td></tr>`;
+    } else {
+      tbody.innerHTML = pending.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>📱 ${r.phone}</td>
+          <td><span class="badge badge-gold">${r.qty} ш</span></td>
+          <td><span style="color:var(--green);font-weight:700;">${r.price.toLocaleString()}₮</span></td>
+          <td><span class="text-muted text-sm">${r.date}</span></td>
+          <td>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-gold" style="padding:6px 12px;font-size:0.8rem;width:auto;box-shadow:none;background:linear-gradient(135deg, var(--green), var(--green-dark));color:#07070A;" onclick="approveRequest('${r.id}')">✅ Зөвшөөрөх</button>
+              <button class="del-btn" style="padding:6px 12px;" onclick="rejectRequest('${r.id}')">❌ Цуцлах</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+  }
 }
 
 function approveRequest(id) {
@@ -2674,6 +3467,12 @@ function updateShopOrderBadge() {
     let orders = [];
     try { orders = JSON.parse(localStorage.getItem('boogiipvvz_shop_orders') || '[]'); } catch(e) {}
     const pendingCount = orders.filter(o => o.status === 'pending').length;
+    
+    if (lastPendingOrdersCount !== null && pendingCount > lastPendingOrdersCount) {
+      playNotificationSound();
+    }
+    lastPendingOrdersCount = pendingCount;
+
     if (pendingCount > 0) {
       badge.textContent = pendingCount;
       badge.style.display = 'inline-flex';
@@ -3027,6 +3826,12 @@ function updateChatBadge() {
   try { messages = JSON.parse(localStorage.getItem('boogiipvvz_live_chats') || '[]'); } catch(e) {}
   
   const unreadCount = messages.filter(m => m.sender === 'user' && !m.readByAdmin).length;
+  
+  if (lastUnreadChatsCount !== null && unreadCount > lastUnreadChatsCount) {
+    playNotificationSound();
+  }
+  lastUnreadChatsCount = unreadCount;
+
   if (unreadCount > 0) {
     badge.textContent = unreadCount;
     badge.style.display = 'inline-flex';

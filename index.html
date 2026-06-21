@@ -9,7 +9,7 @@
   <meta name="description" content="BOOGIIPVVZ — BIG-13 эрх эхэллээ. Эрхэнд оролцож, хүслийн хүлгийг эзэмш!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Roboto:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
        DESIGN TOKENS
@@ -131,26 +131,33 @@
       color: var(--text);
       text-decoration: none;
     }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 950;
+      font-size: 1.45rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    /* Single white logo */
     .logo-icon {
-      width: 28px; height: 28px;
-      background: linear-gradient(135deg, var(--gold), var(--red));
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.05rem;
-      box-shadow: var(--glow-gold);
+      width: 34px; height: 34px;
       flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon img {
+      width: 34px; height: 34px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      display: block;
     }
     .logo-text {
       display: inline-block;
-      animation: rotateLogoText 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      transform-style: preserve-3d;
     }
     .logo-text span { color: var(--gold); }
-    @keyframes rotateLogoText {
-      0%, 75% { transform: rotateY(0deg); }
-      87.5% { transform: rotateY(180deg); }
-      100% { transform: rotateY(360deg); }
-    }
+
     nav { display: flex; align-items: center; gap: 24px; }
     nav a {
       font-size: 1.02rem;
@@ -514,6 +521,110 @@
     }
 
     /* ============================================================
+       HERO SHOWCASE VIDEO PLAYER
+    ============================================================ */
+    .hero-video-player-container {
+      max-width: 360px; /* Phone portrait width */
+      width: 100%;
+      margin: 0 auto 50px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(20, 20, 20, 0.6), rgba(10, 10, 10, 0.8));
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                  0 0 30px rgba(255, 215, 0, 0.05);
+      position: relative;
+      aspect-ratio: 9/16; /* 1080x1920 vertical mobile aspect ratio */
+      animation: fadeUp 0.7s ease 0.4s both;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero-video-player-container:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 
+                  0 0 40px rgba(255, 215, 0, 0.15);
+    }
+    .hero-video-player-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-overlay-play-btn {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      z-index: 5;
+    }
+    .video-overlay-play-btn.playing {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .play-icon-wrapper {
+      width: 72px;
+      height: 72px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #07070a;
+      box-shadow: 0 0 30px rgba(245, 200, 66, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 12px;
+    }
+    .play-icon-wrapper svg {
+      width: 28px;
+      height: 28px;
+      margin-left: 4px;
+    }
+    .video-overlay-play-btn:hover .play-icon-wrapper {
+      transform: scale(1.12);
+      background: #ffffff;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+      color: #000000;
+    }
+    .play-btn-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      transition: color 0.3s ease;
+    }
+    .video-overlay-play-btn:hover .play-btn-text {
+      color: var(--gold);
+    }
+    @media (max-width: 768px) {
+      .hero-video-player-container {
+        max-width: 310px; /* Slightly smaller width on mobile */
+        margin-bottom: 35px;
+        border-radius: 16px;
+      }
+      .play-icon-wrapper {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 8px;
+      }
+      .play-icon-wrapper svg {
+        width: 20px;
+        height: 20px;
+      }
+      .play-btn-text {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* ============================================================
        COUNTDOWN
     ============================================================ */
     .countdown-wrapper {
@@ -762,6 +873,10 @@
       0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
       70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
       100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .slideshow-dot:hover {
+      background: #ffffff !important;
+      transform: scale(1.3);
     }
     .lottery-title-label {
       font-size: 0.9rem;
@@ -2117,7 +2232,7 @@
     }
     .splash-logo {
       font-family: 'Montserrat', sans-serif;
-      font-size: 3.2rem;
+      font-size: clamp(2rem, 7vw, 3rem);
       font-weight: 900;
       color: #F0F0F5;
       letter-spacing: 3px;
@@ -2371,7 +2486,7 @@
     
     <div class="splash-content">
       <div class="splash-logo-wrapper">
-        <div class="splash-logo">BOOGII<span class="gold-text">PVVZ</span></div>
+        <div class="splash-logo">Боогий<span class="gold-text">Пүүз</span></div>
       </div>
       <div class="splash-loader">
         <div class="loader-bar"></div>
@@ -2411,20 +2526,25 @@
 ============================================================ -->
 <header id="main-header">
   <a href="https://www.facebook.com/boogij.p.z.hudaldaa" target="_blank" class="logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff" style="display:block;">
-        <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
+    <div class="logo-icon" style="position:relative; width:30px; height:30px; overflow:visible;">
+      <!-- Facebook SVG (Blue) -->
+      <svg id="logo-icon-fb" viewBox="0 0 24 24" width="30" height="30" fill="#1877F2" style="position:absolute; top:0; left:0; width:100%; height:100%; display:block; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity:1; transform:rotate(0deg) scale(1); z-index:2;">
+        <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/>
+      </svg>
+      <!-- Jordan SVG (White Vector) -->
+      <svg id="logo-icon-jordan" viewBox="5.003 13.06 239.999 223.884" width="30" height="30" fill="#ffffff" style="position:absolute; top:0; left:0; width:100%; height:100%; display:block; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity:0; transform:rotate(180deg) scale(0.5); z-index:1;">
+        <path d="M135.377 28.32a12.9 12.9 0 0 1-.189-1.504c-.492-7.083 4.84-13.225 11.922-13.724 7.09-.494 13.23 4.845 13.725 11.928s-4.839 13.225-11.921 13.724c-.448.034-.892.04-1.326.023-.287.074-.459.109-.706.327-.729 1.136 1.854.924.098 5.889 0 0-.012.545-.207 1.09-.138 1.906-.871 7.554-.976 10.562.373.436.478.648.437 1.705-.166 1.429-.494 4.931-1.021 7.175-.447 1.923-1.232 2.29-1.865 2.761-.89 3.984-1.125 7.284-3.408 12.123-.207 3.668-.465 4.667-1.234 6.458-.086 5.401.287 6.205-3.357 14.757-.941 4-.046 6.767.947 10.923 1.016 4.271 3.834 6.056 4.253 10.43.987 10.301.74 17.314-1.47 25.391l1.929 4.568c2.394 1.098 8.334 4.1 5.04 8.852 4.639 2.438 11.646 5.027 17.426 9.971 2.325 1.936 4.781 4.047 6.985 6.525 4.196.654 3.748.987 6.858 2.898 9.145 5.607 23.81 16.73 32.311 24.605 1.464.855 2.061 1.471 3.243 2.091.185.354.235.436.194.532-.406 1.028-.391 1.058-.758 1.877.459.507 1.314.981 1.825 1.425.478.149.478-.08 1.298-.281 1.067.999 2.389 1.804 2.863 1.757 1.447-.367 1.2-.068 2.423-1.436.44-.453 1.177.006 1.177.006.459-.539 1.446-1.613 2.762-2.389 1.05-.619 3.054-.688 3.054-.688.671.006.545.694.487.918-.758.391-2.364.821-3.266 1.486-1.964 2.031-3.502 4.771-3.502 4.771 3.954-.54 6.383.441 9.678.063 1.797-.104 3.123.012 5.01-1.354 0 0 1.814-1.291 3.439-1.976 1.578-.688 3.076-.321 4.465.688.981 1.107 1.572 1.113.08 2.676-.539.607-1.32 1.285-2.312 2.267-1.745 1.724-4.094 4.022-6.526 5.924-2.463 1.923-5.258 3.65-7.003 4.442-4.402 3.163-3.363 2.336-6.824 5.471-.437.391-1.596 1.09-2.158 1.463-1.365.896-1.791.149-2.681-1.492 0 0-.407-.613-1.079-1.923-.734-1.429-1.285-3.063-1.062-3.036-.82-.104-4.512-4.432-4.521-5.36-.781-.179-4.111-3.403-4.23-4.019l-2.95-2.365c-3.375.701-4.149-1.395-13.063-7.72-1.017-.018-2.588-.567-4.84-2.237-4.022-3.222-13.672-10.511-15.308-11.344-1.757-.895-3.856-1.738-5.144-2.801-1.929-.355-2.984-.557-3.949-.826-.986-.27-1.883-.619-4.379-.953-4.063-.505-8.277-2.187-12.289-4.195-1.899-.9-3.553-1.359-5.188-2.062-3.668-1.549-6.813-2.944-9.25-3.507-.93-.092-5.35-1.418-7.668-2.771-.804-.414-1.269-.81-1.797-.931-1.217-.28-1.998.201-2.548.386-2.973 1.549-5.757 2.887-8.329 4.271-2.394 1.28-4.598 2.61-6.934 3.955-2.107 1.217-4.541 2.364-7.043 3.559 0 0-7.135 3.576-11.032 4.966-3.381 2.76-10.292 7.535-14.51 9.9-2.089.993-6.147 3.564-8.019 4.139-1.068.86-4.873 3.575-7.852 5.814-2.302 1.722-4.041 3.174-4.041 3.174-1.337 1.199-1.246 1.768-3.788.688-.706.58-1.251.941-1.705 1.274-1.836 1.332-1.992 1.011-2.663.976-1.28 1.108-1.441.535-2.56 1.81-.735 1.138.017.866-1.533 1.418-.327.126-.482.521-.734.74-1.246 1.026-1.251 3.926-4.236 4.133-1.728 1.233-1.286 2.722-2.606 2.657.081 1.279-2.336 3.146-2.772 3.14-3.806 1.313-4.07-1.485-8.639.603-.591.271-1.458 1.018-2.6 1.234-2.009.379-4.437-.018-5.918-1.165-2.331-1.797-4.477-5.264-4.477-5.264-.741-1.751-.31-2.858 2.003-4.513.964-.613 1.142-1.072 2.761-1.183.804-.304.585.161 2.021-.354.832-.299.832-.086 2.508-.229.384-.259.924-.351 1.647-.586 1.326-.437 2.618-.924 2.618-.924s.338-.339 1.613-.218c1.079-.442 2.187-1.098 2.755-1.299-.144-1.709.04-1.629.832-2.317.987-.851 1.165-.712 1.9-.185.31-.179.459-.24.425-.5-.121-.89-.884-1.309-.654-3.271-.339-.786-.838-1.756-.729-2.342.161-.632.316-.937.7-1.138.408-.217.54.076.758.321.39.454.706 1.798.706 1.798.138 1.516.608 3.479 2.106 2.371.884-.896 1.056-3.283 2.858-2.772l1.286 1.118c1.091-1.026 1.143-1.026 1.797-1.439 0 0-1.022-1.033-.126-1.837.614-.546 1.354-.937 2.669-2.394 3.61-3.989 5.464-5.752 9.368-8.967 7.789-6.406 16.651-10.899 22.282-13.133 1.836-2.331 3.622-3.88 7.697-4.271 4.844-8.18 14.12-15.485 16.25-16.65 1.733-3.141 2.485-2.807 4.752-3.438 1.796-1.44 2.204-1.44 3.008-2.944.781-3.104-1.802-11.399 4.792-11.818 1.401-1.979 1.051-1.504 2.612-3.375-1.056-2.606-1.492-4.786-1.779-6.664-.052-.218-2.617-2.026-1.889-4.386-1.09-1.297-3.128-4.324-3.765-5.742-.292.006-.534-.104-.855-.148-.333-.053-.747-.034-1.211-.074-1.027 2.65-2.146 2.847-3.972 3.432-3.26 6.948-4.408 9.889-13.632 15.633-3.662 4.1-4.833 8.668-4.816 8.6-.631 1.354-.408 3.249-.075 4.265-.482 1.504-.356 1.653-.356 1.653.201.568.724 1.32 1.366 1.48 1.108.293 2.216.246 2.152 1.48-.149 1.544-2.175 1.291-3.134 1.119-3.691-.586-2.525-2.991-4.885-2.188-1.808 1.183-2.485 4.673-5.436 4.22-.39-.258-.27-1.021-.006-1.572.414-.861 1.148-1.573.712-1.896a583.852 583.852 0 0 0-5.763 1.878c-1.808.493-3.789-.408-2.009-1.597.827-.321 2.009-.724 3.467-1.658 0 0 .751-1.022-.689-.511-1.573.562-3.892.912-5.556.729 0 0-3.45-.453-3.892-.724-.448-.271-.855-1.337.224-1.331 1.366.012 4.787-.391 7.439-1.097 1.28-.499 3.714-1.939 5.08-2.617 0 0 1.481-2.158 2.296-2.583 1.36-1.566 2.508-2.491 3.713-4.093 1.177-2.429 2.394-6.273 6.291-12.226 1.802-2.744 4.041-5.94 6.859-8.798 0 0 .729-4.574 4.397-7.829.81-1.906 2.038-4.15 3.249-6.228.471-.798.918-1.492 1.366-2.25 1.137-1.785 2.331-5.108 6.762-5.631 0 0 1.894-1.4 2.623-2.395 1.137-.97.878-2.479 1.802-3.542-1.412-1.377-5.022-3.966-5.373-7.565-.373-3.817.987-6.957 3.295-9.281 2.56-2.56 5.258-3.84 8.535-3.645 4.092.608 4.867 1.963 6.17 3.306 1.251 1.274 1.716.454 2.244 1.946 3.433.913 3.243.511 3.214 3.037.528.711 1.412 1.372 1.4 2.847 1.154-2.394 1.383-2.835 4.466-5.47.729-2.141 1.224-4.247 1.864-6.388.601-1.98 1.348-4.018 1.927-5.551-.614-4.328.647-5.045 2.33-8.839-.298-.522-.234-.671-.108-1.527.654-2.508 1.676-5.826 2.284-7.99 0 0 .201-.861 1.091-.924.77-2.738 1.924-7.835 2.118-8.874.792-2.864.281-3.783-.327-5.396-.195-.528-.104-1.28-.441-1.866-.959-1.67-1.991-3.84-2.691-5.39-.454-.987-1.172-4.707-1.172-4.707-.616-1.899-.082.001-.082.001"/>
       </svg>
     </div>
-    <div class="logo-text">BOOGII<span>PVVZ</span></div>
+    <div class="logo-text" style="font-family:'Montserrat',sans-serif;font-style:normal;font-weight:900;letter-spacing:0.5px;">Боогий<span>Пүүз</span></div>
   </a>
   <nav aria-label="Үндсэн цэс">
-    <a href="#" onclick="openInfoModal('sneakers'); return false;" style="color:var(--gold); font-weight:700;">👟 100% Оригнал Пүүз</a>
-    <a href="#" onclick="openInfoModal('about'); return false;">Бидний тухай</a>
-    <a href="#" onclick="openInfoModal('terms'); return false;">Үйлчилгээний нөхцөл</a>
-    <a href="#" onclick="openInfoModal('privacy'); return false;">Нууцлалын бодлого</a>
-    <a href="#" onclick="openInfoModal('contact'); return false;">Холбоо барих</a>
-    <a href="#" onclick="toggleCartDrawer(); return false;" style="position:relative; display:inline-flex; align-items:center; gap:6px; color:var(--gold-light); font-weight:700;">
+    <a href="#" onclick="openInfoModal('sneakers'); return false;" style="color:var(--gold); font-weight:700; font-size:0.75rem;">👟 100% Оригнал Пүүз</a>
+    <a href="#" onclick="openInfoModal('about'); return false;" style="font-size:0.75rem;">Бидний тухай</a>
+    <a href="#" onclick="openInfoModal('terms'); return false;" style="font-size:0.75rem;">Үйлчилгээний нөхцөл</a>
+    <a href="#" onclick="openInfoModal('privacy'); return false;" style="font-size:0.75rem;">Нууцлалын бодлого</a>
+    <a href="#" onclick="openInfoModal('contact'); return false;" style="font-size:0.75rem;">Холбоо барих</a>
+    <a href="#" onclick="toggleCartDrawer(); return false;" style="position:relative; display:inline-flex; align-items:center; gap:6px; color:var(--gold-light); font-weight:700; font-size:0.75rem;">
       🛒 Сагс <span id="nav-cart-badge" style="background:var(--red); color:#fff; font-size:0.7rem; font-weight:800; border-radius:10px; padding:2px 6px; display:none; line-height:1;">0</span>
     </a>
   </nav>
@@ -2468,11 +2588,16 @@
         <span>Эрх захиалах</span>
         <span class="btn-shine"></span>
       </button>
+      <button class="btn-secondary" onclick="openVideoModal()" style="border-color: rgba(74,222,128,0.4); box-shadow: 0 4px 15px rgba(74,222,128,0.15); background: rgba(74,222,128,0.02); color: var(--green);">
+        <span class="btn-emoji">🎥</span>
+        <span>Танилцуулга үзэх</span>
+        <span class="btn-shine"></span>
+      </button>
     </div>
 
     <!-- COUNTDOWN -->
     <div class="countdown-wrapper">
-      <p class="countdown-label">🎯 Эрх эхлэх хүртэл</p>
+      <p class="countdown-label">🎯 Live эхлэх хүртэл</p>
       <div class="countdown">
         <div class="cd-item">
           <span class="cd-num" id="cd-days">00</span>
@@ -2687,7 +2812,7 @@
      PROGRESS
 ============================================================ -->
 <div class="lottery-progress-container reveal">
-  <h2 class="lottery-title">Зарлагдсан эрх</h2>
+  <h2 class="lottery-title">Дүүргэлтийн явц</h2>
   <div class="lottery-main-card">
     <!-- Image Wrapper -->
     <div class="lottery-image-wrapper">
@@ -3122,7 +3247,7 @@
               <path d="M13.55 2.194v-.075c0-.35.113-.663.338-.938.225-.275.512-.412.862-.412s.663.112.938.337.425.525.45.9c.025.375-.088.688-.338.938s-.55.375-.9.375l-.225.075.075.112-.075.413-.15 1.2c.05.05.075.1.075.15l-.15.75c-.05.1-.1.175-.15.225l-.075.3a22.59 22.59 0 01-.45 1.575v.15c-.05.25-.087.45-.112.6-.025.15-.113.4-.263.75-.1.2-.1.525 0 .975l.075.075c0 .15.063.325.188.525s.187.375.187.525c.05 1-.025 1.85-.225 2.55l.15.45c.6.3.775.625.525.975l.375.15c.6.3 1.025.562 1.275.787.25.225.5.463.75.713.2.05.35.125.45.225l.225.075c1.05.7 2.1 1.55 3.15 2.55l.3.225v.075l-.075.15.225.15h.075c.15.1.25.15.3.15h.075c.05 0 .1-.025.15-.075l.15-.075c.1-.1.2-.175.3-.225h.3c.05 0 .05.025 0 .075l-.3.15-.375.45h.525l.525.075c.15-.05.275-.1.375-.15l.375-.225c.15-.05.3 0 .45.15h.075c.05.05.025.125-.075.225l-.9.825c-.25.2-.475.325-.675.375l-.975.675c-.05.05-.1.05-.15 0l-.225-.3-.15-.3-.188-.263-.225-.3-.187-.225-.15-.187-.3-.225c-.1 0-.2-.025-.3-.075l-.975-.75c-.15 0-.325-.075-.525-.225-.75-.65-1.25-1.05-1.5-1.2l-.45-.3-.9-.15c-.3-.05-.7-.2-1.2-.45l-.6-.3c-.4-.2-.675-.3-.825-.3l-.3-.15c-.2-.05-.35-.1-.45-.15l-.15-.15c-.1 0-.2.025-.3.075l-1.5.75-1.875.825c-.5.4-.975.725-1.425.975l-.825.375-1.275.9c-.1.1-.2.1-.3 0l-.15.15c-.15.05-.25.075-.3.075l-.3.15v.15H3.2l-.15.225c-.1.2-.2.312-.3.337-.1.025-.162.063-.187.113a.434.434 0 01-.075.112l-.15.15-.225.15-.338-.037-.45.075-.3.075c-.25.05-.45.012-.6-.113-.15-.125-.275-.312-.375-.562-.1-.15-.05-.275.15-.375l.075-.075c.05-.05.125-.075.225-.075h.45l.6-.225.3-.075c0-.1.025-.175.075-.225.05-.05.125-.075.225-.075v-.075a.666.666 0 01-.075-.3c-.05-.1-.063-.175-.037-.225.025-.05.05-.075.075-.075h.037l.075.225c.05.25.125.325.225.225l.075-.15c.05-.1.125-.15.225-.15l.15.15.15-.15-.075-.075c0-.05.025-.075.075-.075l.3-.3c.25-.3.55-.575.9-.825.7-.55 1.45-.975 2.25-1.275.25-.25.525-.375.825-.375.2-.35.5-.725.9-1.125.35-.25.6-.425.75-.525.1-.2.225-.3.375-.3h.075l.15-.15c.1-.05.175-.1.225-.15v-.375c0-.25.025-.45.075-.6.05-.15.175-.225.375-.225l.3-.3c-.1-.2-.15-.425-.15-.675h-.075c-.1-.15-.15-.3-.15-.45-.15-.25-.25-.45-.3-.6H9.65c-.05.15-.175.25-.375.3l-.075.15c-.2.35-.375.612-.525.787-.15.175-.425.388-.825.638-.25.25-.425.525-.525.825-.05.15-.05.3 0 .45l-.075.15h.075c0 .1.025.15.075.15h.075c.1.05.15.112.15.187s-.075.1-.225.075a.606.606 0 01-.337-.15c-.075-.075-.138-.112-.188-.112l-.225.225c-.1.15-.2.212-.3.187-.1-.025-.125-.062-.075-.112l.075-.075c.05-.1.05-.15 0-.15l-.6.15c-.05.05-.112.05-.187 0s-.063-.1.037-.15l.375-.15c0-.05-.025-.075-.075-.075-.2.1-.4.125-.6.075l-.375-.075-.075-.075c0-.05.025-.075.075-.075.2.05.45.025.75-.075l.525-.225.6-.675.075-.15c.2-.4.413-.763.638-1.088a3.68 3.68 0 01.712-.787l.075-.3c.1-.2.2-.375.3-.525.1-.15.225-.35.375-.6l.225-.3c.2-.3.425-.45.675-.45l.225-.225c.05-.05.075-.125.075-.225l.15-.15-.075-.075c-.3-.25-.45-.475-.45-.675-.05-.35.063-.65.338-.9s.55-.363.825-.338c.275.025.487.113.637.263l.15.15c.05 0 .075.025.075.075l.3.15v.225c.1.1.15.175.15.225.1-.15.25-.325.45-.525l.375-1.2c0-.2.05-.4.15-.6l.15-.225v-.15l.225-.9h.15l.225-.9a.933.933 0 000-.525l-.3-.75-.15-.6z" />
             </svg>
           </div>
-          <div class="logo-text">BOOGII<span>PVVZ</span></div>
+          <div class="logo-text" style="font-family:'Montserrat',sans-serif;font-style:normal;font-weight:900;">Боогий<span>Пүүз</span></div>
         </a>
       </div>
 
@@ -3150,6 +3275,19 @@
      TOAST CONTAINER
 ============================================================ -->
 <div class="toast-container" id="toast-container"></div>
+
+<!-- ============================================================
+     SHOWCASE VIDEO MODAL
+============================================================ -->
+<div class="modal-overlay" id="video-modal-overlay" onclick="closeVideoModalOutside(event)" role="dialog" aria-modal="true">
+  <div class="modal" id="video-modal" style="max-width: 380px; width: 90%; padding: 0; background: black; overflow: hidden; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);">
+    <button class="modal-close" onclick="closeVideoModal()" style="top: 16px; right: 16px; background: rgba(0,0,0,0.6); width: 36px; height: 36px; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; z-index: 10; border: 1px solid rgba(255,255,255,0.25); font-size: 1.2rem;">✕</button>
+    <video id="hero-custom-video" style="width: 100%; display: block; aspect-ratio: 9/16; object-fit: cover;" controls playsinline>
+      <source src="images/prado.mp4" type="video/mp4">
+      Таны хөтөч видео тоглуулахыг дэмжихгүй байна.
+    </video>
+  </div>
+</div>
 
 <!-- ============================================================
      DYNAMIC INFO MODAL
@@ -3299,9 +3437,12 @@
         </button>
       </div>
 
-      <button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem;" onclick="sendTicketRequest()">
-        💳 Хүсэлт илгээх
-      </button>
+      <!-- Dynamic Action Area -->
+      <div id="buy-action-area" style="margin-top: 16px;">
+        <button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem;" onclick="sendTicketRequest()">
+          💳 Хүсэлт илгээх
+        </button>
+      </div>
       
       <button class="btn-secondary" style="width:100%; justify-content:center; margin-top:10px; padding: 10px; font-size: 0.85rem; border: none; background: transparent; color: var(--text-muted);" onclick="goToStep1()">
         ⇠ Буцах
@@ -3313,7 +3454,7 @@
 <!-- ============================================================
      TICKET CHECKER MODAL
 ============================================================ -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title" style="z-index: 2000;">
   <div class="modal" id="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <h3 id="ticket-modal-title">🎟 Эрх шалгах</h3>
@@ -3328,6 +3469,9 @@
     </div>
   </div>
 </div>
+
+
+
 
 
 <!-- ============================================================
@@ -3494,7 +3638,17 @@ updateCountdown();
 /* ---- STATS & TICKER INTEGRATION ---- */
 function updateStatsAndTicker() {
   let tickets = [];
-  try { tickets = JSON.parse(localStorage.getItem('boogiipvvz_tickets') || '[]'); } catch(e) {}
+  try {
+    const raw = localStorage.getItem('boogiipvvz_tickets');
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data && typeof data === 'object' && !Array.isArray(data) && Array.isArray(data.value)) {
+        tickets = data.value;
+      } else {
+        tickets = Array.isArray(data) ? data : [];
+      }
+    }
+  } catch(e) {}
   
   let settings = { totalLimit: 0, countdownTarget: "", countdownEnabled: false };
   try {
@@ -3519,6 +3673,21 @@ function updateStatsAndTicker() {
   document.getElementById('pb-total').textContent  = total === 0 ? '00' : total.toLocaleString();
   document.getElementById('pb-remain').textContent = remain === 0 ? '00' : remain.toLocaleString();
   
+
+
+  // Update Welcome Banner Progress Elements if they exist
+  const wPct = document.getElementById('welcome-progress-pct');
+  const wFill = document.getElementById('welcome-progress-fill');
+  const wPbSold = document.getElementById('welcome-pb-sold');
+  const wPbTotal = document.getElementById('welcome-pb-total');
+  const wPbRemain = document.getElementById('welcome-pb-remain');
+  
+  if (wPct) wPct.textContent = pct + '%';
+  if (wFill) wFill.style.width = pct + '%';
+  if (wPbSold) wPbSold.textContent = sold === 0 ? '00' : sold.toLocaleString();
+  if (wPbTotal) wPbTotal.textContent = total === 0 ? '00' : total.toLocaleString();
+  if (wPbRemain) wPbRemain.textContent = remain === 0 ? '00' : remain.toLocaleString();
+
   // Update Ticker
   const ticker = document.getElementById('ticker');
   if (ticker) {
@@ -4123,9 +4292,15 @@ function openBuyModal() {
   resetBuyModal();
   document.getElementById('req-name').focus();
 }
+let buyModalCheckInterval = null;
+
 function closeBuyModal() {
   document.getElementById('buy-modal-overlay').classList.remove('open');
   document.body.style.overflow = '';
+  if (buyModalCheckInterval) {
+    clearInterval(buyModalCheckInterval);
+    buyModalCheckInterval = null;
+  }
 }
 function closeBuyModalOutside(e) {
   if (e.target === document.getElementById('buy-modal-overlay')) closeBuyModal();
@@ -4239,6 +4414,157 @@ function goToStep2() {
   document.getElementById('buy-step-2').style.display = 'block';
   document.getElementById('step-indicator-1').classList.remove('active');
   document.getElementById('step-indicator-2').classList.add('active');
+
+  // Start checking payment status dynamically
+  const actionArea = document.getElementById('buy-action-area');
+  if (actionArea) {
+    actionArea.innerHTML = `<div style="text-align:center; padding:10px;"><strong style="font-size:0.85rem;color:var(--text-muted)">⏳ Шалгаж байна...</strong></div>`;
+  }
+  checkPaymentStatusDynamically(phone);
+
+  if (buyModalCheckInterval) clearInterval(buyModalCheckInterval);
+  buyModalCheckInterval = setInterval(() => checkPaymentStatusDynamically(phone), 3000);
+}
+
+function checkPaymentStatusDynamically(phone) {
+  const isLocal = location.protocol === 'http:' && (
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1' ||
+    location.hostname.startsWith('192.168.') ||
+    location.hostname.startsWith('10.') ||
+    location.hostname.startsWith('172.')
+  );
+  const config = window.BOOGIIPVVZ_DB_CONFIG || {};
+  const useFirebase = config.databaseURL && !isLocal;
+  const apiGet = isLocal ? '/api/data' : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/data');
+
+  fetch(apiGet)
+    .then(r => r.json())
+    .then(data => {
+      let requests = [];
+      if (data && data['boogiipvvz_requests']) {
+        try { requests = JSON.parse(data['boogiipvvz_requests']); } catch(e) {}
+      } else {
+        try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+      }
+
+      // Find active request for this phone
+      const activeRequest = requests.find(r => r.phone === phone && (r.status === 'payment_pending' || r.status === 'payment_approved' || r.status === 'pending'));
+      
+      const actionArea = document.getElementById('buy-action-area');
+      if (!actionArea) return;
+
+      if (!activeRequest) {
+        actionArea.innerHTML = `
+          <button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #07070A;" onclick="sendPaymentCheckRequest()">
+            💰 Төлбөр төлсөн хүсэлт илгээх
+          </button>
+        `;
+      } else if (activeRequest.status === 'payment_pending') {
+        actionArea.innerHTML = `
+          <div style="text-align: center; padding: 14px; background: rgba(245, 200, 66, 0.08); border: 1px solid rgba(245, 200, 66, 0.2); border-radius: var(--radius); margin-bottom: 12px;">
+            <span style="font-size: 1.25rem;">⏳</span>
+            <strong style="display: block; color: var(--gold); margin-top: 4px; font-size: 0.85rem;">Төлбөр шалгаж байна...</strong>
+            <span style="font-size: 0.725rem; color: var(--text-muted); line-height: 1.3; display: block; margin-top: 4px;">Админ банкны шилжүүлгийг тань шалгаж байна. Шалгаж дууссаны дараа эрх илгээх товч идэвхжинэ. Түр хүлээнэ үү.</span>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem; opacity: 0.6; pointer-events: none;">
+            ⏳ Шалгаж байна...
+          </button>
+        `;
+      } else if (activeRequest.status === 'payment_approved') {
+        actionArea.innerHTML = `
+          <div style="text-align: center; padding: 14px; background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: var(--radius); margin-bottom: 12px;">
+            <span style="font-size: 1.25rem;">✅</span>
+            <strong style="display: block; color: var(--green); margin-top: 4px; font-size: 0.85rem;">Төлбөр баталгаажсан!</strong>
+            <span style="font-size: 0.725rem; color: var(--text-muted); line-height: 1.3; display: block; margin-top: 4px;">Та одоо "Эрхийн хүсэлт илгээх" товчийг дарж хүсэлтээ баталгаажуулна уу.</span>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #07070A;" onclick="sendTicketRequest()">
+            🎟 Эрхийн хүсэлт илгээх
+          </button>
+        `;
+      } else if (activeRequest.status === 'pending') {
+        actionArea.innerHTML = `
+          <div style="text-align: center; padding: 14px; background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: var(--radius); margin-bottom: 12px;">
+            <span style="font-size: 1.25rem;">🎟</span>
+            <strong style="display: block; color: var(--green); margin-top: 4px; font-size: 0.85rem;">Эрхийн хүсэлт илгээгдсэн</strong>
+            <span style="font-size: 0.725rem; color: var(--text-muted); line-height: 1.3; display: block; margin-top: 4px;">Админ эрхийн дугаар үүсгэхийг хүлээнэ үү.</span>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem; opacity: 0.6; pointer-events: none;">
+            🎟 Хүсэлт илгээгдсэн
+          </button>
+        `;
+      }
+    })
+    .catch(() => {});
+}
+
+function sendPaymentCheckRequest() {
+  const name = document.getElementById('req-name').value.trim();
+  const phone = document.getElementById('req-phone').value.trim().replace(/\D/g, '');
+  const { qty, totalPrice } = calculatePrice();
+
+  if (!name || !phone || phone.length < 8) return;
+
+  const now = new Date();
+  const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+
+  const paymentReq = {
+    id: 'REQ-' + Date.now(),
+    name: name,
+    phone: phone,
+    qty: qty,
+    price: totalPrice,
+    date: dateStr,
+    ts: now.getTime(),
+    status: 'payment_pending'
+  };
+
+  const isLocal = location.protocol === 'http:' && (
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1' ||
+    location.hostname.startsWith('192.168.') ||
+    location.hostname.startsWith('10.') ||
+    location.hostname.startsWith('172.')
+  );
+  const config = window.BOOGIIPVVZ_DB_CONFIG || {};
+  const useFirebase = config.databaseURL && !isLocal;
+  const apiGet  = isLocal ? '/api/data'  : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/data');
+  const apiSave = isLocal ? '/api/save'  : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/save');
+
+  // Disable button
+  const actionArea = document.getElementById('buy-action-area');
+  if (actionArea) {
+    actionArea.innerHTML = `<button class="btn-primary" style="width:100%; justify-content:center; padding: 14px; font-size: 0.95rem; opacity:0.6;" disabled>⏳ Илгээж байна...</button>`;
+  }
+
+  fetch(apiGet)
+    .then(r => r.json())
+    .then(data => {
+      const existing = [];
+      if (data && data['boogiipvvz_requests']) {
+        try { existing.push(...JSON.parse(data['boogiipvvz_requests'])); } catch(e) {}
+      }
+      existing.push(paymentReq);
+      const payload = { 'boogiipvvz_requests': JSON.stringify(existing) };
+      
+      return fetch(apiSave, {
+        method: useFirebase ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    })
+    .then(() => {
+      const local = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
+      local.push(paymentReq);
+      localStorage.setItem('boogiipvvz_requests', JSON.stringify(local));
+
+      showToast('💰 Хүсэлт илгээгдлээ', 'Админ төлбөрийг шалгаж байна.');
+      checkPaymentStatusDynamically(phone);
+    })
+    .catch(() => {
+      alert("Төлбөр шалгах хүсэлт илгээхэд алдаа гарлаа. Та дахин оролдоно уу.");
+      checkPaymentStatusDynamically(phone);
+    });
 }
 
 function copyAccountNumberDirect(btnEl) {
@@ -4282,91 +4608,98 @@ function sendTicketRequest() {
   const phone = document.getElementById('req-phone').value.trim().replace(/\D/g, '');
   const { qty, totalPrice } = calculatePrice();
 
-  if (!name) {
-    document.getElementById('req-name').style.borderColor = 'var(--red)';
-    setTimeout(() => document.getElementById('req-name').style.borderColor = '', 1000);
-    showToast('⚠️', 'Нэрээ оруулна уу', '');
-    return;
-  }
-  if (!phone || phone.length < 8) {
-    document.getElementById('req-phone').style.borderColor = 'var(--red)';
-    setTimeout(() => document.getElementById('req-phone').style.borderColor = '', 1000);
-    showToast('⚠️', 'Утасны дугаар буруу', '8 оронтой тоо оруулна уу');
-    return;
-  }
-  if (qty <= 0 || qty > 100) {
-    showToast('⚠️', 'Эрхийн тоо буруу', '1-100 хооронд оруулна уу');
-    return;
+  if (!name || !phone || phone.length < 8) return;
+
+  // Get the submit button to show a loading state
+  const submitBtn = document.querySelector('#buy-step-2 button.btn-primary');
+  let originalBtnText = '🎟 Эрхийн хүсэлт илгээх';
+  if (submitBtn) {
+    originalBtnText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '⏳ Илгээж байна...';
   }
 
-  const now = new Date();
-  const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  const isLocal = location.protocol === 'http:' && (
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1' ||
+    location.hostname.startsWith('192.168.') ||
+    location.hostname.startsWith('10.') ||
+    location.hostname.startsWith('172.')
+  );
+  const config = window.BOOGIIPVVZ_DB_CONFIG || {};
+  const useFirebase = config.databaseURL && !isLocal;
+  const apiGet  = isLocal ? '/api/data'  : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/data');
+  const apiSave = isLocal ? '/api/save'  : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/save');
 
-  const newRequest = {
-    id: 'REQ-' + Date.now(),
-    name: name,
-    phone: phone,
-    qty: qty,
-    price: totalPrice,
-    date: dateStr,
-    ts: now.getTime(),
-    status: 'pending'
-  };
+  fetch(apiGet)
+    .then(r => r.json())
+    .then(data => {
+      let requests = [];
+      if (data && data['boogiipvvz_requests']) {
+        try { requests = JSON.parse(data['boogiipvvz_requests']); } catch(e) {}
+      } else {
+        try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+      }
 
-  // --- SERVER-FIRST SAVE: capture to server immediately so ALL devices see it ---
-  function _saveRequestToServer(reqObj) {
-    const isLocal = location.protocol === 'http:' && (
-      location.hostname === 'localhost' ||
-      location.hostname === '127.0.0.1' ||
-      location.hostname.startsWith('192.168.') ||
-      location.hostname.startsWith('10.') ||
-      location.hostname.startsWith('172.')
-    );
-    const config = window.BOOGIIPVVZ_DB_CONFIG || {};
-    const useFirebase = config.databaseURL && !isLocal;
-    const apiGet  = isLocal ? '/api/data'  : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/data');
-    const apiSave = isLocal ? '/api/save'  : (useFirebase ? config.databaseURL.replace(/\/$/, '') + '/boogiipvvz.json' : '/api/save');
-
-    fetch(apiGet)
-      .then(r => r.json())
-      .then(data => {
-        const existing = [];
-        if (data && data['boogiipvvz_requests']) {
-          try { existing.push(...JSON.parse(data['boogiipvvz_requests'])); } catch(e) {}
+      // Find the request that is payment_approved for this phone
+      const activeRequest = requests.find(r => r.phone === phone && r.status === 'payment_approved');
+      if (!activeRequest) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
         }
-        existing.push(reqObj);
-        const payload = { 'boogiipvvz_requests': JSON.stringify(existing) };
-        return fetch(apiSave, {
-          method: useFirebase ? 'PATCH' : 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      })
-      .catch(() => {
-        // Fallback to localStorage if server unavailable
-        const local = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
-        local.push(reqObj);
-        localStorage.setItem('boogiipvvz_requests', JSON.stringify(local));
+        alert("Төлбөр баталгаажсан хүсэлт олдсонгүй.");
+        checkPaymentStatusDynamically(phone);
+        return;
+      }
+
+      // Update the request status to pending
+      const now = new Date();
+      const dateStr = now.toLocaleString('mn-MN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+
+      const updatedRequests = requests.map(r => {
+        if (r.id === activeRequest.id) {
+          return {
+            ...r,
+            name: name,
+            qty: qty,
+            price: totalPrice,
+            date: dateStr,
+            ts: now.getTime(),
+            status: 'pending'
+          };
+        }
+        return r;
       });
-  }
 
-  // Also update localStorage for immediate local display
-  const localRequests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]');
-  localRequests.push(newRequest);
-  localStorage.setItem('boogiipvvz_requests', JSON.stringify(localRequests));
+      // Save to local storage and server
+      localStorage.setItem('boogiipvvz_requests', JSON.stringify(updatedRequests));
+      const payload = { 'boogiipvvz_requests': JSON.stringify(updatedRequests) };
 
-  _saveRequestToServer(newRequest);
-
-  // Reset inputs
-  resetBuyModal();
-
-  // Show nice success notification
-  showToast('✅', 'Хүсэлт илгээгдлээ!', 'Админ төлбөрийг шалгаж байна.');
-  
-  // Custom dialog to show to user
-  alert(`🎟 Эрхийн хүсэлт амжилттай илгээгдлээ!\n\nНэр: ${name}\nУтас: ${phone}\nТоо: ${qty} ш\nНийт дүн: ${totalPrice.toLocaleString()}₮\n\nТа Хаан банкны шилжүүлгээ (Гүйлгээний утга дээр утасны дугаараа бичиж) хийсэн эсэхээ дахин нягтална уу. Админ төлбөр шалгаж зөвшөөрсний дараа эрхийн дугаарууд идэвхжих болно!`);
-
-  closeBuyModal();
+      return fetch(apiSave, {
+        method: useFirebase ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }
+        resetBuyModal();
+        showToast('✅ Эрхийн хүсэлт илгээгдлээ!', 'Админ эрх үүсгэхийг хүлээнэ үү.');
+        alert(`🎟 Эрхийн хүсэлт амжилттай илгээгдлээ!\n\nНэр: ${name}\nУтас: ${phone}\nТоо: ${qty} ш\nНийт дүн: ${totalPrice.toLocaleString()}₮\n\nАдмин тун удахгүй эрхийг тань үүсгэж идэвхжүүлэх болно.`);
+        closeBuyModal();
+      });
+    })
+    .catch(err => {
+      console.error(err);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+      alert("Хүсэлт илгээхэд алдаа гарлаа. Та дахин оролдоно уу.");
+    });
 }
 
 function checkTicket() {
@@ -4448,6 +4781,24 @@ function checkTicket() {
     }
   }
 
+  // Helper to parse JSON list safely from any format (flat array or dictionary)
+  function parseSafe(raw) {
+    if (!raw) return [];
+    try {
+      let parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      if (typeof parsed === 'string') {
+        parsed = JSON.parse(parsed);
+      }
+      if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed.value)) return parsed.value;
+      }
+      return [];
+    } catch(e) {
+      return [];
+    }
+  }
+
   // Fetch fresh data from server first, then render
   fetch(apiGet)
     .then(r => r.json())
@@ -4460,23 +4811,21 @@ function checkTicket() {
           }
         });
       }
-      let tickets = [];
-      let requests = [];
       const ticketsRaw  = (data && data['boogiipvvz_tickets'])  || localStorage.getItem('boogiipvvz_tickets')  || '[]';
       const requestsRaw = (data && data['boogiipvvz_requests']) || localStorage.getItem('boogiipvvz_requests') || '[]';
-      try { tickets  = JSON.parse(ticketsRaw);  } catch(e) {}
-      try { requests = JSON.parse(requestsRaw); } catch(e) {}
+      const tickets  = parseSafe(ticketsRaw);
+      const requests = parseSafe(requestsRaw);
       _renderResult(tickets, requests);
     })
     .catch(() => {
       // Fallback to localStorage if server unreachable
-      let tickets = [];
-      let requests = [];
-      try { tickets  = JSON.parse(localStorage.getItem('boogiipvvz_tickets')  || '[]'); } catch(e) {}
-      try { requests = JSON.parse(localStorage.getItem('boogiipvvz_requests') || '[]'); } catch(e) {}
+      const tickets  = parseSafe(localStorage.getItem('boogiipvvz_tickets'));
+      const requests = parseSafe(localStorage.getItem('boogiipvvz_requests'));
       _renderResult(tickets, requests);
     });
 }
+
+
 
 
 /* ---- TOAST ---- */
@@ -4607,24 +4956,72 @@ function applyFrontpageSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem('boogiipvvz_settings') || '{}');
     settings = { ...settings, ...saved };
+    if (settings.announcedImage && (!settings.announcedImages || settings.announcedImages.length === 0)) {
+      settings.announcedImages = [settings.announcedImage];
+    }
   } catch(e) {}
 
   const badgeTextEl = document.getElementById('hero-badge-text');
   const title1El = document.getElementById('hero-title-line1');
   const title2El = document.getElementById('hero-title-line2');
-  const announcedImgEl = document.getElementById('announced-lottery-img');
-  const announcedBadgeEl = document.getElementById('announced-lottery-badge');
   const announcedLabelEl = document.getElementById('announced-lottery-label');
 
   if (badgeTextEl) badgeTextEl.textContent = settings.heroBadgeText;
   if (title1El) title1El.textContent = settings.heroTitleLine1;
   if (title2El) title2El.textContent = settings.heroTitleLine2;
-  
-  if (announcedImgEl) announcedImgEl.src = settings.announcedImage;
-  if (announcedBadgeEl) {
-    announcedBadgeEl.innerHTML = `<span class="pulse-green"></span>${settings.announcedTitle}`;
-  }
   if (announcedLabelEl) announcedLabelEl.textContent = settings.announcedTitle;
+
+  // Set up announced lottery image slideshow or single image
+  const imageWrapper = document.querySelector('.lottery-image-wrapper');
+  if (imageWrapper) {
+    let images = [];
+    if (settings.announcedImages && settings.announcedImages.length > 0) {
+      images = settings.announcedImages;
+    } else if (settings.announcedImage) {
+      images = [settings.announcedImage];
+    } else {
+      images = ['images/hero_car_1779808185806.png'];
+    }
+
+    // Clear wrapper contents
+    imageWrapper.innerHTML = '';
+
+    // Create image elements
+    images.forEach((imgSrc, index) => {
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = settings.announcedTitle || 'Land Cruiser Prado 150';
+      img.className = 'lottery-slide-img';
+      img.style.position = 'absolute';
+      img.style.top = '0';
+      img.style.left = '0';
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      img.style.opacity = index === 0 ? '1' : '0';
+      img.style.transition = 'opacity 0.8s ease-in-out';
+      img.style.zIndex = index === 0 ? '1' : '0';
+      imageWrapper.appendChild(img);
+    });
+
+    // Recreate the badge
+    const badgeEl = document.createElement('div');
+    badgeEl.className = 'lottery-name-badge';
+    badgeEl.id = 'announced-lottery-badge';
+    badgeEl.style.zIndex = '10';
+    badgeEl.innerHTML = `<span class="pulse-green"></span>${settings.announcedTitle || 'Land cruiser Prado 150'}`;
+    imageWrapper.appendChild(badgeEl);
+
+    // Setup slideshow if multiple images
+    if (images.length > 1) {
+      setupSlideshow(imageWrapper, images.length);
+    } else {
+      if (window.slideshowIntervalId) {
+        clearInterval(window.slideshowIntervalId);
+        window.slideshowIntervalId = null;
+      }
+    }
+  }
 
   // Load hero background
   const heroBgEl = document.querySelector('.hero-bg');
@@ -4646,18 +5043,42 @@ function applyFrontpageSettings() {
 
   // Sync welcome banner card
   const welcomeTitleEl = document.getElementById('welcome-title');
+  const welcomePrizeImgEl = document.getElementById('welcome-prize-img');
+  const welcomePrizeLabelEl = document.getElementById('welcome-prize-label');
   const welcomeBannerImgEl = document.getElementById('welcome-banner-img');
+  const welcomePrizeQuestionEl = document.getElementById('welcome-prize-question');
 
   if (welcomeTitleEl && settings.heroBadgeText) {
     let dateStr = '6 САРЫН 3-НД';
-    const dateMatch = settings.heroBadgeText.match(/ЭХЛЭХ ӨДӨР:\s*([^\n]+)/i);
+    const dateMatch = settings.heroBadgeText.match(/(?:ӨДӨР|СУГАЛАА|ЭХЛЭХ):\s*([^\n]+)/i) || settings.heroBadgeText.match(/ЭХЛЭХ ӨДӨР:\s*([^\n]+)/i);
     if (dateMatch) {
       dateStr = dateMatch[1].trim() + '-НД';
     }
-    welcomeTitleEl.textContent = `"${settings.heroTitleLine1}" ЭРХ ${dateStr} ЭХЭЛНЭ!`;
+    welcomeTitleEl.textContent = `"${settings.heroTitleLine1}" СУГАЛАА ${dateStr} ЭХЭЛНЭ!`;
+  }
+  if (welcomePrizeImgEl && settings.announcedImage) {
+    welcomePrizeImgEl.src = settings.announcedImage;
+  }
+  if (welcomePrizeLabelEl && settings.announcedTitle) {
+    welcomePrizeLabelEl.textContent = settings.announcedTitle;
   }
   if (welcomeBannerImgEl && settings.welcomeBannerImage) {
     welcomeBannerImgEl.src = settings.welcomeBannerImage;
+  }
+  if (welcomePrizeQuestionEl && settings.announcedTitle) {
+    welcomePrizeQuestionEl.innerHTML = `Таны авсан эрх сугалаанд орох бөгөөд нийт 13 азтан шалгаруулах тул танд ялах магадлал маш өндөр байна!`;
+  }
+
+  // Sync showcase video
+  const customVideoEl = document.getElementById('hero-custom-video');
+  if (customVideoEl) {
+    const defaultSrc = 'images/prado.mp4';
+    const activeSrc = settings.showcaseVideo || defaultSrc;
+    if (customVideoEl.getAttribute('src') !== activeSrc) {
+      customVideoEl.src = activeSrc;
+      customVideoEl.setAttribute('src', activeSrc);
+      customVideoEl.load();
+    }
   }
 
   // Sync bank account details
@@ -4672,8 +5093,104 @@ function applyFrontpageSettings() {
   if (shopRecEl)   shopRecEl.textContent   = settings.shopRecipient;
 }
 
+window.slideshowIntervalId = null;
+function setupSlideshow(wrapper, totalSlides) {
+  if (window.slideshowIntervalId) {
+    clearInterval(window.slideshowIntervalId);
+  }
+  
+  // Create dots container
+  const dotsContainer = document.createElement('div');
+  dotsContainer.className = 'slideshow-dots';
+  dotsContainer.style.position = 'absolute';
+  dotsContainer.style.bottom = '18px';
+  dotsContainer.style.right = '14px';
+  dotsContainer.style.display = 'flex';
+  dotsContainer.style.gap = '6px';
+  dotsContainer.style.zIndex = '10';
+  
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'slideshow-dot' + (i === 0 ? ' active' : '');
+    dot.style.width = '8px';
+    dot.style.height = '8px';
+    dot.style.borderRadius = '50%';
+    dot.style.background = i === 0 ? 'var(--gold)' : 'rgba(255, 255, 255, 0.4)';
+    dot.style.cursor = 'pointer';
+    dot.style.transition = 'all 0.3s ease';
+    dot.onclick = (e) => {
+      e.stopPropagation();
+      goToSlide(i);
+    };
+    dotsContainer.appendChild(dot);
+  }
+  wrapper.appendChild(dotsContainer);
+  
+  let currentSlide = 0;
+  function goToSlide(slideIndex) {
+    currentSlide = slideIndex;
+    const slides = wrapper.querySelectorAll('img.lottery-slide-img');
+    const dots = dotsContainer.querySelectorAll('.slideshow-dot');
+    
+    slides.forEach((slide, idx) => {
+      if (idx === currentSlide) {
+        slide.style.opacity = '1';
+        slide.style.zIndex = '1';
+      } else {
+        slide.style.opacity = '0';
+        slide.style.zIndex = '0';
+      }
+    });
+    
+    dots.forEach((dot, idx) => {
+      dot.style.background = idx === currentSlide ? 'var(--gold)' : 'rgba(255, 255, 255, 0.4)';
+      if (idx === currentSlide) {
+        dot.style.transform = 'scale(1.2)';
+      } else {
+        dot.style.transform = 'scale(1)';
+      }
+    });
+  }
+  
+  window.slideshowIntervalId = setInterval(() => {
+    let nextSlide = (currentSlide + 1) % totalSlides;
+    goToSlide(nextSlide);
+  }, 4000);
+}
+
+function initHeaderLogoSwitcher() {
+  const fbLogo = document.getElementById('logo-icon-fb');
+  const jordanLogo = document.getElementById('logo-icon-jordan');
+  if (!fbLogo || !jordanLogo) return;
+  
+  let showFb = true;
+  setInterval(() => {
+    showFb = !showFb;
+    if (showFb) {
+      // Show FB (rotate to 0), Hide Jordan (rotate to 180)
+      fbLogo.style.opacity = '1';
+      fbLogo.style.transform = 'rotate(0deg) scale(1)';
+      fbLogo.style.zIndex = '2';
+      
+      jordanLogo.style.opacity = '0';
+      jordanLogo.style.transform = 'rotate(180deg) scale(0.5)';
+      jordanLogo.style.zIndex = '1';
+    } else {
+      // Hide FB (rotate to 180), Show Jordan (rotate to 360)
+      fbLogo.style.opacity = '0';
+      fbLogo.style.transform = 'rotate(180deg) scale(0.5)';
+      fbLogo.style.zIndex = '1';
+      
+      jordanLogo.style.opacity = '1';
+      jordanLogo.style.transform = 'rotate(360deg) scale(1)';
+      jordanLogo.style.zIndex = '2';
+    }
+  }, 3000);
+}
+
 // Apply settings on initial load
 applyFrontpageSettings();
+initHeaderLogoSwitcher();
 
 /* ---- LIVE STORAGE SYNC ---- */
 window.addEventListener('storage', (e) => {
@@ -4749,10 +5266,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const splash = document.getElementById('splash-screen');
     if (splash) {
       splash.classList.add('fade-out');
-      // Restore scrolling after splash screen fades out
       setTimeout(() => {
         document.body.style.overflow = '';
-      }, 600); // 600ms matches CSS transition duration
+      }, 600);
+    } else {
+      document.body.style.overflow = '';
     }
   }, 2000);
 });
@@ -5594,8 +6112,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHomepageProducts();
   updateCartBadge();
   updateChatUnreadDot();
-  
-  // Periodic polling for chat sync (fallback for cross-origin or local storage event limitations)
+
+  // Periodic polling for chat sync (fallback for local storage event limitations)
   setInterval(() => {
     const win = document.getElementById('chat-window');
     if (win && win.classList.contains('open')) {
@@ -5605,6 +6123,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 1000);
 });
+
+// Showcase Video Modal functions
+function openVideoModal() {
+  const overlay = document.getElementById('video-modal-overlay');
+  const video = document.getElementById('hero-custom-video');
+  if (overlay) overlay.classList.add('open');
+  if (video) {
+    video.play().catch(e => console.log('Autoplay blocked', e));
+    video.muted = false;
+  }
+}
+
+function closeVideoModal() {
+  const overlay = document.getElementById('video-modal-overlay');
+  const video = document.getElementById('hero-custom-video');
+  if (overlay) overlay.classList.remove('open');
+  if (video) {
+    video.pause();
+  }
+}
+
+function closeVideoModalOutside(e) {
+  if (e.target === document.getElementById('video-modal-overlay')) {
+    closeVideoModal();
+  }
+}
 
 // Close drawer or chat on Escape
 window.addEventListener('keydown', (e) => {

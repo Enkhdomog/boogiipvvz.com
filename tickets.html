@@ -652,7 +652,7 @@
   <header>
     <a href="index.html" class="logo">
       <div class="logo-icon">🎟</div>
-      <div class="logo-text">BOOGII<span>PVVZ</span></div>
+      <div class="logo-text">Боогий<span>Пүүз</span></div>
     </a>
     <a href="index.html" class="btn-back">↩ Буцах</a>
   </header>
@@ -749,7 +749,17 @@
     /* ---- CHECK TICKET LOGIC ---- */
     function getTickets() {
       try {
-        return JSON.parse(localStorage.getItem('boogiipvvz_tickets') || '[]');
+        const raw = localStorage.getItem('boogiipvvz_tickets');
+        if (!raw) return [];
+        let data = JSON.parse(raw);
+        if (typeof data === 'string') {
+          data = JSON.parse(data);
+        }
+        if (data && typeof data === 'object') {
+          if (Array.isArray(data)) return data;
+          if (Array.isArray(data.value)) return data.value;
+        }
+        return [];
       } catch(e) {
         return [];
       }
