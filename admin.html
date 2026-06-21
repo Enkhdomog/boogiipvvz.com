@@ -742,8 +742,8 @@
         <p>Хэрэглэгчдийн илгээсэн төлбөр шалгах болон эрх авах хүсэлтүүдийг эндээс хянаж удирдна уу.</p>
       </div>
 
-      <!-- Section 1: Payment Check Requests -->
-      <div class="card" style="margin-bottom: 24px; border-color: rgba(245, 200, 66, 0.2); background: linear-gradient(135deg, var(--bg2), rgba(245, 200, 66, 0.01));">
+      <!-- Section 1: Payment Check Requests (HIDDEN temporarily) -->
+      <div class="card" style="display: none; margin-bottom: 24px; border-color: rgba(245, 200, 66, 0.2); background: linear-gradient(135deg, var(--bg2), rgba(245, 200, 66, 0.01));">
         <div class="card-title" style="color: var(--gold); border-bottom-color: rgba(245, 200, 66, 0.15);">💰 Төлбөр шалгах хүсэлтүүд (payment_pending)</div>
         <div class="table-wrapper">
           <table>
@@ -3080,7 +3080,7 @@ function exportPDF() {
     </tr>`;
   });
   
-  printWindow.document.write(\`
+  printWindow.document.write(`
     <!DOCTYPE html>
     <html>
       <head>
@@ -3161,8 +3161,8 @@ function exportPDF() {
             <p>Бүх идэвхтэй эрхүүдийн жагсаалт</p>
           </div>
           <div class="meta-info">
-            Нийт эрх: <strong>\${sortedTickets.length} ш</strong><br>
-            Огноо: \${new Date().toLocaleString('mn-MN')}<br>
+            Нийт эрх: <strong>${sortedTickets.length} ш</strong><br>
+            Огноо: ${new Date().toLocaleString('mn-MN')}<br>
             Вэбсайт: <strong>boogiipvz.com</strong>
           </div>
         </div>
@@ -3176,7 +3176,7 @@ function exportPDF() {
             </tr>
           </thead>
           <tbody>
-            \${tableRows}
+            ${tableRows}
           </tbody>
         </table>
         <script>
@@ -3189,9 +3189,9 @@ function exportPDF() {
         <\/script>
       </body>
     </html>
-  \`);
+  `);
   printWindow.document.close();
-  showToast('📥', 'PDF хэвлэх цонх нээгдлээ', \`\${tickets.length} мөр\`);
+  showToast('📥', 'PDF хэвлэх цонх нээгдлээ', `${tickets.length} мөр`);
 }
 
 /* =====================================================================
