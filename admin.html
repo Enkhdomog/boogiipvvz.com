@@ -1231,7 +1231,7 @@
             </div>
             <div>
               <label class="form-label">Нүүр хуудасны Гарчиг - Мөр 2 🔐 (Цоожлогдсон)</label>
-              <input class="form-input" type="text" id="settings-hero-title2" readonly disabled style="background: rgba(255,255,255,0.02); color: var(--text-muted); cursor: not-allowed; border-color: rgba(255,255,255,0.05);" placeholder="ЭХЭЛЛЭЭ"/>
+              <input class="form-input" type="text" id="settings-hero-title2" readonly disabled style="background: rgba(255,255,255,0.02); color: var(--text-muted); cursor: not-allowed; border-color: rgba(255,255,255,0.05);" placeholder="ИДЭВХТЭЙ"/>
             </div>
             <div>
               <label class="form-label">Зарлагдсан эрхны нэр (Зарын гарчиг)</label>
@@ -1705,7 +1705,7 @@ function saveSettingsUnified(section) {
   const announcedTitle = document.getElementById('settings-announced-title');
   if (heroBadge) settings.heroBadgeText = heroBadge.value.trim() || 'BIG-13 ЭРХ ЭХЛЭХ ӨДӨР: 6 САРЫН 3';
   if (heroTitle1) settings.heroTitleLine1 = heroTitle1.value.trim() || 'BIG 13';
-  if (heroTitle2) settings.heroTitleLine2 = 'ЭХЭЛЛЭЭ';
+  if (heroTitle2) settings.heroTitleLine2 = 'ИДЭВХТЭЙ';
   if (announcedTitle) settings.announcedTitle = announcedTitle.value.trim() || 'Land cruiser Prado 150';
   
   const saveToStorage = () => {
