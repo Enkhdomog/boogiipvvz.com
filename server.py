@@ -131,54 +131,90 @@ def merge_db_objects(local_db, fb_db):
         else:
             if k == 'boogiipvvz_tickets':
                 merged[k] = merge_json_lists(val_local, val_fb, 'number')
-            elif k in ('boogiipvvz_requests', 'boogiipvvz_shop_orders', 'boogiipvvz_live_chats'):
+            elif k in ('boogiipvvz_requests', 'boogiipvvz_shop_orders', 'boogiipvvz_live_chats', 'boogiipvvz_spin_winners'):
                 merged[k] = merge_json_lists(val_local, val_fb, 'id')
-            elif k == 'boogiipvvz_settings':
+            elif k in ('boogiipvvz_settings', 'boogiipvvz_spins'):
                 merged[k] = merge_json_dicts(val_local, val_fb)
             else:
                 merged[k] = val_local if val_local else val_fb
     return merged
 
-def sync_with_firebase_now():
-    try:
-        import urllib.request
-        fb_url = "https://boogiipvvz-default-rtdb.asia-southeast1.firebasedatabase.app/boogiipvvz.json"
-        req = urllib.request.Request(fb_url, method="GET")
-        with urllib.request.urlopen(req, timeout=15) as response:
-            fb_data = json.loads(response.read().decode('utf-8'))
+_db_lock = threading.Lock()
+import queue
+sync_queue = queue.Queue()
+
+def trigger_firebase_sync():
+    sync_queue.put(True)
+
+def firebase_sync_worker():
+    import urllib.request
+    import time
+    fb_url = "https://boogiipvvz-default-rtdb.asia-southeast1.firebasedatabase.app/boogiipvvz.json"
+    
+    while True:
+        try:
+            # Wait for a sync request
+            sync_queue.get()
             
-        if not fb_data or not isinstance(fb_data, dict):
-            return
+            # Coalesce multiple sync requests into one (wait 0.2s and drain queue)
+            time.sleep(0.2)
+            while not sync_queue.empty():
+                try:
+                    sync_queue.get_nowait()
+                except queue.Empty:
+                    break
             
-        with _db_lock:
-            local_db = read_db()
-            merged_db = merge_db_objects(local_db, fb_data)
-            
-            if merged_db != local_db or merged_db != fb_data:
-                # Save locally
-                with open(DB_FILE, 'w', encoding='utf-8') as f:
-                    json.dump(merged_db, f, ensure_ascii=False, indent=2)
+            # 1. Fetch data from Firebase (no lock)
+            req = urllib.request.Request(fb_url, method="GET")
+            with urllib.request.urlopen(req, timeout=10) as response:
+                fb_data = json.loads(response.read().decode('utf-8'))
                 
-                # Push back to Firebase
-                data_bytes = json.dumps(merged_db, ensure_ascii=False).encode("utf-8")
+            if not fb_data or not isinstance(fb_data, dict):
+                continue
+                
+            # 2. Acquire lock, merge and write locally
+            data_bytes = None
+            with _db_lock:
+                local_db = read_db()
+                merged_db = merge_db_objects(local_db, fb_data)
+                
+                # If local file needs updating
+                if merged_db != local_db:
+                    write_db(merged_db)
+                    
+                # If Firebase needs updating
+                if merged_db != fb_data:
+                    data_bytes = json.dumps(merged_db, ensure_ascii=False).encode("utf-8")
+            
+            # 3. PUT back to Firebase (no lock!)
+            if data_bytes is not None:
                 req_put = urllib.request.Request(fb_url, data=data_bytes, method="PUT")
                 req_put.add_header("Content-Type", "application/json")
-                with urllib.request.urlopen(req_put, timeout=15) as resp:
+                with urllib.request.urlopen(req_put, timeout=10) as resp:
                     pass
-    except Exception as e:
-        print(f"Error in sync_with_firebase_now: {e}", file=sys.stderr)
+        except Exception as e:
+            print(f"Error in firebase_sync_worker: {e}", file=sys.stderr)
+        finally:
+            try:
+                sync_queue.task_done()
+            except:
+                pass
 
 def start_periodic_sync():
-    def sync_loop():
+    # Start the worker thread
+    threading.Thread(target=firebase_sync_worker, daemon=True).start()
+    
+    # Start the periodic trigger loop
+    def trigger_loop():
         import time
-        sync_with_firebase_now()
+        # Initial sync trigger
+        trigger_firebase_sync()
         while True:
-            time.sleep(10)
-            sync_with_firebase_now()
+            time.sleep(15)
+            trigger_firebase_sync()
+            
+    threading.Thread(target=trigger_loop, daemon=True).start()
 
-    threading.Thread(target=sync_loop, daemon=True).start()
-
-_db_lock = threading.Lock()
 
 class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -224,7 +260,7 @@ class BoogiiHandler(http.server.SimpleHTTPRequestHandler):
                         else:
                             db[k] = v
                     write_db(db)
-                threading.Thread(target=sync_with_firebase_now, daemon=True).start()
+                trigger_firebase_sync()
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json')
                 self.add_cors_headers()

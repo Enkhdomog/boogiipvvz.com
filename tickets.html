@@ -370,20 +370,78 @@
       color: var(--gold);
       border-radius: 10px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 1.15rem;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);
       letter-spacing: 0.5px;
       transition: all 0.2s;
+      padding: 6px;
+    }
+    .ticket-num-badge .num {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .ticket-num-badge .badge-label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.8;
     }
     .ticket-num-badge:hover {
       transform: scale(1.05);
       border-color: var(--gold);
       box-shadow: 0 0 15px rgba(245,200,66,0.3);
     }
+
+    /* BIG-14 Promo Card */
+    .big14-promo-card {
+      margin-top: 20px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(79, 172, 254, 0.02));
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.05);
+      z-index: 12;
+      position: relative;
+    }
+    .big14-promo-card h4 {
+      color: #00f2fe;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .big14-promo-card p {
+      font-size: 0.85rem;
+      color: #8888AA;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .big14-promo-card p strong {
+      color: #00f2fe;
+    }
+
+    /* BIG-14 Blue Badge style */
+    .ticket-num-badge.big14 {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(79, 172, 254, 0.05));
+      border: 1px solid rgba(0, 242, 254, 0.4);
+      color: #00f2fe;
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+      box-shadow: 0 4px 12px rgba(0, 242, 254, 0.15);
+    }
+    .ticket-num-badge.big14:hover {
+      transform: scale(1.05);
+      border-color: #00f2fe;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+
 
     .ticket-footer {
       padding: 16px 28px 24px;
@@ -527,7 +585,9 @@
       'boogiipvvz_requests',
       'boogiipvvz_shop_orders',
       'boogiipvvz_live_chats',
-      'boogiipvvz_pw'
+      'boogiipvvz_pw',
+      'boogiipvvz_spins',
+      'boogiipvvz_spin_winners'
     ];
     return allowed.includes(key);
   }
@@ -819,7 +879,39 @@
       const pricePerTicket = 50000; // 50,000₮ per ticket
       const totalAmount = userTickets.length * pricePerTicket;
       
-      const badgesHtml = userTickets.map(t => `<div class="ticket-num-badge">${t.number}</div>`).join('');
+      const badgesHtml = userTickets.map(t => `
+        <div class="ticket-num-badge" title="BIG-13 Суглааны эрх">
+          <span class="num">${t.number}</span>
+          <span class="badge-label" style="color: var(--gold-light);">BIG-13</span>
+        </div>
+      `).join('');
+
+      // Filter promo tickets for BIG-14 (range 2738 to 7489)
+      const promoTickets = userTickets.filter(t => {
+        if (!t.number) return false;
+        const num = parseInt(t.number);
+        return !isNaN(num) && num >= 2738 && num <= 7489;
+      });
+
+      let promoCardHtml = '';
+      if (promoTickets.length > 0) {
+        const big14BadgesHtml = promoTickets.map(t => `
+          <div class="ticket-num-badge big14" title="BIG-14 Суглааны үнэгүй эрх">
+            <span class="num">${t.number}</span>
+            <span class="badge-label" style="color: #00f2fe;">BIG-14</span>
+          </div>
+        `).join('');
+
+        promoCardHtml = `
+          <div class="big14-promo-card">
+            <h4>🎁 BIG-14 Суглааны Урамшууллын Эрх</h4>
+            <p>Танд BIG-14 суглааны <strong>${promoTickets.length}</strong> урамшууллын эрх байна:</p>
+            <div class="ticket-grid" style="margin-top: 10px;">
+              ${big14BadgesHtml}
+            </div>
+          </div>
+        `;
+      }
       
       area.innerHTML = `
         <div class="ticket-card">
@@ -846,11 +938,13 @@
               </div>
             </div>
             
-            <div class="ticket-numbers-title">🎫 Таны эрхийн дугаарууд:</div>
+            <div class="ticket-numbers-title">🎫 Таны эрхийн дугаарууд (BIG-13):</div>
             <div class="ticket-grid">
               ${badgesHtml}
             </div>
+            ${promoCardHtml}
           </div>
+
           
           <div class="ticket-footer">
             <p>Бүртгэгдсэн огноо: <span>📅 ${lastDate}</span></p>

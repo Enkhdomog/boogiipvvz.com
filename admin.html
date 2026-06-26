@@ -469,7 +469,9 @@
       'boogiipvvz_requests',
       'boogiipvvz_shop_orders',
       'boogiipvvz_live_chats',
-      'boogiipvvz_pw'
+      'boogiipvvz_pw',
+      'boogiipvvz_spins',
+      'boogiipvvz_spin_winners'
     ];
     return allowed.includes(key);
   }
@@ -493,15 +495,24 @@
     return Promise.resolve();
   }
 
+  const isSaving = {};
+
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
     if (shouldSync(key)) {
       lastWriteTime[key] = Date.now();
+      isSaving[key] = (isSaving[key] || 0) + 1;
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [key]: value })
-      }).catch(() => {});
+      })
+      .then(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      })
+      .catch(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      });
     }
   };
 
@@ -509,11 +520,18 @@
     _origRemoveItem(key);
     if (shouldSync(key)) {
       lastWriteTime[key] = Date.now();
+      isSaving[key] = (isSaving[key] || 0) + 1;
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [key]: null })
-      }).catch(() => {});
+      })
+      .then(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      })
+      .catch(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      });
     }
   };
 
@@ -522,8 +540,12 @@
     if (data) {
       Object.keys(data).forEach(k => {
         if (shouldSync(k)) {
+          // If we are currently saving this key, do not let server overwrite it
+          if (isSaving[k] > 0) {
+            return;
+          }
           // Guard against stale server data overwriting recent local updates
-          if (Date.now() - (lastWriteTime[k] || 0) < 5000) {
+          if (Date.now() - (lastWriteTime[k] || 0) < 15000) {
             return;
           }
           if (_origGetItem(k) !== data[k]) {
@@ -666,6 +688,9 @@
     <div class="nav-item" onclick="showPage('chat')" id="nav-chat">
       <span class="nav-icon">💬</span> Чатууд <span class="badge badge-red" id="chat-badge" style="margin-left:auto;display:none;background:var(--red);border-color:var(--red-dark);color:white;">0</span>
     </div>
+    <div class="nav-item" onclick="showPage('spins')" id="nav-spins">
+      <span class="nav-icon">🎁</span> Азын хүрд
+    </div>
     <div class="nav-item" onclick="showPage('settings')" id="nav-settings">
       <span class="nav-icon">⚙️</span> Тохиргоо
     </div>
@@ -704,6 +729,10 @@
         <div class="stat-card" style="--accent: linear-gradient(90deg,#60a5fa,#818cf8)">
           <div class="stat-num" style="color:#60a5fa" id="dash-phones">0</div>
           <div class="stat-lbl">Давхардаагүй утас</div>
+        </div>
+        <div class="stat-card" style="--accent: linear-gradient(90deg,#00f2fe,#4facfe)">
+          <div class="stat-num" style="color:#00f2fe" id="dash-big14">0</div>
+          <div class="stat-lbl">BIG-14 Урамшууллын эрх</div>
         </div>
         <div class="stat-card" style="--accent: linear-gradient(90deg,var(--red-light),var(--red-dark))">
           <div class="stat-num" style="color:var(--red-light)" id="dash-limit">00</div>
@@ -897,14 +926,20 @@
           <div class="search-box">
             <input class="form-input" type="text" id="search-input" placeholder="Утас эсвэл дугаараар хайх..." oninput="renderAllTickets()"/>
           </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <div id="table-recent-badge" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2); color: var(--green); padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; height: 38px; box-sizing: border-box;">
+              <span>🎟 Сүүлд:</span>
+              <strong id="table-recent-nums" style="cursor: help;">...</strong>
+            </div>
             <button class="btn-outline" onclick="exportCSV()">📥 CSV татах</button>
             <button class="btn-outline" onclick="exportPDF()">📄 PDF татах</button>
             <button class="btn-red" onclick="confirmClearAll()">🗑 Бүгдийг устгах</button>
+          </div>
         </div>
         <div class="table-wrapper">
           <table>
             <thead>
-              <tr><th>#</th><th>Эрхийн дугаар</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Дүн</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
+              <tr><th>#</th><th>Эрхийн дугаар</th><th>Утасны дугаар</th><th>Хэрэглэгчийн нэр</th><th>Дүн</th><th>Урамшуулал (BIG-14)</th><th>Огноо / Цаг</th><th>Үйлдэл</th></tr>
             </thead>
             <tbody id="all-tickets-tbody"></tbody>
           </table>
@@ -1037,6 +1072,57 @@
       </div>
     </div>
 
+    <!-- SPINS -->
+    <div class="page" id="page-spins">
+      <div class="page-header">
+        <h2>🎁 Азын Хүрдний Азтанууд</h2>
+        <p>Хүрд эргүүлж бэлэг хожсон хэрэглэгчдийн жагсаалт</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🎁</div>
+          <div class="stat-info">
+            <div class="stat-label">Нийт Азтанууд</div>
+            <div class="stat-value" id="spin-winners-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-info">
+            <div class="stat-label">Хүлээгдэж буй</div>
+            <div class="stat-value text-yellow" id="spin-pending-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-label">Олгосон шагнал</div>
+            <div class="stat-value text-green" id="spin-claimed-count">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Утас</th>
+                <th>Хожсон шагнал</th>
+                <th>Огноо</th>
+                <th>Төлөв</th>
+                <th>Үйлдэл</th>
+              </tr>
+            </thead>
+            <tbody id="spins-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- SETTINGS -->
     <div class="page" id="page-settings">
       <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1141,8 +1227,8 @@
               <input class="form-input" type="text" id="settings-hero-title1" placeholder="Жишээ: BIG 13"/>
             </div>
             <div>
-              <label class="form-label">Нүүр хуудасны Гарчиг - Мөр 2</label>
-              <input class="form-input" type="text" id="settings-hero-title2" placeholder="Жишээ: ЭРХ"/>
+              <label class="form-label">Нүүр хуудасны Гарчиг - Мөр 2 🔐 (Цоожлогдсон)</label>
+              <input class="form-input" type="text" id="settings-hero-title2" readonly disabled style="background: rgba(255,255,255,0.02); color: var(--text-muted); cursor: not-allowed; border-color: rgba(255,255,255,0.05);" placeholder="ЭХЭЛЛЭЭ"/>
             </div>
             <div>
               <label class="form-label">Зарлагдсан эрхны нэр (Зарын гарчиг)</label>
@@ -1375,9 +1461,9 @@ function getSettings() {
     totalLimit: 0,
     countdownTarget: '2026-06-15T00:00',
     countdownEnabled: true,
-    heroBadgeText: 'BIG-13 ЭРХ ЭХЛЭХ ӨДӨР: 6 САРЫН 3',
+    heroBadgeText: 'ИДЭВХТЭЙ -',
     heroTitleLine1: 'BIG 13',
-    heroTitleLine2: 'ЭРХ',
+    heroTitleLine2: 'ИДЭВХТЭЙ',
     announcedTitle: 'Land cruiser Prado 150',
     announcedImage: 'images/hero_car_1779808185806.png',
     announcedImages: ['images/hero_car_1779808185806.png'],
@@ -1616,7 +1702,7 @@ function saveSettingsUnified(section) {
   const announcedTitle = document.getElementById('settings-announced-title');
   if (heroBadge) settings.heroBadgeText = heroBadge.value.trim() || 'BIG-13 ЭРХ ЭХЛЭХ ӨДӨР: 6 САРЫН 3';
   if (heroTitle1) settings.heroTitleLine1 = heroTitle1.value.trim() || 'BIG 13';
-  if (heroTitle2) settings.heroTitleLine2 = heroTitle2.value.trim() || 'ЭРХ';
+  if (heroTitle2) settings.heroTitleLine2 = 'ЭХЭЛЛЭЭ';
   if (announcedTitle) settings.announcedTitle = announcedTitle.value.trim() || 'Land cruiser Prado 150';
   
   const saveToStorage = () => {
@@ -2639,11 +2725,135 @@ function refreshAll() {
   updateShopOrderBadge();
   updateChatBadge();
   updateLastRegisteredBadge();
+  renderSpins();
   
   const chatPage = document.getElementById('page-chat');
   if (chatPage && chatPage.classList.contains('active')) {
     renderAdminChat();
   }
+}
+
+/* =====================================================================
+   LUCKY SPIN WINNERS MANAGEMENT
+===================================================================== */
+function getSpinWinners() {
+  try {
+    const raw = localStorage.getItem('boogiipvvz_spin_winners');
+    if (!raw) return [];
+    let data = JSON.parse(raw);
+    if (typeof data === 'string') {
+      data = JSON.parse(data);
+    }
+    if (data && typeof data === 'object') {
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data.value)) return data.value;
+    }
+    return [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveSpinWinners(winners) {
+  localStorage.setItem('boogiipvvz_spin_winners', JSON.stringify(winners));
+}
+
+function renderSpins() {
+  const winners = getSpinWinners();
+  
+  // Update stats
+  const total = winners.length;
+  const pending = winners.filter(w => w.status === 'pending').length;
+  const claimed = winners.filter(w => w.status === 'claimed').length;
+  
+  const elTotal = document.getElementById('spin-winners-count');
+  const elPending = document.getElementById('spin-pending-count');
+  const elClaimed = document.getElementById('spin-claimed-count');
+  
+  if (elTotal) elTotal.textContent = total.toLocaleString();
+  if (elPending) elPending.textContent = pending.toLocaleString();
+  if (elClaimed) elClaimed.textContent = claimed.toLocaleString();
+  
+  const tableBody = document.getElementById('spins-table-body');
+  if (!tableBody) return;
+  
+  if (winners.length === 0) {
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align:center; color:var(--text-muted); padding:30px 10px;">
+          🎁 Одоогоор азын хүрдний азтан бүртгэгдээгүй байна.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+  
+  // Render list (newest first)
+  let html = '';
+  const sorted = [...winners].reverse();
+  
+  sorted.forEach(w => {
+    const statusBadge = w.status === 'claimed' 
+      ? `<span class="badge badge-green">Олгосон</span>` 
+      : `<span class="badge badge-gold">Хүлээгдэж буй</span>`;
+      
+    const actionBtn = w.status === 'pending'
+      ? `<button class="btn-gold" style="padding:6px 12px; font-size:0.8rem; width:auto; box-shadow:none; background:linear-gradient(135deg, var(--green), var(--green-dark)); color:#07070A; border-color:var(--green);" onclick="toggleSpinWinnerStatus('${w.id}')">✅ Олгох</button>`
+      : `<button class="btn-outline" style="padding:6px 12px; font-size:0.8rem; width:auto; box-shadow:none; height:auto; border-color:#555; color:#aaa;" onclick="toggleSpinWinnerStatus('${w.id}')">🔄 Буцаах</button>`;
+      
+    const deleteBtn = `<button class="btn-red" style="padding:6px 12px; font-size:0.8rem; width:auto; box-shadow:none; margin-left:8px;" onclick="deleteSpinWinner('${w.id}')">🗑 Устгах</button>`;
+    
+    html += `
+      <tr>
+        <td><strong>${w.phone}</strong></td>
+        <td><span style="color:var(--gold); font-weight:700;">${w.prize}</span></td>
+        <td>${w.date}</td>
+        <td>${statusBadge}</td>
+        <td>
+          <div style="display:flex; align-items:center;">
+            ${actionBtn}
+            ${deleteBtn}
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+  
+  tableBody.innerHTML = html;
+}
+
+function toggleSpinWinnerStatus(id) {
+  const winners = getSpinWinners();
+  const index = winners.findIndex(w => w.id === id);
+  if (index === -1) return;
+  
+  const currentStatus = winners[index].status;
+  winners[index].status = currentStatus === 'claimed' ? 'pending' : 'claimed';
+  saveSpinWinners(winners);
+  
+  showToast('💾', 'Төлөв шинэчлэгдлээ', `${winners[index].phone} — ${winners[index].prize}`);
+  refreshAll();
+}
+
+function deleteSpinWinner(id) {
+  openConfirm(
+    'Азтан устгах уу?',
+    'Сонгосон азтаны хожлыг устгах уу? Энэ үйлдэл буцахгүй.',
+    () => {
+      const winners = getSpinWinners();
+      const index = winners.findIndex(w => w.id === id);
+      if (index === -1) return;
+      
+      const phone = winners[index].phone;
+      winners.splice(index, 1);
+      saveSpinWinners(winners);
+      
+      showToast('🗑', 'Азтан устгагдлаа', phone);
+      refreshAll();
+    },
+    'Устгах',
+    'danger'
+  );
 }
 
 function renderDashboard() {
@@ -2660,6 +2870,18 @@ function renderDashboard() {
   document.getElementById('dash-today').textContent  = todayCount;
   document.getElementById('dash-phones').textContent = uniquePhones;
   document.getElementById('dash-requests').textContent = pendingRequests.length;
+
+  // Calculate BIG-14 promo count (range 2738 to 7489)
+  const big14Count = tickets.filter(t => {
+    if (!t.number) return false;
+    const num = parseInt(t.number);
+    return !isNaN(num) && num >= 2738 && num <= 7489;
+  }).length;
+  
+  const dashBig14El = document.getElementById('dash-big14');
+  if (dashBig14El) {
+    dashBig14El.textContent = big14Count.toLocaleString();
+  }
 
   const settings = getSettings();
   const dashLimitEl = document.getElementById('dash-limit');
@@ -2780,6 +3002,20 @@ function updateLastRegisteredBadge() {
       badge.innerHTML = `🎟 Сүүлийн дугаар: <strong>#${max}</strong>`;
     } else {
       badge.innerHTML = `🎟 Сүүлийн дугаар: <strong>Байхгүй</strong>`;
+    }
+  }
+
+  // Update table-recent-nums
+  const el = document.getElementById('table-recent-nums');
+  if (el) {
+    if (tickets.length === 0) {
+      el.textContent = 'Байхгүй';
+      el.title = '';
+    } else {
+      const sorted = [...tickets].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const recentItems = sorted.slice(0, 5);
+      el.textContent = recentItems.map(t => '#' + t.number).join(', ');
+      el.title = recentItems.map(t => `#${t.number} (${t.phone || 'Утасгүй'}) - ${t.name || 'Нэргүй'}`).join('\n');
     }
   }
 }
@@ -2930,24 +3166,33 @@ function renderAllTickets() {
 
   const tbody = document.getElementById('all-tickets-tbody');
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">🔍</div><p>Олдсонгүй</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">🔍</div><p>Олдсонгүй</p></div></td></tr>`;
     return;
   }
 
   const startIndex = (ticketsCurrentPage - 1) * ticketsPageSize;
   const pageItems = filtered.slice(startIndex, startIndex + ticketsPageSize);
 
-  tbody.innerHTML = pageItems.map((t, i) => `
-    <tr>
-      <td class="text-muted text-sm">${startIndex + i + 1}</td>
-      <td><span class="ticket-num">${t.number}</span></td>
-      <td>📱 <strong>${t.phone}</strong></td>
-      <td>👤 ${t.name || t.phone || '—'}</td>
-      <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
-      <td><span class="text-muted text-sm">${t.date}</span></td>
-      <td><button class="del-btn" onclick="deleteSingle('${t.number}')">🗑</button></td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = pageItems.map((t, i) => {
+    const num = parseInt(t.number);
+    const isPromo = !isNaN(num) && num >= 2738 && num <= 7489;
+    const promoBadge = isPromo 
+      ? `<span style="background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.2); color: #00f2fe; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">🎁 BIG-14 (+1 эрх)</span>`
+      : `<span style="color: var(--text-muted); font-size: 0.75rem;">—</span>`;
+
+    return `
+      <tr>
+        <td class="text-muted text-sm">${startIndex + i + 1}</td>
+        <td><span class="ticket-num">${t.number}</span></td>
+        <td>📱 <strong>${t.phone}</strong></td>
+        <td>👤 ${t.name || t.phone || '—'}</td>
+        <td><span style="color:var(--green);font-weight:700;">50,000₮</span></td>
+        <td>${promoBadge}</td>
+        <td><span class="text-muted text-sm">${t.date}</span></td>
+        <td><button class="del-btn" onclick="deleteSingle('${t.number}')">🗑</button></td>
+      </tr>
+    `;
+  }).join('');
 }
 
 /* =====================================================================

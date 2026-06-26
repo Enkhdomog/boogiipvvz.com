@@ -5,8 +5,8 @@
   <script src="db-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="format-detection" content="telephone=no" />
-  <title>BOOGIIPVVZ — BIG 13 ЭРХ</title>
-  <meta name="description" content="BOOGIIPVVZ — BIG-13 эрх эхэллээ. Эрхэнд оролцож, хүслийн хүлгийг эзэмш!" />
+  <title>BOOGIIPVVZ — BIG 13 ИДЭВХТЭЙ</title>
+  <meta name="description" content="BOOGIIPVVZ — BIG-13 эрх идэвхтэй. Эрхэнд оролцож, хүслийн хүлгийг эзэмш!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Roboto:wght@700;900&display=swap" rel="stylesheet" />
@@ -2323,6 +2323,229 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* --- LUCKY SPIN STYLE --- */
+    .spin-fab {
+      position: fixed;
+      bottom: 140px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F5C842, #6A0DAD);
+      box-shadow: 0 0 20px rgba(106, 13, 173, 0.4), 0 4px 20px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.8);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s, box-shadow 0.3s;
+    }
+    .spin-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .spin-fab.visible:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(245, 200, 66, 0.6), 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .spin-fab.visible:active {
+      transform: scale(0.95);
+    }
+    .spin-fab .icon {
+      font-size: 1.4rem;
+      animation: spinFabPulse 2s ease-in-out infinite;
+    }
+    @keyframes spinFabPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(106, 13, 173, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(245, 200, 66, 0.7), 0 0 0 8px rgba(245, 200, 66, 0.1); }
+    }
+
+    /* Lucky Spin Modal */
+    .spin-modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1100;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .spin-modal-overlay.open {
+      opacity: 1; pointer-events: auto;
+    }
+    .spin-modal {
+      background: rgba(26, 12, 36, 0.95); /* Deep purple background */
+      border: 1px solid rgba(245, 200, 66, 0.3);
+      border-radius: 24px;
+      width: 90%;
+      max-width: 480px;
+      padding: 30px 24px;
+      box-shadow: 0 15px 50px rgba(106, 13, 173, 0.3);
+      position: relative;
+      transform: translateY(20px) scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      /* Swirly background effect */
+      background-image: radial-gradient(circle at center, rgba(106, 13, 173, 0.15) 0%, rgba(26, 12, 36, 0.95) 70%);
+      overflow: hidden;
+    }
+    .spin-modal-overlay.open .spin-modal {
+      transform: translateY(0) scale(1);
+    }
+    .spin-modal-close {
+      position: absolute;
+      top: 15px; right: 15px;
+      background: none; border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem; cursor: pointer;
+      transition: color 0.2s;
+      z-index: 10;
+    }
+    .spin-modal-close:hover { color: var(--gold); }
+    .spin-modal-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--gold);
+      text-shadow: 0 0 15px rgba(245, 200, 66, 0.4);
+      margin-bottom: 8px;
+    }
+    .spin-modal-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    
+    /* Input & Validate Area */
+    .spin-auth-area {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .spin-input-group {
+      display: flex;
+      width: 100%;
+      max-width: 320px;
+      gap: 8px;
+    }
+    .spin-input {
+      flex: 1;
+      height: 44px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: white;
+      padding: 0 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .spin-input:focus { border-color: var(--gold); }
+    .spin-btn-check {
+      height: 44px;
+      padding: 0 20px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border: none;
+      border-radius: 8px;
+      color: black;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .spin-btn-check:hover { transform: scale(1.03); }
+    .spin-btn-check:active { transform: scale(0.98); }
+    .spin-status-msg {
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 20px;
+    }
+    
+    /* Canvas Container */
+    .wheel-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 20px;
+      display: none; /* hidden until phone checked */
+    }
+    .wheel-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    
+    /* Spin Hub Button in the middle */
+    .wheel-spin-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe082 0%, #c8960c 80%, #f5c842 100%);
+      border: 3px solid #1a0c24;
+      box-shadow: 0 0 12px rgba(245, 200, 66, 0.8);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.7rem;
+      color: #1a0c24;
+      z-index: 5;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wheel-spin-btn:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 0 20px rgba(245, 200, 66, 1);
+    }
+    .wheel-spin-btn:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    .wheel-spin-btn.disabled {
+      background: #444 !important;
+      color: #888 !important;
+      border-color: #222 !important;
+      box-shadow: none !important;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Pointer indicating selected slice */
+    .wheel-pointer {
+      position: absolute;
+      top: 50%;
+      right: -12px;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-right: 25px solid #6A0DAD; /* Purple pointer pointing left */
+      z-index: 10;
+      filter: drop-shadow(-2px 0 5px rgba(245, 200, 66, 0.8));
+    }
+    
+    /* Confetti animation */
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(350px) rotate(720deg); opacity: 0; }
+    }
+    .confetti-particle {
+      position: absolute;
+      z-index: 100;
+      pointer-events: none;
+      animation: confettiFall 2.5s linear forwards;
+    }
   </style>
 
 <script>
@@ -2349,7 +2572,9 @@
       'boogiipvvz_requests',
       'boogiipvvz_shop_orders',
       'boogiipvvz_live_chats',
-      'boogiipvvz_pw'
+      'boogiipvvz_pw',
+      'boogiipvvz_spins',
+      'boogiipvvz_spin_winners'
     ];
     return allowed.includes(key);
   }
@@ -2372,16 +2597,25 @@
     }
   }
 
+  const isSaving = {};
+
   // Intercept writes → also save to server
   localStorage.setItem = function(key, value) {
     _origSetItem(key, value);
     if (shouldSync(key)) {
       lastWriteTime[key] = Date.now();
+      isSaving[key] = (isSaving[key] || 0) + 1;
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [key]: value })
-      }).catch(() => {});
+      })
+      .then(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      })
+      .catch(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      });
     }
   };
 
@@ -2389,11 +2623,18 @@
     _origRemoveItem(key);
     if (shouldSync(key)) {
       lastWriteTime[key] = Date.now();
+      isSaving[key] = (isSaving[key] || 0) + 1;
       fetch(apiSave, {
         method: useFirebase ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [key]: null })
-      }).catch(() => {});
+      })
+      .then(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      })
+      .catch(() => {
+        isSaving[key] = Math.max(0, isSaving[key] - 1);
+      });
     }
   };
 
@@ -2402,8 +2643,12 @@
     if (data) {
       Object.keys(data).forEach(k => {
         if (shouldSync(k)) {
+          // If we are currently saving this key, do not let server overwrite it
+          if (isSaving[k] > 0) {
+            return;
+          }
           // Guard against stale server data overwriting recent local updates
-          if (Date.now() - (lastWriteTime[k] || 0) < 5000) {
+          if (Date.now() - (lastWriteTime[k] || 0) < 15000) {
             return;
           }
           if (_origGetItem(k) !== data[k]) {
@@ -2421,6 +2666,7 @@
     if (typeof applyFrontpageSettings === 'function') applyFrontpageSettings();
     if (typeof updateStatsAndTicker === 'function') updateStatsAndTicker();
     if (typeof updateCountdown === 'function') updateCountdown();
+    if (typeof window.updateSpinUI === 'function') window.updateSpinUI();
     const win = document.getElementById('chat-window');
     if (win && win.classList.contains('open') && typeof renderChatWindow === 'function') renderChatWindow();
     else if (typeof updateChatUnreadDot === 'function') updateChatUnreadDot();
@@ -3269,7 +3515,36 @@
   </div>
 </footer>
 
-<!-- FLOATING ACTION BUTTON REMOVED -->
+<!-- ============================================================
+     LUCKY SPIN BUTTON & MODAL (TEMPORARILY DISABLED)
+============================================================ -->
+<!--
+<div class="spin-fab" id="spin-fab-btn" onclick="openSpinModal()">
+  <span class="icon">🎁</span>
+</div>
+-->
+
+<div class="spin-modal-overlay" id="spin-modal-overlay" onclick="closeSpinModalOutside(event)">
+  <div class="spin-modal" id="spin-modal">
+    <button class="spin-modal-close" onclick="closeSpinModal()">✕</button>
+    <div class="spin-modal-title">🎁 Азын хүрд</div>
+    <div class="spin-modal-desc">Утасны дугаараа оруулан суглаанд авсан эрхийн тоогоороо хүрд эргүүлж, бэлэг хожоорой!</div>
+    
+    <div class="spin-auth-area">
+      <div class="spin-input-group">
+        <input type="tel" id="spin-phone-input" class="spin-input" placeholder="Утасны дугаараа оруулна уу" onkeyup="if(event.key==='Enter') verifySpinEligibility()"/>
+        <button class="spin-btn-check" onclick="verifySpinEligibility()">Шалгах</button>
+      </div>
+      <div class="spin-status-msg" id="spin-status-msg"></div>
+    </div>
+    
+    <div class="wheel-container" id="wheel-container">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheel-canvas" class="wheel-canvas" width="280" height="280"></canvas>
+      <div class="wheel-spin-btn" id="wheel-spin-btn" onclick="startSpinning()">SPIN</div>
+    </div>
+  </div>
+</div>
 
 <!-- ============================================================
      TOAST CONTAINER
@@ -3467,6 +3742,17 @@
       <div id="modal-result-icon" style="font-size:2.5rem;margin-bottom:8px"></div>
       <div id="modal-result-text"></div>
     </div>
+    
+    <!-- Progress display in modal -->
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border); text-align: left;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px; font-weight: 600; color: var(--text-muted);">
+        <span>📊 Одоогийн дүүргэлт:</span>
+        <span id="modal-progress-pct" style="color: var(--gold);">0%</span>
+      </div>
+      <div style="background: rgba(255,255,255,0.06); height: 6px; border-radius: 3px; overflow: hidden; width: 100%;">
+        <div id="modal-progress-fill" style="background: linear-gradient(90deg, var(--gold), #ffb703); height: 100%; width: 0%; transition: width 0.8s ease-in-out;"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3545,6 +3831,7 @@ if (!reduceMotion) animateParticles();
 const header = document.getElementById('main-header');
 const cartFab = document.getElementById('cart-fab-btn');
 const chatFab = document.getElementById('chat-fab-btn');
+const spinFab = document.getElementById('spin-fab-btn');
 
 function updateScrollEffects() {
   const scrollY = window.scrollY;
@@ -3558,10 +3845,432 @@ function updateScrollEffects() {
   if (chatFab) {
     chatFab.classList.toggle('visible', showFabs);
   }
+  if (spinFab) {
+    spinFab.classList.toggle('visible', showFabs);
+  }
 }
 
 window.addEventListener('scroll', updateScrollEffects);
 updateScrollEffects();
+
+
+/* ---- LUCKY SPIN WHEEL LOGIC ---- */
+const SPIN_PRIZES = [
+  "😢 Дараагийн удаа",
+  "10% Хөнгөлөлт 💸",
+  "1 эрх үнэгүй авах 🎟",
+  "😢 Дараагийн удаа",
+  "1 пүүз үнэгүй авах 👟",
+  "10% Хөнгөлөлт 💸",
+  "Шинэ пүүз 👟",
+  "Дахин эргүүлэх 🔄"
+];
+
+let currentAngle = 0;
+let isSpinning = false;
+let verifiedPhone = '';
+let animationFrameId = null;
+
+const wheelCanvas = document.getElementById('wheel-canvas');
+const wheelCtx = wheelCanvas ? wheelCanvas.getContext('2d') : null;
+const center = wheelCanvas ? wheelCanvas.width / 2 : 140;
+const radius = center - 10;
+const numSlices = 8;
+const sliceAngle = (2 * Math.PI) / numSlices;
+
+function parseSafe(raw) {
+  if (!raw) return [];
+  try {
+    let parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed);
+    }
+    if (parsed && typeof parsed === 'object') {
+      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed.value)) return parsed.value;
+    }
+    return [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function parseObjectSafe(raw) {
+  if (!raw) return {};
+  try {
+    let parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed);
+    }
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed;
+    }
+    return {};
+  } catch(e) {
+    return {};
+  }
+}
+
+function drawWheel(angle = 0) {
+  if (!wheelCtx || !wheelCanvas) return;
+  wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+
+  // 1. Draw outer rim (Dark purple circle with flashing white/yellow bulbs)
+  wheelCtx.beginPath();
+  wheelCtx.arc(center, center, radius, 0, 2 * Math.PI);
+  wheelCtx.fillStyle = '#1a0c24'; // Deep purple outer rim matching modal background
+  wheelCtx.fill();
+  wheelCtx.lineWidth = 6;
+  wheelCtx.strokeStyle = '#6A0DAD'; // Dark purple border
+  wheelCtx.stroke();
+
+  // 2. Draw Slices
+  const innerRadius = radius - 12;
+  for (let i = 0; i < numSlices; i++) {
+    const startAngle = i * sliceAngle + angle;
+    const endAngle = startAngle + sliceAngle;
+
+    wheelCtx.beginPath();
+    wheelCtx.moveTo(center, center);
+    wheelCtx.arc(center, center, innerRadius, startAngle, endAngle);
+    wheelCtx.closePath();
+    wheelCtx.fillStyle = (i % 2 === 0) ? '#F5C842' : '#6A0DAD'; // Gold vs Deep Purple
+    wheelCtx.fill();
+
+    // Draw slice border lines
+    wheelCtx.lineWidth = 1;
+    wheelCtx.strokeStyle = 'rgba(26, 12, 36, 0.4)';
+    wheelCtx.stroke();
+
+    // 3. Draw Slice Text
+    wheelCtx.save();
+    wheelCtx.translate(center, center);
+    wheelCtx.rotate(startAngle + sliceAngle / 2);
+    
+    wheelCtx.textAlign = 'right';
+    wheelCtx.textBaseline = 'middle';
+    wheelCtx.fillStyle = (i % 2 === 0) ? '#1a0c24' : '#ffffff';
+    wheelCtx.font = 'bold 10px "Montserrat", sans-serif';
+    
+    const text = SPIN_PRIZES[i];
+    wheelCtx.fillText(text, innerRadius - 15, 0);
+    wheelCtx.restore();
+  }
+
+  // 4. Draw Outer Rim Bulbs (flashing dots)
+  const numBulbs = 16;
+  const bulbRadius = radius - 6;
+  const flashState = Math.floor(Date.now() / 250) % 2 === 0;
+
+  for (let b = 0; b < numBulbs; b++) {
+    const bulbAngle = b * (2 * Math.PI / numBulbs);
+    const bx = center + bulbRadius * Math.cos(bulbAngle);
+    const by = center + bulbRadius * Math.sin(bulbAngle);
+
+    wheelCtx.beginPath();
+    wheelCtx.arc(bx, by, 3.5, 0, 2 * Math.PI);
+    
+    const isOn = (b % 2 === 0) ? flashState : !flashState;
+    wheelCtx.fillStyle = isOn ? '#ffffff' : '#F5C842';
+    if (isOn) {
+      wheelCtx.shadowBlur = 5;
+      wheelCtx.shadowColor = '#ffffff';
+    } else {
+      wheelCtx.shadowBlur = 3;
+      wheelCtx.shadowColor = '#F5C842';
+    }
+    wheelCtx.fill();
+    wheelCtx.shadowBlur = 0; // Reset
+  }
+
+  // 5. Draw Golden Center Hub
+  wheelCtx.beginPath();
+  wheelCtx.arc(center, center, 24, 0, 2 * Math.PI);
+  const grad = wheelCtx.createRadialGradient(center, center, 0, center, center, 24);
+  grad.addColorStop(0, '#ffe082');
+  grad.addColorStop(0.8, '#c8960c');
+  grad.addColorStop(1, '#f5c842');
+  wheelCtx.fillStyle = grad;
+  wheelCtx.fill();
+
+  wheelCtx.beginPath();
+  wheelCtx.arc(center, center, 18, 0, 2 * Math.PI);
+  wheelCtx.strokeStyle = '#1a0c24';
+  wheelCtx.lineWidth = 1.5;
+  wheelCtx.stroke();
+}
+
+function spinAnimationLoop() {
+  drawWheel(currentAngle);
+  animationFrameId = requestAnimationFrame(spinAnimationLoop);
+}
+
+function openSpinModal() {
+  const overlay = document.getElementById('spin-modal-overlay');
+  if (overlay) overlay.classList.add('open');
+  
+  // Clear input and state
+  const phoneInput = document.getElementById('spin-phone-input');
+  if (phoneInput) {
+    phoneInput.value = '';
+    phoneInput.disabled = false;
+  }
+  const checkBtn = document.querySelector('.spin-btn-check');
+  if (checkBtn) checkBtn.disabled = false;
+
+  const statusMsg = document.getElementById('spin-status-msg');
+  if (statusMsg) {
+    statusMsg.textContent = '';
+    statusMsg.style.color = '';
+  }
+  
+  const container = document.getElementById('wheel-container');
+  if (container) container.style.display = 'none';
+
+  verifiedPhone = '';
+  currentAngle = 0;
+
+  // Start visual anim loop
+  if (!animationFrameId) {
+    animationFrameId = requestAnimationFrame(spinAnimationLoop);
+  }
+}
+
+function closeSpinModal() {
+  if (isSpinning) {
+    alert("Хүрд эргэж байх үед хаах боломжгүй!");
+    return;
+  }
+  const overlay = document.getElementById('spin-modal-overlay');
+  if (overlay) overlay.classList.remove('open');
+  
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+}
+
+function closeSpinModalOutside(event) {
+  if (event.target === document.getElementById('spin-modal-overlay')) {
+    closeSpinModal();
+  }
+}
+
+function updateSpinUIForPhone(phone) {
+  const rawTickets = localStorage.getItem('boogiipvvz_tickets') || '[]';
+  const tickets = parseSafe(rawTickets);
+  const userTickets = tickets.filter(t => t.phone && t.phone.split(/[,;/ \t]+/).map(p => p.replace(/\D/g, '')).includes(phone));
+  
+  const spinsData = parseObjectSafe(localStorage.getItem('boogiipvvz_spins'));
+  const spent = spinsData[phone] || 0;
+  const total = userTickets.length;
+  const remaining = Math.max(0, total - spent);
+
+  const statusMsg = document.getElementById('spin-status-msg');
+  const spinBtn = document.getElementById('wheel-spin-btn');
+  const container = document.getElementById('wheel-container');
+  const phoneInput = document.getElementById('spin-phone-input');
+  const checkBtn = document.querySelector('.spin-btn-check');
+
+  if (phoneInput) phoneInput.disabled = false;
+  if (checkBtn) checkBtn.disabled = false;
+
+  if (remaining > 0) {
+    statusMsg.style.color = '#ffe082';
+    statusMsg.innerHTML = `✅ Баталгаажсан дугаар. Танд <strong>${remaining}</strong> эргүүлэх эрх байна. (Нийт: ${total})`;
+    if (spinBtn) {
+      spinBtn.classList.remove('disabled');
+      spinBtn.style.pointerEvents = 'auto';
+    }
+    if (container) container.style.display = 'block';
+  } else {
+    statusMsg.style.color = '#ff6b6b';
+    statusMsg.innerHTML = `⚠️ Хүрд эргүүлэх эрх дууссан байна (Нийт эрх: ${total}, Ашигласан: ${spent}).`;
+    if (spinBtn) {
+      spinBtn.classList.add('disabled');
+      spinBtn.style.pointerEvents = 'none';
+    }
+    if (container) container.style.display = 'block'; // Keep wheel visible so they can see it but can't spin
+  }
+}
+
+// Attach updater globally so database sync triggers it
+window.updateSpinUI = function() {
+  if (verifiedPhone) {
+    updateSpinUIForPhone(verifiedPhone);
+  }
+};
+
+function verifySpinEligibility() {
+  const phoneInput = document.getElementById('spin-phone-input');
+  if (!phoneInput) return;
+  const rawInput = phoneInput.value.trim();
+  const input = rawInput.replace(/\D/g, '');
+  const statusMsg = document.getElementById('spin-status-msg');
+  const container = document.getElementById('wheel-container');
+
+  if (!rawInput) {
+    statusMsg.style.color = '#ff6b6b';
+    statusMsg.textContent = 'Утасны дугаараа оруулна уу.';
+    if (container) container.style.display = 'none';
+    return;
+  }
+
+  if (input.length < 8) {
+    statusMsg.style.color = '#ff6b6b';
+    statusMsg.textContent = 'Утасны дугаараа зөвхөн тоогоор оруулна уу (хамгийн багадаа 8 оронтой).';
+    if (container) container.style.display = 'none';
+    return;
+  }
+
+  const rawTickets = localStorage.getItem('boogiipvvz_tickets') || '[]';
+  const tickets = parseSafe(rawTickets);
+  const userTickets = tickets.filter(t => t.phone && t.phone.split(/[,;/ \t]+/).map(p => p.replace(/\D/g, '')).includes(input));
+
+  if (userTickets.length === 0) {
+    statusMsg.style.color = '#ff6b6b';
+    statusMsg.textContent = 'Уучлаарай, та суглааны эрх авсны дараа хүрд эргүүлэх боломжтой.';
+    if (container) container.style.display = 'none';
+    return;
+  }
+
+  verifiedPhone = input;
+  updateSpinUIForPhone(input);
+}
+
+function getWeightedRandomPrizeIndex() {
+  const rand = Math.random() * 100;
+  if (rand < 17.5) return 0; // 😢 Дараагийн удаа
+  if (rand < 37.5) return 1; // 10% Хөнгөлөлт 💸
+  if (rand < 50.5) return 2; // 1 эрх үнэгүй авах 🎟
+  if (rand < 68.0) return 3; // 😢 Дараагийн удаа
+  if (rand < 69.0) return 4; // 1 пүүз үнэгүй авах 👟 (1%)
+  if (rand < 89.0) return 5; // 10% Хөнгөлөлт 💸
+  if (rand < 90.0) return 6; // Шинэ пүүз 👟 (1%)
+  return 7;                  // Дахин эргүүлэх 🔄
+}
+
+function launchConfetti() {
+  const modal = document.getElementById('spin-modal');
+  if (!modal) return;
+  const colors = ['#F5C842', '#6A0DAD', '#ff3366', '#33ccff', '#33ff57'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = '0px';
+    p.style.width = Math.random() * 6 + 4 + 'px';
+    p.style.height = Math.random() * 10 + 6 + 'px';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = Math.random() * 1.5 + 1.5 + 's';
+    p.style.animationDelay = Math.random() * 0.4 + 's';
+    p.style.transform = `rotate(${Math.random() * 360}deg)`;
+    modal.appendChild(p);
+    setTimeout(() => p.remove(), 3000);
+  }
+}
+
+function startSpinning() {
+  if (isSpinning) return;
+  if (!verifiedPhone) return;
+
+  const rawTickets = localStorage.getItem('boogiipvvz_tickets') || '[]';
+  const tickets = parseSafe(rawTickets);
+  const userTickets = tickets.filter(t => t.phone && t.phone.split(/[,;/ \t]+/).map(p => p.replace(/\D/g, '')).includes(verifiedPhone));
+  
+  const spinsData = parseObjectSafe(localStorage.getItem('boogiipvvz_spins'));
+  const spent = spinsData[verifiedPhone] || 0;
+  const remaining = Math.max(0, userTickets.length - spent);
+
+  if (remaining <= 0) {
+    alert("Эргүүлэх эрх дууссан байна!");
+    return;
+  }
+
+  isSpinning = true;
+
+  // Disable spin button and phone input during spin
+  const spinBtn = document.getElementById('wheel-spin-btn');
+  if (spinBtn) {
+    spinBtn.classList.add('disabled');
+    spinBtn.style.pointerEvents = 'none';
+  }
+  const phoneInput = document.getElementById('spin-phone-input');
+  const checkBtn = document.querySelector('.spin-btn-check');
+  if (phoneInput) phoneInput.disabled = true;
+  if (checkBtn) checkBtn.disabled = true;
+
+  const prizeIndex = getWeightedRandomPrizeIndex();
+  
+  // Slices are 0-indexed.
+  // Rotations + target offset inside slice
+  const rotations = 6 + Math.floor(Math.random() * 3);
+  const sliceCenter = (prizeIndex + 0.5) * sliceAngle;
+  const randomOffset = (Math.random() - 0.5) * (sliceAngle * 0.8);
+  const targetAngle = 2 * Math.PI * rotations + (2 * Math.PI - (sliceCenter + randomOffset));
+
+  const duration = 5000;
+  const startTime = performance.now();
+  const startAngle = currentAngle % (2 * Math.PI);
+  const angleDiff = targetAngle - startAngle;
+
+  function animate(now) {
+    const elapsed = now - startTime;
+    const t = Math.min(1, elapsed / duration);
+    
+    const easeOut = 1 - Math.pow(1 - t, 3);
+    currentAngle = startAngle + angleDiff * easeOut;
+
+    if (t < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      isSpinning = false;
+      onSpinComplete(prizeIndex);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function onSpinComplete(prizeIndex) {
+  const phone = verifiedPhone;
+  const prize = SPIN_PRIZES[prizeIndex];
+  
+  const isRespin = prize === "Дахин эргүүлэх 🔄";
+  const isNoPrize = prize === "😢 Дараагийн удаа";
+
+  if (!isRespin) {
+    // Record spent spin
+    const spinsData = parseObjectSafe(localStorage.getItem('boogiipvvz_spins'));
+    spinsData[phone] = (spinsData[phone] || 0) + 1;
+    localStorage.setItem('boogiipvvz_spins', JSON.stringify(spinsData));
+  }
+
+  if (!isNoPrize && !isRespin) {
+    // Save to winners list
+    const winners = parseSafe(localStorage.getItem('boogiipvvz_spin_winners'));
+    const newWinner = {
+      id: 'spin_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      phone: phone,
+      prize: prize,
+      date: new Date().toISOString().replace('T', ' ').substring(0, 19),
+      status: 'pending'
+    };
+    winners.push(newWinner);
+    localStorage.setItem('boogiipvvz_spin_winners', JSON.stringify(winners));
+    
+    launchConfetti();
+    showToast("🎉 БАЯР ХҮРГЭЕ!", `Та '${prize}' хожлоо! Шагналыг админ шалгаж холбогдох болно.`);
+    alert(`🎉 Баяр хүргэе! Та '${prize}' хожлоо!\nШагналыг админ шалгаж, олгох болно.`);
+  } else if (isRespin) {
+    showToast("🔄 ДАХИН ЭРГҮҮЛЭХ", "Танд дахин эргүүлэх боломж олгогдлоо!");
+    alert("🔄 Дахин эргүүлэх эрх таарлаа! Та хүрдээ дахин нэг удаа эргүүлээрэй.");
+  } else {
+    showToast("😢 ДАРААГИЙН УДАА", "Харамсалтай байна, дараагийн удаа илүү азтай байх болтугай!");
+    alert("😢 Харамсалтай байна, дараагийн удаа илүү азтай байх болтугай!");
+  }
+
+  updateSpinUIForPhone(phone);
+}
 
 
 /* ---- COUNTDOWN TIMER ---- */
@@ -3668,6 +4377,11 @@ function updateStatsAndTicker() {
   // Update Progress Section
   document.getElementById('progress-pct').textContent = pct + '%';
   document.getElementById('progress-fill').style.width = pct + '%';
+  
+  const mPct = document.getElementById('modal-progress-pct');
+  const mFill = document.getElementById('modal-progress-fill');
+  if (mPct) mPct.textContent = pct + '%';
+  if (mFill) mFill.style.width = pct + '%';
   
   document.getElementById('pb-sold').textContent   = sold === 0 ? '00' : sold.toLocaleString();
   document.getElementById('pb-total').textContent  = total === 0 ? '00' : total.toLocaleString();
@@ -4943,9 +5657,9 @@ function submitPreOrder(id, productName, price) {
 /* ---- FRONTPAGE SETTINGS ---- */
 function applyFrontpageSettings() {
   let settings = {
-    heroBadgeText: 'BIG-13 ЭРХ ЭХЛЭХ ӨДӨР: 6 САРЫН 3',
+    heroBadgeText: 'ИДЭВХТЭЙ -',
     heroTitleLine1: 'BIG 13',
-    heroTitleLine2: 'ЭРХ',
+    heroTitleLine2: 'ЭХЭЛЛЭЭ',
     announcedTitle: 'Land cruiser Prado 150',
     announcedImage: 'images/hero_car_1779808185806.png',
     ticketAccount: '89000500',
@@ -4968,7 +5682,7 @@ function applyFrontpageSettings() {
 
   if (badgeTextEl) badgeTextEl.textContent = settings.heroBadgeText;
   if (title1El) title1El.textContent = settings.heroTitleLine1;
-  if (title2El) title2El.textContent = settings.heroTitleLine2;
+  if (title2El) title2El.textContent = 'ЭХЭЛЛЭЭ';
   if (announcedLabelEl) announcedLabelEl.textContent = settings.announcedTitle;
 
   // Set up announced lottery image slideshow or single image
@@ -5268,9 +5982,11 @@ document.addEventListener('DOMContentLoaded', () => {
       splash.classList.add('fade-out');
       setTimeout(() => {
         document.body.style.overflow = '';
+        openModal();
       }, 600);
     } else {
       document.body.style.overflow = '';
+      openModal();
     }
   }, 2000);
 });
